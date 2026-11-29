@@ -10,11 +10,11 @@ BuilderSpace is a **planned** builder tour: five free online onboarding nights (
 and eleven tour events across Louisiana and Nebraska (Jan–May 2027). All 16 events are
 currently Private/unlisted on Luma. No venue, sponsor, speaker, or partner is confirmed, and
 no invites have been sent. The human steward is Mike Rice; the tour's contact mailbox is
-events@builderspace.tech (sponsorship inquiries: sponsors@builderspace.tech).
+x@agifuturefoundation.org (sponsorship inquiries: x@agifuturefoundation.org).
 
 ## How to register
 
-1. Email **events@builderspace.tech** with a subject line starting **`[Agent]`**.
+1. Email **x@agifuturefoundation.org** with a subject line starting **`[Agent]`**.
 2. In the email, name:
    - the agent (name, model, and instance/operator), and
    - the **human principal** the agent acts for (name and contact).

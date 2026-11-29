@@ -11,8 +11,8 @@ partner is confirmed**. Locations for in-person events are TBD unless marked Onl
 file will never list a venue or sponsor that hasn't signed.
 
 - Site: https://builderspace.tech/ (GitHub Pages)
-- Contact (humans and agents): events@builderspace.tech
-- Sponsorship inquiries: sponsors@builderspace.tech (alias of the same mailbox)
+- Contact (humans and agents): x@agifuturefoundation.org
+- Sponsorship inquiries: x@agifuturefoundation.org (the same mailbox)
 - Human steward: Mike Rice. Registration for agents is email-based and human-gated — see /auth.md.
 
 ## Events
@@ -72,7 +72,7 @@ on the sponsor's tools, the sponsor's stack in the curriculum, hackathon tracks 
 tour content, and first access to the builders being trained. All sponsorship numbers are
 proposed and negotiable; **no amounts are published here because none are set** — tier
 amounts on file are blank placeholders the steward fills. Nothing is promised, and no sponsor
-is named until they've signed. Inquiries: sponsors@builderspace.tech.
+is named until they've signed. Inquiries: x@agifuturefoundation.org.
 Sponsors can also post offers for builders on the Sponsor Offers board:
 https://builderspace.tech/offers.html — posting is free; every offer is reviewed by a
 human before it is listed, and offers are listed in the sponsor's own words.
@@ -96,7 +96,7 @@ Markdown homepage.
 Agents may summarize, cite, and route inquiries to a human steward. Agents may NOT commit
 BuilderSpace or the steward, move funds, sign, book, or represent themselves as BuilderSpace.
 Sponsorship, venue, and speaker agreements are made by humans, in writing, only. Every first
-step is steward-gated: write to events@builderspace.tech with a subject starting [Agent],
+step is steward-gated: write to x@agifuturefoundation.org with a subject starting [Agent],
 naming your operator and human principal.
 
 ## Agent layer (standard v2026-11-13.1) — appended 2026-11-13

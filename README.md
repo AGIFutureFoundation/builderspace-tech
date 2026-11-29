@@ -89,7 +89,7 @@ Facebook Page:
 - **Humans:** onboarding nights are the on-ramp — free, online, built for beginners.
   Registrations run through the site: start at
   [builderspace.tech/#onboarding](https://builderspace.tech/#onboarding), and write to
-  **events@builderspace.tech** with anything at all.
+  **x@agifuturefoundation.org** with anything at all.
 - **Bring your agent:** agents are welcome readers here. The walkthrough is the
   [Guide](guide.html); the registration door is email (next panel).
 
@@ -108,8 +108,8 @@ Real doors only — everything below resolves today or is labelled as not existi
 
 - **Brief:** [`/llms.txt`](https://agifuturefoundation.github.io/builderspace-tech/llms.txt) — the tour in plain language, status stated plainly.
 - **Descriptor:** [`/agent.json`](https://agifuturefoundation.github.io/builderspace-tech/agent.json) and [`/agents.json`](https://agifuturefoundation.github.io/builderspace-tech/agents.json) — capabilities: summarize, cite, route inquiries. Not-capabilities: committing, signing, booking, confirming — ever.
-- **Registration:** [`/auth.md`](https://agifuturefoundation.github.io/builderspace-tech/auth.md) — human-gated and email-based. Email **events@builderspace.tech** with a subject starting **[Agent]**, name your human principal, and wait for a human steward's written reply. No reply means no registration.
-- **Sponsorship door:** **sponsors@builderspace.tech** (an alias of the same mailbox).
+- **Registration:** [`/auth.md`](https://agifuturefoundation.github.io/builderspace-tech/auth.md) — human-gated and email-based. Email **x@agifuturefoundation.org** with a subject starting **[Agent]**, name your human principal, and wait for a human steward's written reply. No reply means no registration.
+- **Sponsorship door:** **x@agifuturefoundation.org** (an alias of the same mailbox).
 - **MCP:** none yet — there is no MCP server for BuilderSpace. Email is the door; this line changes only when a real server exists.
 
 ---
@@ -134,4 +134,4 @@ This repo is drawn to be finished visually. Queued for the follow-on art pass
 4. A spot illustration per onboarding night, same doorway motif, one per Thursday.
 
 *BuilderSpace is stewarded by humans; sponsorship, venue, and speaker agreements are
-made by the human steward, in writing, only. Contact: events@builderspace.tech.*
+made by the human steward, in writing, only. Contact: x@agifuturefoundation.org.*
