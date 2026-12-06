@@ -1,0 +1,32 @@
+# BuilderSpace Robotics
+
+> American-made robots, designed and built in Louisiana and Nebraska, with a robot OS, fleet cloud, AI agents and XR trade training.
+
+- [Home](https://robotics.builderspace.tech/)
+- [Robots](https://robotics.builderspace.tech/robots.html)
+- [Platform](https://robotics.builderspace.tech/platform.html)
+- [Workforce](https://robotics.builderspace.tech/training.html)
+- [Roadmap](https://robotics.builderspace.tech/roadmap.html)
+- [Contact](https://robotics.builderspace.tech/contact.html)
+
+## Robots
+- S1 Swift (Core line, built in Nebraska, target 2028): 4-axis SCARA for fast pick-and-place, kitting and screwdriving.
+- A1 Forge (Core line, built in Nebraska, target 2028): 6-axis collaborative arm for machine tending, inspection and lab work.
+- T1 Tender (Core line, built in Nebraska, target 2028): CNC machine-tending cell: an A1 on a 3 m rail that loads two to four machines.
+- M2 Rover (Core line, built in Louisiana, target 2028): Mobile manipulator that moves parts, totes and kits between stations.
+- H3 Titan (Core line, built in Louisiana, target 2028): Wheeled dual-arm humanoid for two-handed assembly, packing and research.
+- W1 Weld Cell (Construction and trades, built in Nebraska, target 2029): MIG weld cell for repeat parts, built for the welder shortage.
+- L1 Layout Marker (Construction and trades, built in Nebraska, target 2029): Prints the BIM layout straight onto a slab.
+- D2 Overhead Driller (Construction and trades, built in Louisiana, target 2029): Drills ceiling anchors from the model, with dust capture.
+- R2 Rebar Tier (Construction and trades, built in Louisiana, target 2029): Ties rebar mats on slabs and bridge decks.
+- K1 Operator Kit (Construction and trades, built in Louisiana, target 2029): Autonomy and remote-operation retrofit for excavators and skid-steers.
+- F2 Finisher (Construction and trades, built in Louisiana, target 2029): Drywall sanding and paint spraying.
+- N1 Stitch Cell (Construction and trades, built in Nebraska, target 2029): Sewing retrofit for US-made textiles.
+- RF1 Roof Runner (Dangerous jobs, built in Louisiana, target 2029): Lays and nails shingles on steep roofs while the crew stays on the ground.
+- C3 Confined-Space Crawler (Dangerous jobs, built in Louisiana, target 2029): Cleans, samples and inspects inside tanks and vessels so no one has to enter.
+- R2-S Deck Stud Welder (Dangerous jobs, built in Louisiana, target 2029): Shoots shear studs on composite deck edges.
+- Z1 Cone Arm (Dangerous jobs, built in Nebraska, target 2029): Truck-mounted arm that places and picks up work-zone cones.
+- K1-F Forestry Kit (Dangerous jobs, built in Louisiana, target 2030): Remote and assisted operation for feller-bunchers and loaders.
+- G1 Grind Cell (Dangerous jobs, built in Nebraska, target 2030): Force-controlled grinding of foundry risers and flash.
+
+Contact: robotics@builderspace.tech
