@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeSim robot trainer</title>
+<meta name="claude:search" content="ForgeSim is a 3D browser simulator for training robot policies on construction, factory and union-trade tasks. Pick a robot and a task, watch it weld, drill, tie rebar or pick parts under randomized lighting, materials and dynamics, record episodes with camera, depth and segmentation views, train a small imitation policy in the browser, and view the robots in VR. Similar to a robot learning gym or synthetic data generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working control-room tool: precise, calm, a little industrial.
+   IDEA: the operator console of a robot cell: one big live viewport, instrument panels around it.
+   PICTURE: the live 3D simulation itself, plus three sensor monitors (RGB, depth, segmentation).
+   COLOUR and TYPE: night-steel ground, safety green for success and the 80% club, amber for warnings; Barlow + Barlow Condensed.
+   LAYOUT: robot and task rail left, viewport centre, tabbed instrument panel right; stacks below 1000px. */
+:root{color-scheme:dark;--bg:#0a0f16;--panel:#111923;--line:#223042;--ink:#e6edf5;--mute:#8fa1b5;--acc:#2bd38f;--warn:#ffb020;--bad:#ff5d6c;--blue:#3d7bd9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);height:100vh;min-height:620px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0d141d;flex-wrap:wrap}
+header h1{font-size:26px;letter-spacing:.2px}header h1 em{font-style:normal;color:var(--acc)}
+header p{margin:0;color:var(--mute);font-size:14px;flex:1;min-width:220px}
+#fps{color:var(--mute);font-size:13px;white-space:nowrap}
+aside,.side{background:var(--panel);overflow:auto;padding:12px}
+aside{border-right:1px solid var(--line)}.side{border-left:1px solid var(--line)}
+.lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin:12px 2px 6px}
+.lab:first-child{margin-top:0}
+#robots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rb{position:relative;text-align:left;background:#0d141d;border:1px solid var(--line);border-radius:8px;padding:7px 8px;cursor:pointer;min-height:48px}
+.rb b{display:block;font-family:"Barlow Condensed";font-size:18px}.rb span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb i{position:absolute;top:6px;right:7px;font-style:normal;font-size:12px;color:var(--mute)}.rb i.club{color:var(--acc);font-weight:600}
+.rb.sel{border-color:var(--acc);background:#0f2a22}
+.rb:hover,.tk:hover{border-color:#3a506a}
+input[type=search]{width:100%;background:#0d141d;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px}
+#tasks{display:flex;flex-direction:column;gap:5px;margin-top:6px;max-height:42vh;overflow:auto}
+.tk{text-align:left;background:transparent;border:1px solid transparent;border-radius:7px;padding:6px 8px;cursor:pointer}
+.tk b{display:block;font-weight:500;font-size:14px;text-transform:capitalize}.tk span{font-size:12px;color:var(--mute)}
+.tk.sel{background:#14202d;border-color:var(--blue)}
+.muted{color:var(--mute);font-size:13px}.twin{color:var(--warn);font-size:13px}
+#info{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}#info h2{font-size:22px;margin-bottom:4px}#info p{margin:4px 0;font-size:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0;font-size:14px}dt{color:var(--mute)}dd{margin:0;text-align:right}dd.good{color:var(--acc);font-weight:600}
+main{position:relative;overflow:hidden;background:#000}
+#view{position:absolute;inset:0}#view canvas{display:block}
+#hud{position:absolute;left:12px;top:12px;background:rgba(8,13,20,.78);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5;pointer-events:none;max-width:calc(100% - 24px)}
+#hud b{font-family:"Barlow Condensed";font-size:17px}
+.pill{display:inline-block;padding:0 8px;border-radius:99px;background:#22324a;font-size:12px;margin-left:4px}.pill.ok{background:var(--acc);color:#04130c}.pill.bad{background:var(--bad);color:#fff}
+#sensors{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+#sensors figure{margin:0;background:rgba(8,13,20,.82);border:1px solid var(--line);border-radius:8px;padding:4px}
+#sensors canvas{display:block;width:150px;height:112px;border-radius:5px;image-rendering:auto}
+#sensors figcaption{font-size:11px;color:var(--mute);padding:2px 2px 0}
+#flash{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;background:#16263a;border:1px solid var(--blue);border-radius:10px;padding:8px 14px;max-width:80%;font-size:14px;transition:.3s;pointer-events:none}
+#flash.on{opacity:1;transform:translate(-50%,0)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:16px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{flex:1;background:#0d141d;border:1px solid var(--line);border-radius:8px;padding:8px 6px;cursor:pointer;font-size:14px;min-height:40px}
+.tabs button.on{background:var(--acc);color:#04130c;border-color:var(--acc);font-weight:600}
+.pane h3{font-size:19px;margin:4px 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btn{background:#18273a;border:1px solid #2c4260;border-radius:8px;padding:9px 12px;cursor:pointer;min-height:40px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#04130c;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn:focus-visible,.tabs button:focus-visible,.rb:focus-visible,.tk:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+select{width:100%;background:#0d141d;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:16px}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.sl{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.sl input{accent-color:var(--acc)}.sl output{text-align:right;color:var(--mute);font-size:13px}
+#data-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+#data-stats div{background:#0d141d;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#data-stats b{display:block;font-family:"Barlow Condensed";font-size:22px}#data-stats span{font-size:12px;color:var(--mute)}
+#ep-list{list-style:none;padding:0;margin:6px 0;font-size:13px;color:var(--mute)}#ep-list li{padding:2px 0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.dot.ok{background:var(--acc)}.dot.bad{background:var(--bad)}
+.bar{height:8px;background:#0d141d;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc);width:0}
+#job{font-size:13px;color:var(--mute);min-height:20px}
+#loss{width:100%;height:120px;background:#0d141d;border:1px solid var(--line);border-radius:8px;display:block}
+#train-msg{font-size:13px;color:var(--mute);margin:6px 0}
+#eval .row{display:grid;grid-template-columns:140px 1fr 44px;gap:8px;align-items:center;font-size:13px}#eval b{text-align:right}
+.tiers{display:grid;gap:8px}
+.tier{background:#0d141d;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tier h4{margin:0;font:700 18px "Barlow Condensed"}.tier .p{color:var(--acc);font-weight:600;white-space:nowrap}
+.tier p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute)}
+kbd{background:#1a2737;border:1px solid #2c4260;border-radius:4px;padding:0 5px;font-size:12px}
+#vrslot{position:relative;min-height:46px}#vrslot button,#VRButton{position:static!important;transform:none!important;width:100%!important;left:auto!important;bottom:auto!important;background:var(--blue)!important;border:0!important;border-radius:8px!important;padding:12px!important;font:600 15px Barlow,sans-serif!important;opacity:1!important}
+a{color:#7fb6ff}
+@media(max-width:1000px){.app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto auto;height:auto}main{min-height:62vh}aside{border-right:0;border-top:1px solid var(--line)}.side{border-left:0;border-top:1px solid var(--line)}#robots{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}aside{order:3}.side{order:2}}
+@media(max-width:600px){#sensors canvas{width:96px;height:72px}#sensors{right:6px;bottom:6px;gap:4px}#hud{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#flash{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Forge<em>Sim</em></h1>
+    <p>Train robot policies on <b id="lib-count">1,506</b> union-trade and robot tasks, with domain randomization, recorded datasets, in-browser imitation learning and a VR mode.</p>
+    <span id="fps"></span>
+  </header>
+  <aside>
+    <div class="lab"><span>Robot</span><select id="filt" aria-label="Filter robots" style="width:auto;padding:4px 8px;font-size:14px"><option value="all">All 24 built</option><option value="top">Top 20 shortlist</option><option value="club">Featured</option></select></div>
+    <div id="robots"></div>
+    <div class="lab"><span id="task-count">Tasks</span></div>
+    <input type="search" id="task-search" placeholder="Search tasks or trades (welders, roofers…)" aria-label="Search tasks">
+    <div id="tasks"></div>
+    <div id="info"></div>
+  </aside>
+  <main>
+    <div id="view"></div>
+    <div id="hud"></div>
+    <div id="sensors">
+      <figure><canvas id="s-rgb" width="192" height="144"></canvas><figcaption>Wrist RGB</figcaption></figure>
+      <figure><canvas id="s-depth" width="192" height="144"></canvas><figcaption>Mast depth</figcaption></figure>
+      <figure><canvas id="s-seg" width="192" height="144"></canvas><figcaption>Segmentation</figcaption></figure>
+    </div>
+    <div id="flash" role="status"></div>
+    <div id="loading">Loading robots…</div>
+  </main>
+  <section class="side">
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="run">Run</button><button data-tab="rand">World</button><button data-tab="data">Data</button><button data-tab="train">Train</button><button data-tab="vr">VR</button>
+    </div>
+    <div class="pane" id="pane-run">
+      <h3>Policy</h3>
+      <select id="mode" aria-label="Policy">
+        <option value="expert">Expert (scripted IK planner)</option>
+        <option value="learned">Learned (your trained policy)</option>
+        <option value="teleop">Teleoperate (keyboard or VR)</option>
+        <option value="random">Random exploration</option>
+      </select>
+      <div class="btns"><button class="btn pri" id="btn-play">Pause</button><button class="btn" id="btn-step">Step</button><button class="btn" id="btn-reset">Replay seed</button><button class="btn" id="btn-next">New episode</button></div>
+      <div class="sl"><span>Speed</span><input type="range" id="speed" min="0.25" max="4" step="0.25" value="1"><output id="speed-v">1×</output></div>
+      <label class="chk"><input type="checkbox" id="goals" checked> Show goals and path</label>
+      <label class="chk"><input type="checkbox" id="sens-on" checked> Sensor monitors</label>
+      <p class="muted">Teleop: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move the tool target, <kbd>Q</kbd><kbd>E</kbd> down/up, arrows drive mobile bases. <kbd>Space</kbd> pause, <kbd>N</kbd> new episode, <kbd>R</kbd> replay seed.</p>
+      <p class="note">The browser runs a kinematic model with joint lag, speed limits, latency and sensor noise. Contact physics and torque limits run in the MuJoCo bridge (Python), using the same robots, tasks and episode format.</p>
+    </div>
+    <div class="pane" id="pane-rand" hidden>
+      <h3>Domain randomization</h3>
+      <p class="muted">Each new episode samples a world from these ranges. 0% fixes the factor, 100% uses the full range. Every sample is saved with the episode.</p>
+      <div class="sl"><span>Lighting</span><input type="range" min="0" max="1" step="0.05" data-dr="light"><output></output></div>
+      <div class="sl"><span>Materials</span><input type="range" min="0" max="1" step="0.05" data-dr="material"><output></output></div>
+      <div class="sl"><span>Clutter</span><input type="range" min="0" max="1" step="0.05" data-dr="clutter"><output></output></div>
+      <div class="sl"><span>Camera pose</span><input type="range" min="0" max="1" step="0.05" data-dr="camera"><output></output></div>
+      <div class="sl"><span>Dynamics</span><input type="range" min="0" max="1" step="0.05" data-dr="dynamics"><output></output></div>
+      <div class="sl"><span>Sensor noise</span><input type="range" min="0" max="1" step="0.05" data-dr="noise"><output></output></div>
+      <div class="sl"><span>Expert noise</span><input type="range" min="0" max="1" step="0.05" data-dr="dart"><output></output></div>
+      <p class="note">Lighting: sun angle, colour, haze, exposure. Materials: floor and wall textures. Dynamics: joint lag, speed limit, 0–2 step latency, payload. Expert noise perturbs the expert while keeping clean labels, so learned policies see recoveries.</p>
+      <div class="btns"><button class="btn pri" id="btn-rand">Sample new world</button></div>
+    </div>
+    <div class="pane" id="pane-data" hidden>
+      <h3>Dataset</h3>
+      <label class="chk"><input type="checkbox" id="rec" checked> Record every episode</label>
+      <label class="chk"><input type="checkbox" id="cap"> Save camera images (RGB, depth, segmentation)</label>
+      <div class="btns"><button class="btn pri" id="btn-gen">Generate 20 episodes</button><button class="btn" id="btn-gen100">Generate 100</button></div>
+      <div id="job"></div>
+      <div id="data-stats"></div>
+      <div class="btns"><button class="btn" id="btn-zip">Download zip</button><button class="btn" id="btn-copy">Copy JSONL</button><button class="btn" id="btn-clear">Clear</button></div>
+      <ul id="ep-list"></ul>
+      <p class="note">Format: one JSONL file per episode (LeRobot-style keys: observation.state, action, next.reward…) plus meta.json with joint names and the randomization sample. <code>forgesim_bridge.py</code> converts it to NumPy for training and replays it in MuJoCo.</p>
+    </div>
+    <div class="pane" id="pane-train" hidden>
+      <h3>Behaviour cloning</h3>
+      <p class="muted">Trains a 64×64 MLP on this robot's recorded reaching moves (joints + goal offset → joint step), right in the browser.</p>
+      <div class="btns"><button class="btn pri" id="btn-train">Train policy</button><button class="btn" id="btn-eval" disabled>Evaluate vs expert</button><button class="btn" id="btn-net" disabled>Copy weights</button></div>
+      <canvas id="loss"></canvas>
+      <div id="train-msg">Record 20+ expert episodes first (Data tab), then train.</div>
+      <div id="eval"></div>
+      <p class="note">The learned network drives the arm between subgoals; gripper and base moves stay scripted. For production policies (vision, diffusion or world-action models) export the dataset and train on GPUs with the Python bridge.</p>
+    </div>
+    <div class="pane" id="pane-vr" hidden>
+      <h3>VR</h3>
+      <div id="vrslot"></div>
+      <p class="muted">On a Quest or other WebXR headset, open this page in the headset browser and press Enter VR. You stand beside the robot at full scale. Hold the trigger to teleoperate: the tool follows your controller and every move is recorded as a demonstration.</p>
+      <div class="btns"><button class="btn" id="btn-show">Showroom: featured models</button><button class="btn" id="btn-show-all">Showroom: all 24 built</button></div>
+      <p class="note">The showroom puts every robot on a turntable at real scale (large machines scaled to fit), cycling through its task pose. Enter VR from the showroom to walk the line. The claude.ai preview cannot start a headset session; use the GitHub Pages copy.</p>
+    </div>
+  </section>
+</div>
+<script src="robots.js"></script>
+<script src="models.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
