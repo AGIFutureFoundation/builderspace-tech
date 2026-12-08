@@ -6,7 +6,7 @@ this is the public site.
 Contact address: set SITE_CONTACT_EMAIL when building. The default below is a placeholder that
 must be confirmed (or the mailbox created) before launch.
 """
-import html, os
+import html, json, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://robotics.builderspace.tech"
@@ -61,43 +61,65 @@ ROBOTS = [
 FAMILY = {"core": "Core line", "trades": "Construction and trades", "danger": "Dangerous jobs"}
 STAGE = {"design": "Design + sim", "concept": "Concept + sim"}
 
+# Full public catalog (60 models), exported from planning data by tools/export_catalog.py.
+CATALOG = json.load(open(os.path.join(OUT, "data", "catalog.json")))
+_copy = {r[0].replace("-", ""): r for r in ROBOTS}
+for m in CATALOG:  # hand-written copy wins for the first 18 robots
+    r = _copy.get(m["key"].replace("-", ""))
+    if r:
+        m["short"], m["what"] = r[7], r[8]
+GROUPS = [("core", "Core line", "Arms, a machine-tending cell, a mobile manipulator and a dual-arm humanoid. The base of every other robot."),
+          ("construction", "Construction and trades", "Layout, drilling, rebar, welding, roofing, finishing, steel erection and equipment autonomy for jobsites and prefab shops."),
+          ("infrastructure", "Energy, utilities and infrastructure", "Live-line work, tanks, wind blades, solar, bridges, subsea structures and emergency response."),
+          ("industry", "Factories, labs and logistics", "Press brakes, kitting, inspection, coating, recycling, truck unloading and lab automation."),
+          ("apparel", "Apparel and textiles", "Cutting, sewing, hemming, folding and bagging for American-made clothing, uniforms and upholstery."),
+          ("food", "Food, farm and forestry", "Harvest carts, greenhouse spacing and meat-cutting assist for the people who feed the country.")]
+GNAME = {g: n for g, n, _ in GROUPS}
+CSTAGE = {"design": "Designed + simulated", "concept-sim": "Concept + simulation", "concept": "Concept"}
+N = len(CATALOG)
+NHAZ = sum(m["hazard"] for m in CATALOG)
+
 ROADMAP = [
     (2027, [
-        ("Hardware", "First prototypes of S1, A1 and T1, then W1 and L1"),
+        ("Hardware", "First prototypes of S1, A1 and T1, then W1 and L1, built from shared BX modules"),
         ("Hardware", "D2 and R2 prototypes; first pilot robots in the field by year end"),
         ("Plants", "Louisiana prototype lab and starter print farm"),
-        ("Software", "Robot OS base and US-hosted fleet cloud"),
+        ("Software", "Robot OS base, US-hosted fleet cloud and ForgeSim training simulator"),
         ("Software", "Fleet app and XR operator app, version 1"),
         ("Safety", "A1 and S1 safety work begins: ISO 10218 / R15.06, ISO 13849 PL d, NRTL listing"),
     ]),
     (2028, [
         ("Hardware", "Design and production validation builds of A1, M2 and H3"),
         ("Hardware", "Production starts: S1 in Q2, A1 and T1 in Q3, then M2 and H3"),
-        ("Hardware", "K1 and F2 prototypes and trades pilots"),
+        ("Hardware", "K1 prototypes and trades pilots"),
         ("Plants", "Louisiana plant, phase 1"),
-        ("Software", "Robot OS 1.0"),
+        ("Software", "Robot OS 1.0; robot digital twins in ForgeSim for pilot customers"),
         ("Safety", "ISO 9001 quality system; FCC and R15.08 for M2"),
     ]),
     (2029, [
-        ("Hardware", "Trades line launches: W1, L1, D2, R2"),
+        ("Hardware", "Trades line launches: W1, L1, D2, R2, then F2"),
         ("Hardware", "Dangerous-jobs robots: RF1, C3 and R2-S, then Z1"),
         ("Plants", "Nebraska plant built; A1 line moves to Nebraska"),
         ("Software", "SDK and skills marketplace; AI agents and XR modules trade by trade"),
         ("Safety", "ISO 17757 for K1, AWS D1.1 for W1, 75% US content for Buy American"),
     ]),
     (2030, [
-        ("Hardware", "K1-F forestry kit and G1 grind cell; volume ramp"),
+        ("Hardware", "K1-F forestry kit and G1 grind cell"),
+        ("Hardware", "Wave 2: X1 demolition kit, S3 cut station, U1 tool head, P1 spray coater"),
+        ("Hardware", "Apparel line: A2 fabric cutting, N2 seam line, F3 fold and bag"),
         ("Plants", "Louisiana plant, phase 2"),
         ("Software", "More trade modules and agents"),
     ]),
     (2031, [
+        ("Hardware", "Infrastructure robots: live-line arm, bolt-up bot, pile kit, tank, blade and bridge crawlers"),
+        ("Hardware", "Factory, food and logistics cells from the concept catalog, chosen by pilot demand"),
         ("Plants", "Expansion at both plants"),
-        ("Hardware", "Volume production across the line"),
     ]),
 ]
 
-PAGES = [("index.html", "Home"), ("robots.html", "Robots"), ("platform.html", "Platform"),
-         ("training.html", "Workforce"), ("roadmap.html", "Roadmap"), ("contact.html", "Contact")]
+PAGES = [("index.html", "Home"), ("robots.html", "Robots"), ("modules.html", "Modules"), ("platform.html", "Software"),
+         ("simulator.html", "Simulator"), ("training.html", "Workforce"), ("roadmap.html", "Roadmap"), ("contact.html", "Contact")]
+SIM_URL = "https://builderspace.tech/sim/"
 
 e = html.escape
 
@@ -140,7 +162,7 @@ def page(fname, title, desc, body):
   <p>Designed and built in Louisiana and Nebraska. Part of <a href="https://builderspace.tech">BuilderSpace</a>.</p>
   <p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
   <div class="fnav">{"".join(f'<a href="{f}">{n}</a>' for f, n in PAGES)}</div>
-  <p class="fine">Robots shown are in design and simulation; images are simulation renders. Dates are targets and may change.
+  <p class="fine">Robots shown are in design and simulation; images are simulation renders or concept CAD. Dates are targets and may change.
   Specifications are preliminary. Nothing on this site is an offer to sell securities.</p>
 </div></footer>
 <script src="site.js" defer></script>
@@ -156,6 +178,19 @@ def robot_card(r, big=False):
   <div class="rb"><h3><span class="rid">{e(rid)}</span> {e(name.split(' ', 1)[1])}</h3>
   <p>{e(short)}</p>{f'<p class="mut">{e(long)}</p>' if big else ''}
   <dl><div><dt>Built in</dt><dd>{plant}</dd></div><div><dt>Stage</dt><dd>{STAGE[stage]}</dd></div><div><dt>Target</dt><dd>{year}</dd></div></dl></div>
+</article>"""
+
+
+def cat_card(m):
+    haz = '<span class="haz">Dangerous job</span>' if m["hazard"] else ""
+    plant = f'<div><dt>Built in</dt><dd>{e(m["plant"])}</dd></div>' if m["plant"] else ""
+    more = e(m["what"]) if m["what"] != m["short"] else ""
+    helps = f'<p class="mut"><b>Helps:</b> {e(m["helps"])}</p>' if m["helps"] and not m["helps"].startswith("General") else ""
+    return f"""<article class="robot" data-group="{m['group']}" data-haz="{int(m['hazard'])}" data-q="{e((m['id'] + ' ' + m['name'] + ' ' + m['short'] + ' ' + m['what'] + ' ' + m['helps'] + ' ' + m['sector']).lower())}">
+  <div class="ph{' cad' if '/cad/' in m['img'] else ''}"><img src="{m['img']}" alt="{e(m['id'] + ' ' + m['name'])}, {'concept CAD' if '/cad/' in m['img'] else 'simulation render'}" loading="lazy" width="720" height="540"><span class="tag g-{m['group']}">{e(GNAME[m['group']])}</span>{haz}</div>
+  <div class="rb"><h3><span class="rid">{e(m['id'])}</span> {e(m['name'])}</h3>
+  <p>{e(m['short'])}</p>{f'<details><summary>More</summary><p class="mut">{more}</p>{helps}</details>' if (more or helps) else ''}
+  <dl>{plant}<div><dt>Stage</dt><dd>{CSTAGE[m['stage']]}</dd></div><div><dt>Target</dt><dd>{m['target']}{'+' if m['stage'] == 'concept' else ''}</dd></div></dl></div>
 </article>"""
 
 
@@ -209,19 +244,18 @@ def build():
 </div></section>
 
 <section class="band facts"><div class="wrap fgrid">
-  <div><b>{len(ROBOTS)}</b><span>robots in the line, from a SCARA to a roofing gantry</span></div>
+  <div><b>{N}</b><span>robots designed, from a SCARA arm to an underwater welding ROV</span></div>
   <div><b>2</b><span>US plants: Louisiana for mobile and jobsite robots, Nebraska for arms and cells</span></div>
-  <div><b>1</b><span>shared family of joint modules, controller and software across every model</span></div>
+  <div><b>24</b><span>shared BX modules that every robot is built from</span></div>
   <div><b>~1,000</b><span>trade scenarios our robots are designed and tested against</span></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Three product lines, one platform</h2>
-  <p class="sub">Every robot is built from the same in-house joint modules, the same controller board and the same software, so a shop that learns one can run them all.</p>
+  <h2>One platform, every kind of hard work</h2>
+  <p class="sub">Every robot is built from the same BX modules, controllers and software, so a shop that learns one can run them all, and one set of spares keeps a mixed fleet running.</p>
   <div class="cols3">
-    <a class="pillar" href="robots.html#core"><h3>Core line</h3><p>S1 Swift, A1 Forge, T1 Tender, M2 Rover and H3 Titan: arms, a machine-tending cell, a mobile manipulator and a dual-arm humanoid for factories, labs and warehouses.</p><span>Core robots</span></a>
-    <a class="pillar" href="robots.html#trades"><h3>Construction and trades</h3><p>Welding, layout, overhead drilling, rebar tying, finishing, sewing and excavator autonomy: robots that take the repetitive hours off skilled crews.</p><span>Trades robots</span></a>
-    <a class="pillar" href="robots.html#danger"><h3>Dangerous jobs</h3><p>Roofing, confined spaces, work zones, logging and foundry grinding: robots chosen by fatality and injury data, built to move people out of harm's way.</p><span>Dangerous-jobs robots</span></a>
+    {"".join(f'<a class="pillar" href="robots.html#{g}"><h3>{n}</h3><p>{d}</p><span>{sum(1 for m in CATALOG if m["group"] == g)} robots</span></a>' for g, n, d in GROUPS)}
+    <a class="pillar haz-p" href="robots.html#hazard"><h3>Dangerous jobs first</h3><p>{NHAZ} of our robots take people out of the most dangerous part of a job: roofs, trenches, live lines, confined spaces, work zones and the jet zone. Crews stay in charge, out of harm's way.</p><span>Dangerous-job robots</span></a>
   </div>
 </div></section>
 
@@ -229,7 +263,7 @@ def build():
   <h2>The core line</h2>
   <p class="sub">Five robots, designed and simulated, with drawings, build plans and simulation models done. First production is planned for 2028.</p>
   <div class="rgrid five">{"".join(robot_card(r) for r in core)}</div>
-  <p><a class="more" href="robots.html">All {len(ROBOTS)} robots</a></p>
+  <p><a class="more" href="robots.html">All {N} robots</a></p>
 </div></section>
 
 <section class="band"><div class="wrap split">
@@ -255,10 +289,19 @@ def build():
   <p><a class="btn" href="training.html">Workforce and training</a></p></div>
   <div><h2>Software that runs the fleet</h2>
   <p>A robot operating system built on ROS 2, a US-hosted fleet cloud, AI agents that turn a job into robot tasks, and simulation and AR/VR modules for training people and robots before anything moves on site.</p>
-  <p><a class="btn ghost" href="platform.html">The platform</a></p></div>
+  <p><a class="btn ghost" href="platform.html">The software</a></p></div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band"><div class="wrap split">
+  <div><h2>Built from 24 shared modules</h2>
+  <p class="sub">Joints, controllers, batteries, sensors, frames, wheels, tracks and tool ports are standard BX modules. A new robot is mostly a new arrangement, which is how one team can design {N} robots and one plant can build them.</p>
+  <p><a class="btn" href="modules.html">The BX modular platform</a></p></div>
+  <div><h2>Try them in ForgeSim</h2>
+  <p class="sub">Our browser simulator puts the robots to work on real trade tasks in factory, jobsite and field worlds. Train a skill, record a dataset or step into VR, before a robot ships.</p>
+  <p><a class="btn ghost dk" href="simulator.html">About ForgeSim</a></p></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
   <h2>Where we are going</h2>
   <div class="tl short">{"".join(f'<div class="yr"><h3>{y}</h3><ul>{"".join(f"<li>{e(t)}</li>" for _, t in items[:3])}</ul></div>' for y, items in ROADMAP[:3])}</div>
   <p><a class="more" href="roadmap.html">Full roadmap</a></p>
@@ -275,30 +318,92 @@ def build():
                              home))
 
     # ---------------------------------------------------------------- robots
-    sections = ""
-    for fam, intro in [("core", "Five robots for factories, labs and warehouses. Designs, drawings, build plans and simulation models are complete."),
-                       ("trades", "Robots for construction and the skilled trades, built on the core line's arms and bases."),
-                       ("danger", "Ranked by fatality and injury data: each one takes people out of the most dangerous part of a job. Crews still supervise the work.")]:
-        rs = [r for r in ROBOTS if r[2] == fam]
-        sections += f"""<section class="band fam{' alt' if fam == 'trades' else ''}" id="{fam}" data-family="{fam}"><div class="wrap">
-  <h2>{FAMILY[fam]}</h2><p class="sub">{intro}</p>
-  <div class="rgrid">{"".join(robot_card(r, True) for r in rs)}</div></div></section>"""
+    secs = "".join(f"""<section class="band fam{' alt' if k % 2 else ''}" id="{g}" data-group="{g}"><div class="wrap">
+  <h2>{n} <small>{sum(1 for m in CATALOG if m['group'] == g)}</small></h2><p class="sub">{d}</p>
+  <div class="rgrid">{"".join(cat_card(m) for m in CATALOG if m['group'] == g)}</div></div></section>""" for k, (g, n, d) in enumerate(GROUPS))
     robots = f"""
 <section class="hero small"><div class="wrap">
-  <p class="kicker">The lineup</p><h1>{len(ROBOTS)} robots, one family of parts</h1>
-  <p class="lede">Every model shares our joint modules, controller and software, and every one ships with a simulation model so you can test the job before the robot arrives.</p>
-  <div class="filters" role="group" aria-label="Filter robots"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="core">Core line</button><button type="button" aria-pressed="false" data-f="trades">Trades</button><button type="button" aria-pressed="false" data-f="danger">Dangerous jobs</button></div>
+  <p class="kicker">The lineup</p><h1>{N} robots, one family of parts</h1>
+  <p class="lede">Five core robots are designed and simulated. Twenty more trade and dangerous-job robots are in concept with simulation models, and the rest are concepts built from the same modules, ready to move up when pilot customers ask for them.</p>
+  <div class="filters" role="group" aria-label="Filter robots"><button type="button" aria-pressed="true" data-f="all">All {N}</button>{"".join(f'<button type="button" aria-pressed="false" data-f="{g}">{n}</button>' for g, n, _ in GROUPS)}<button type="button" aria-pressed="false" data-f="hazard">Dangerous jobs</button></div>
+  <label class="search"><span>Search by trade, task or model</span><input id="q" type="search" placeholder="welding, roofing, sewing, live line, A1" autocomplete="off"></label>
+  <p class="count" id="count" role="status"></p>
 </div></section>
-{sections}
+{secs}
 <section class="band"><div class="wrap split">
-  <div><h2>Shared joint modules</h2><p class="sub">Three sizes of joint, each with an in-house reducer, dual absolute encoders and a fail-safe brake, built by our own S1 cells. The same modules move every arm, base and gantry in the line, so parts, training and service carry across.</p></div>
-  <div><h2>Simulation-ready</h2><p class="sub">Each robot comes with URDF and MuJoCo models that match the hardware, so integrators and schools can plan cells, train skills and test safety in simulation first.</p></div>
+  <div><h2>Stages, plainly</h2><ul class="ticks"><li><b>Designed + simulated:</b> drawings, bill of materials, build plan and a matching simulation model.</li><li><b>Concept + simulation:</b> concept design, bill of materials and a simulation model that passes its task tests.</li><li><b>Concept:</b> concept CAD from BX modules and a bill of materials. Built when pilot demand is there.</li></ul></div>
+  <div><h2>Simulation-ready</h2><p class="sub">Robots come with URDF and MuJoCo models that match the hardware, and run in <a href="simulator.html">ForgeSim</a>, so integrators and schools can plan cells, train skills and test safety in simulation first.</p></div>
 </div></section>
-<section class="band cta"><div class="wrap"><h2>Pricing and availability</h2><p>Pilot pricing is set per site. Tell us which robot and which job, and we will send a quote and a pilot plan.</p><div class="ctas"><a class="btn" href="contact.html#pilot">Request a pilot quote</a></div></div></section>
+<section class="band cta"><div class="wrap"><h2>Pricing and availability</h2><p>Pilot pricing is set per site. Tell us which robot and which job, and we will send a quote and a pilot plan. Don't see your job? Tell us anyway: most new robots are a new arrangement of modules we already make.</p><div class="ctas"><a class="btn" href="contact.html#pilot">Request a pilot quote</a></div></div></section>
 """
     write("robots.html", page("robots.html", "Robots",
-                              "The BuilderSpace Robotics lineup: core arms and mobile robots, construction and trades robots, and robots for the most dangerous jobs.",
+                              f"All {N} BuilderSpace Robotics robots: core arms and mobile robots, construction, infrastructure, factory, apparel and farm robots, with dangerous jobs first.",
                               robots))
+
+    # ---------------------------------------------------------------- modules
+    mods = [
+        ("Joint cartridges", "Four sizes, from wrists to drive wheels and winches. Each is a sealed motor, gearbox, encoders and brake that swaps in minutes."),
+        ("Controllers", "A safety controller on every robot, and an AI controller where the robot needs vision and planning. Same boards, same software."),
+        ("Power", "A swappable 48 V lithium iron phosphate battery and a mains power unit, shared by every model."),
+        ("Safety and sensing", "A safety I/O and stop node and a stereo depth sensor head, wired with one hybrid power and data cable."),
+        ("Structure and motion", "Aluminium spine extrusion, linear axes, wheel pods, track pods and a lift column. Frames bolt up instead of being welded."),
+        ("Arms and tools", "Six-axis and SCARA arm kits and a universal tool port that takes grippers, torches, spray heads and the crew's own cordless tools."),
+        ("Retrofit kits", "Lever and pedal pods that let excavators, loaders and pile drivers a contractor already owns run remotely or on their own."),
+        ("Field modules", "Subsea sealing and thrusters, and magnetic wheel pods for steel hulls, tanks and piles."),
+    ]
+    modp = f"""
+<section class="hero small"><div class="wrap">
+  <p class="kicker">BX modular platform</p><h1>24 modules. {N} robots.</h1>
+  <p class="lede">We don't design each robot from scratch. Every robot in the line is an arrangement of the same BX modules, which is how we keep quality up, parts in stock and the line made in America.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>The module families</h2>
+  <div class="mgrid">{"".join(f'<div class="mod"><h3>{e(n)}</h3><p>{e(d)}</p></div>' for n, d in mods)}</div>
+</div></section>
+<section class="band alt"><div class="wrap split">
+  <div><h2>What modular means for you</h2><ul class="ticks">
+    <li><b>Repairs in minutes.</b> A joint or battery swaps out on site; the old one comes back to us for rebuild.</li>
+    <li><b>One set of spares.</b> A mixed fleet of arms, crawlers and cells shares the same parts bin.</li>
+    <li><b>Train once.</b> Technicians and operators learn one family of hardware and one software stack.</li>
+    <li><b>New robots faster.</b> When a customer brings a new job, most of the robot already exists.</li></ul></div>
+  <div><h2>Made in our plants</h2><p class="sub">Joint cartridges, controllers and battery packs are assembled in Louisiana and Nebraska, by our own S1 robots where it makes sense, with electronics from US fabs wherever a part exists.</p>
+  <p class="sub">Every model has concept CAD built from these modules. You can see each one on the <a href="robots.html">robots page</a>.</p></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Some of the robots it builds</h2>
+  <div class="rgrid five">{"".join(cat_card(m) for m in CATALOG if m['key'] in ('UW1', 'BG1', 'S4', 'UT1', 'RC2'))}</div>
+</div></section>
+<section class="band cta"><div class="wrap"><h2>Build on BX</h2><p>Integrators, OEMs and research labs: talk to us about using BX modules in your own machines.</p><div class="ctas"><a class="btn" href="contact.html#partners">Talk to us</a></div></div></section>
+"""
+    write("modules.html", page("modules.html", "BX modular platform",
+                               f"The BX modular platform: 24 shared modules that build all {N} BuilderSpace Robotics robots.", modp))
+
+    # ---------------------------------------------------------------- simulator
+    simp = f"""
+<section class="hero small"><div class="wrap">
+  <p class="kicker">ForgeSim</p><h1>Put a robot to work before it ships</h1>
+  <p class="lede">ForgeSim is our robot training simulator. It runs in a web browser, with our robots doing real trade tasks in factory, jobsite and field worlds.</p>
+  <div class="ctas"><a class="btn" href="{SIM_URL}">Open ForgeSim</a><a class="btn ghost" href="contact.html#partners">Use it in a class or lab</a></div>
+</div></section>
+<section class="band shot"><div class="wrap"><a href="{SIM_URL}"><img src="img/forgesim.jpg" alt="ForgeSim running the W1 weld cell on a weld task, with wrist camera, depth and segmentation views" width="1200" height="750"></a></div></section>
+<section class="band facts"><div class="wrap fgrid">
+  <div><b>38</b><span>robots and robot twins to drive</span></div>
+  <div><b>8</b><span>worlds: factory cells, jobsites, roofs, trenches and more</span></div>
+  <div><b>1,506</b><span>tasks drawn from our trade scenario library</span></div>
+  <div><b>0</b><span>installs: it runs in the browser, with VR on a headset</span></div>
+</div></section>
+<section class="band"><div class="wrap cols3">
+  <div class="pillar plain"><h3>For customers</h3><p>See the robot do your job before you buy it. Lay out a cell, check reach and cycle time, and plan safety zones with the same model the robot will run.</p></div>
+  <div class="pillar plain"><h3>For crews and schools</h3><p>Learn to set up, supervise and recover a robot in a browser or in VR. Trade modules follow the way each craft does the work today.</p></div>
+  <div class="pillar plain"><h3>For AI teams</h3><p>Randomized scenes, simulated sensors and recorded demonstrations export as datasets, and simple skills can be trained right in the browser.</p></div>
+</div></section>
+<section class="band alt"><div class="wrap split">
+  <div><h2>What's inside</h2><ul class="ticks"><li>Robot models that match our hardware, from the A1 arm to jobsite crawlers</li><li>Expert task planners and in-browser behavior cloning</li><li>Domain randomization for lighting, parts and placement</li><li>Camera, depth and force sensors</li><li>Dataset export of recorded episodes</li><li>WebXR showroom and teleoperation</li></ul></div>
+  <div><h2>Same tasks, real robots</h2><p class="sub">Tasks in ForgeSim come from the same scenario library our robots are designed and tested against, and a bridge replays them in MuJoCo, so what works in the simulator carries over to the hardware.</p><p class="sub">Robot twins for pilot customers are planned for 2028.</p></div>
+</div></section>
+"""
+    write("simulator.html", page("simulator.html", "ForgeSim simulator",
+                                 "ForgeSim: the BuilderSpace Robotics browser simulator for robot training, crew training in VR and robot datasets.", simp))
 
     # ---------------------------------------------------------------- platform
     layers = [
@@ -371,7 +476,7 @@ def build():
                                "BuilderSpace Robotics roadmap: prototypes in 2027, first production in 2028, the trades line and Nebraska plant in 2029.", road))
 
     # ---------------------------------------------------------------- contact
-    opts = "".join(f'<option>{e(r[1])}</option>' for r in ROBOTS)
+    opts = "".join(f'<option>{e(m["id"] + " " + m["name"])}</option>' for m in CATALOG)
     contact = f"""
 <section class="hero small"><div class="wrap">
   <p class="kicker">Contact</p><h1>Tell us about the work</h1>
@@ -412,7 +517,8 @@ def build():
     write(".nojekyll", "")
     write("llms.txt", f"# {BRAND}\n\n> American-made robots, designed and built in Louisiana and Nebraska, with a robot OS, fleet cloud, AI agents and XR trade training.\n\n"
           + "".join(f"- [{n}]({SITE}/{'' if f == 'index.html' else f})\n" for f, n in PAGES)
-          + "\n## Robots\n" + "".join(f"- {r[1]} ({FAMILY[r[2]]}, built in {r[3]}, target {r[5]}): {r[7]}\n" for r in ROBOTS)
+          + "\n## Robots\n" + "".join(f"- {m['id']} {m['name']} ({GNAME[m['group']]}{', built in ' + m['plant'] if m['plant'] else ''}, {CSTAGE[m['stage']].lower()}, target {m['target']}): {m['short']}\n" for m in CATALOG)
+          + f"\nSimulator: {SIM_URL}\n"
           + f"\nContact: {EMAIL}\n")
 
 

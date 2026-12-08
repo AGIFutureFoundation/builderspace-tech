@@ -1,25 +1,43 @@
 {
-  // Robot filters on robots.html
-  const btns = document.querySelectorAll('.filters button');
-  const fams = document.querySelectorAll('section.fam');
-  const apply = f => {
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    fams.forEach(s => { s.hidden = !(f === 'all' || s.dataset.family === f); });
+  // Robot catalog: group filters, dangerous-job filter and search (robots.html)
+  const btns = [...document.querySelectorAll('.filters button')];
+  const secs = [...document.querySelectorAll('section.fam')];
+  const q = document.getElementById('q');
+  const count = document.getElementById('count');
+  let cur = 'all';
+  const apply = () => {
+    const term = (q && q.value || '').trim().toLowerCase();
+    let shown = 0;
+    secs.forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll('.robot').forEach(card => {
+        const ok = (cur === 'all' || cur === sec.dataset.group || (cur === 'hazard' && card.dataset.haz === '1')) &&
+                   (!term || card.dataset.q.includes(term));
+        card.hidden = !ok; if (ok) n++;
+      });
+      sec.hidden = n === 0; shown += n;
+    });
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === cur)));
+    if (count) count.textContent = `Showing ${shown} robot${shown === 1 ? '' : 's'}.`;
   };
   btns.forEach(b => b.addEventListener('click', () => {
-    apply(b.dataset.f);
-    history.replaceState(null, '', b.dataset.f === 'all' ? location.pathname : '#' + b.dataset.f);
+    cur = b.dataset.f; apply();
+    history.replaceState(null, '', cur === 'all' ? location.pathname : '#' + cur);
   }));
-  if (btns.length && ['core', 'trades', 'danger'].includes(location.hash.slice(1))) apply(location.hash.slice(1));
+  if (q) q.addEventListener('input', apply);
+  if (btns.length) {
+    const h = location.hash.slice(1);
+    if (btns.some(b => b.dataset.f === h)) cur = h;
+    apply();
+  }
 
   // Contact form: builds a mailto link (static site, no backend)
   const form = document.getElementById('inq');
   if (form) {
-    const pre = new URLSearchParams(location.search).get('type');
     const sel = form.querySelector('#f-type');
     const map = {pilot: 'Pilot customer', partners: 'Training partnership', investors: 'Investor materials'};
     const h = location.hash.slice(1);
-    if (map[pre || h]) sel.value = map[pre || h];
+    if (map[h]) sel.value = map[h];
     form.addEventListener('submit', ev => {
       ev.preventDefault();
       const v = n => (form.elements[n].value || '').trim();

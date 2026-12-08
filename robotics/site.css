@@ -133,3 +133,26 @@ footer a{color:var(--yel)}
 @media (max-width:600px){body{font-size:16px}header.top{position:static}header nav{gap:0 .9rem}.foot{grid-template-columns:minmax(0,1fr)}.fgrid b{font-size:2rem}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rgrid.five{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 dd{white-space:nowrap}
+
+/* v2: full catalog, modules, simulator */
+.cols3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pillar.haz-p{border-top-color:var(--yel);background:light-dark(#fffbea,#1e2a1c)}
+h2 small{font-size:.55em;color:var(--mut);font-weight:700;margin-left:.3rem}
+.robot .ph.cad{background:#e9eef0}
+.tag.g-core{background:var(--deep)}.tag.g-construction{background:var(--org)}.tag.g-infrastructure{background:#2f6f86}
+.tag.g-industry{background:#5a6b7a}.tag.g-apparel{background:#7b3f61}.tag.g-food{background:#4f6b2a}
+.haz{position:absolute;right:0;top:0;background:var(--yel);color:#1a1a1a;font-size:.78rem;font-weight:700;padding:.2rem .55rem}
+details{margin:0 0 .5rem}details summary{cursor:pointer;font-weight:700;color:var(--orgtxt);min-height:32px;display:flex;align-items:center}
+details p{margin:.3rem 0}
+.search{display:grid;gap:.3rem;margin-top:1rem;max-width:34rem;font-weight:700}
+.search input{font:inherit;font-size:16px;padding:.65rem .8rem;border:0;min-height:44px;border-radius:0;width:100%;color:#1a1a1a;background:#fff}
+.count{margin:.6rem 0 0;color:#cfe0e6;font-size:.95rem}
+.robot[hidden]{display:none}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:1.2rem}
+.mod{border:1px solid var(--line);border-left:6px solid var(--org);padding:1rem 1.1rem;background:var(--card)}
+.mod p{margin:.2rem 0 0;color:var(--mut)}
+dl{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}dl>div{flex:0 1 auto}dd{white-space:normal}
+.pillar.haz-p{grid-column:1/-1}
+.band.shot{background:var(--deep);padding:0 0 clamp(28px,4vw,56px)}
+.band.shot img{width:100%;border:1px solid #2a4a58;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+@media (max-width:600px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.rb{padding:.7rem}.rb h3{font-size:1rem}.rb p{font-size:.9rem}dl{font-size:.78rem;gap:.3rem .8rem}.tag{font-size:.7rem}.haz{font-size:.7rem}}

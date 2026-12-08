@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://robotics.builderspace.tech/</loc></url>
   <url><loc>https://robotics.builderspace.tech/robots.html</loc></url>
+  <url><loc>https://robotics.builderspace.tech/modules.html</loc></url>
   <url><loc>https://robotics.builderspace.tech/platform.html</loc></url>
+  <url><loc>https://robotics.builderspace.tech/simulator.html</loc></url>
   <url><loc>https://robotics.builderspace.tech/training.html</loc></url>
   <url><loc>https://robotics.builderspace.tech/roadmap.html</loc></url>
   <url><loc>https://robotics.builderspace.tech/contact.html</loc></url>

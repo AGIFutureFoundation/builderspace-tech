@@ -1,10 +1,12 @@
 # robotics.builderspace.tech
 
-Public site for BuilderSpace Robotics: six static pages (home, robots, platform, workforce, roadmap, contact).
+Public site for BuilderSpace Robotics: eight static pages (home, robots, modules, software, simulator, workforce, roadmap, contact).
 
 - Edit text and robot data in `build.py`, then run `python3 build.py` to regenerate the HTML.
 - Styles in `site.css`, behaviour (robot filters, contact form) in `site.js`. No build tools or dependencies.
-- Images in `img/` are simulation renders of each robot.
+- Robot data: `data/catalog.json` (60 models, public fields only), exported from the project's planning data with `python3 tools/export_catalog.py <project-files-dir>`.
+- Images: `img/*.jpg` are simulation renders; `img/cad/*.jpg` are concept-CAD renders of the BX models; `img/forgesim.jpg` is a ForgeSim screenshot.
+- The Simulator page links to ForgeSim at builderspace.tech/sim/ (PR #2).
 - The contact address comes from `SITE_CONTACT_EMAIL` at build time; the default is a placeholder.
 - Keep internal costs, margins and funding figures off this site.
 
