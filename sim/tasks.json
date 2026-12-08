@@ -1550,5 +1550,12 @@
 ["levee-and-shoreline-mapping","surveyors","trade","DR1","Map a levee and marsh edge to cm accuracy; no-fly / waiver check first","survey","mud, tides, drowning",4,4,2,"marsh"],
 ["alarm-response-drone-dock","security","trade","DR2","Launch on a fence alarm, look with thermal and guide the guard","patrol","assault, ambush",4,4,2,"site"],
 ["home-worst-air-room-patrol","community","trade","HM1","Find the room with the worst air and run the cleaner there","patrol","asthma triggers",2,3,1,"interior"],
-["small-shop-night-watch","security","trade","HM2","Patrol a home or shop at night with video kept on the device","patrol","break-in confrontation",3,3,1,"interior"]
+["small-shop-night-watch","security","trade","HM2","Patrol a home or shop at night with video kept on the device","patrol","break-in confrontation",3,3,1,"interior"],
+["scaffold-erect-frame-bays","laborers","trade","H3","Set scaffold frames, braces and planks for two bays; competent person tags it before use","place","scaffold collapse, fall from scaffold, struck-by dropped parts",4,3,3,"site"],
+["scaffold-daily-inspection","laborers","trade","M2","Walk a tagged scaffold and photo-check base plates, ties, guardrails and planking before shift","inspect","scaffold collapse, fall from scaffold",4,3,1,"site"],
+["scaffold-dismantle-top-down","laborers","trade","A1","Strip planks and braces top-down and lower them, nobody under the bay","pick","scaffold collapse, struck-by dropped parts, fall",4,3,3,"site"],
+["concrete-core-drilling-slab","operating engineers","trade","D2","Wet core-drill penetrations through a slab after GPR scan; slurry vacuumed","drill","respirable crystalline silica, embedded conduit strike, kickback",4,4,2,"slab"],
+["masonry-saw-cut-block","bricklayers","trade","S3","Wet-cut CMU block to length on the guarded saw; Table 1 controls","cut","respirable crystalline silica, blade contact, noise",4,3,1,"factory"],
+["slab-grind-and-polish","cement masons","trade","F2","Grind a slab with shroud and HEPA vacuum before coating","grind","respirable crystalline silica, noise, vibration",4,3,2,"slab"],
+["tuckpoint-mortar-joints","bricklayers","trade","G1","Rake out mortar joints with a shrouded grinder and vacuum","grind","respirable crystalline silica, noise",4,3,1,"factory"]
 ]
