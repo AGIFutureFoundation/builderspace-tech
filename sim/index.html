@@ -147,10 +147,11 @@ em.risk,em.val{font-style:normal;border-radius:4px;padding:0 4px;background:#2a1
     <div class="pane" id="pane-safe" hidden>
       <h3>Safety and sign-off</h3>
       <label class="chk"><input type="checkbox" id="hitl"> Supervisor sign-off required (human in the loop)</label>
+      <label class="chk"><input type="checkbox" id="drill"> Detection-off drill: you are the safety system. Press E-stop (X key, button or VR grip) when a co-worker enters the zone</label>
       <div class="sl" style="grid-template-columns:96px 1fr"><span>Signing as</span><input id="op-name" placeholder="your name or crew ID" style="background:#0d141d;border:1px solid var(--line);border-radius:8px;padding:7px"></div>
       <div class="btns"><button class="btn pri" id="btn-approve">Sign off</button><button class="btn" id="btn-takeover">Take over</button><button class="btn" id="btn-estop" style="background:#5a1620;border-color:var(--bad)">E-stop</button></div>
       <div id="safety"></div>
-      <p class="note">Each task carries the OSHA rules and union procedures for its hazards. With sign-off on, trainees tick each step, then sign off at the start and end. Protective stops (a person in the zone), E-stops, takeovers, injected faults and every sign-off are written into the dataset, so the robot OS learns from them.</p>
+      <p class="note">Each task carries the OSHA rules and union procedures for its hazards. With sign-off on, trainees tick each step, then sign off at the start and end. In crew mode the robot holds while a journeyman does the skilled check, and slows to 25% speed when anyone is near. Headset and controller poses are recorded in VR/AR. Protective stops (a person in the zone), E-stops, takeovers, injected faults and every sign-off are written into the dataset, so the robot OS learns from them.</p>
     </div>
     <div class="pane" id="pane-rand" hidden>
       <h3>Domain randomization</h3>
