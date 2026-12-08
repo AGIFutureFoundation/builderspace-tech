@@ -87,6 +87,14 @@ kbd{background:#1a2737;border:1px solid #2c4260;border-radius:4px;padding:0 5px;
 a{color:#7fb6ff}
 @media(max-width:1000px){.app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto auto;height:auto}main{min-height:62vh}aside{border-right:0;border-top:1px solid var(--line)}.side{border-left:0;border-top:1px solid var(--line)}#robots{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}aside{order:3}.side{order:2}}
 @media(max-width:600px){#sensors canvas{width:96px;height:72px}#sensors{right:6px;bottom:6px;gap:4px}#hud{font-size:12px}}
+.haz{color:var(--warn)}.stop{color:#fff;background:var(--bad);border-radius:4px;padding:0 6px}.so{color:#9fd0ff}
+.sop{background:#0d141d;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0}.sop h4{margin:0 0 2px;font:600 15px Barlow}.sop h4 span{font-weight:400;color:var(--mute);font-size:12px;display:block}
+em.risk,em.val{font-style:normal;border-radius:4px;padding:0 4px;background:#2a1e10;color:var(--warn)}em.val{background:#0f2a22;color:var(--acc)}em.r5{background:#3a1218;color:#ff8a95}
+#arslot button,#ARButton{position:static!important;transform:none!important;width:100%!important;left:auto!important;bottom:auto!important;background:#6a4bd6!important;border-radius:8px!important}
+#touch{position:absolute;left:12px;bottom:12px;display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:4px}
+#touch button{background:rgba(16,26,38,.85);border:1px solid #2c4260;border-radius:10px;font-size:16px;touch-action:none}
+#touch [data-k=w]{grid-column:2;grid-row:1}#touch [data-k=a]{grid-column:1;grid-row:2}#touch [data-k=d]{grid-column:3;grid-row:2}#touch [data-k=s]{grid-column:2;grid-row:3}#touch [data-k=e]{grid-column:1;grid-row:1;font-size:12px}#touch [data-k=q]{grid-column:3;grid-row:1;font-size:12px}
+@media(pointer:coarse){#touch{display:grid}#sensors{display:none}}
 @media(prefers-reduced-motion:reduce){#flash{transition:none}}
 </style>
 </head>
@@ -94,11 +102,11 @@ a{color:#7fb6ff}
 <div class="app">
   <header>
     <h1>Forge<em>Sim</em></h1>
-    <p>Train robot policies on <b id="lib-count">1,506</b> union-trade and robot tasks, with domain randomization, recorded datasets, in-browser imitation learning and a VR mode.</p>
+    <p>Train robot policies on <b id="lib-count">1,506</b> union-trade, high-risk and robot tasks, with OSHA safety procedures, human sign-off, domain randomization, recorded datasets, in-browser imitation learning, VR, AR and touch.</p>
     <span id="fps"></span>
   </header>
   <aside>
-    <div class="lab"><span>Robot</span><select id="filt" aria-label="Filter robots" style="width:auto;padding:4px 8px;font-size:14px"><option value="all">All 24 built</option><option value="top">Top 20 shortlist</option><option value="club">Featured</option></select></div>
+    <div class="lab"><span>Robot</span><select id="filt" aria-label="Filter robots" style="width:auto;padding:4px 8px;font-size:14px"><option value="all">All built</option><option value="spec">High-risk specialty</option><option value="top">Top 20 shortlist</option></select></div>
     <div id="robots"></div>
     <div class="lab"><span id="task-count">Tasks</span></div>
     <input type="search" id="task-search" placeholder="Search tasks or trades (welders, roofers…)" aria-label="Search tasks">
@@ -113,12 +121,13 @@ a{color:#7fb6ff}
       <figure><canvas id="s-depth" width="192" height="144"></canvas><figcaption>Mast depth</figcaption></figure>
       <figure><canvas id="s-seg" width="192" height="144"></canvas><figcaption>Segmentation</figcaption></figure>
     </div>
+    <div id="touch" aria-label="Touch controls"><button data-k="w">▲</button><button data-k="a">◀</button><button data-k="d">▶</button><button data-k="s">▼</button><button data-k="e">Up</button><button data-k="q">Dn</button></div>
     <div id="flash" role="status"></div>
     <div id="loading">Loading robots…</div>
   </main>
   <section class="side">
     <div class="tabs" role="tablist">
-      <button class="on" data-tab="run">Run</button><button data-tab="rand">World</button><button data-tab="data">Data</button><button data-tab="train">Train</button><button data-tab="vr">VR</button>
+      <button class="on" data-tab="run">Run</button><button data-tab="safe">Safety</button><button data-tab="rand">World</button><button data-tab="data">Data</button><button data-tab="train">Train</button><button data-tab="vr">VR</button>
     </div>
     <div class="pane" id="pane-run">
       <h3>Policy</h3>
@@ -135,6 +144,14 @@ a{color:#7fb6ff}
       <p class="muted">Teleop: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move the tool target, <kbd>Q</kbd><kbd>E</kbd> down/up, arrows drive mobile bases. <kbd>Space</kbd> pause, <kbd>N</kbd> new episode, <kbd>R</kbd> replay seed.</p>
       <p class="note">The browser runs a kinematic model with joint lag, speed limits, latency and sensor noise. Contact physics and torque limits run in the MuJoCo bridge (Python), using the same robots, tasks and episode format.</p>
     </div>
+    <div class="pane" id="pane-safe" hidden>
+      <h3>Safety and sign-off</h3>
+      <label class="chk"><input type="checkbox" id="hitl"> Supervisor sign-off required (human in the loop)</label>
+      <div class="sl" style="grid-template-columns:96px 1fr"><span>Signing as</span><input id="op-name" placeholder="your name or crew ID" style="background:#0d141d;border:1px solid var(--line);border-radius:8px;padding:7px"></div>
+      <div class="btns"><button class="btn pri" id="btn-approve">Sign off</button><button class="btn" id="btn-takeover">Take over</button><button class="btn" id="btn-estop" style="background:#5a1620;border-color:var(--bad)">E-stop</button></div>
+      <div id="safety"></div>
+      <p class="note">Each task carries the OSHA rules and union procedures for its hazards. With sign-off on, trainees tick each step, then sign off at the start and end. Protective stops (a person in the zone), E-stops, takeovers, injected faults and every sign-off are written into the dataset, so the robot OS learns from them.</p>
+    </div>
     <div class="pane" id="pane-rand" hidden>
       <h3>Domain randomization</h3>
       <p class="muted">Each new episode samples a world from these ranges. 0% fixes the factor, 100% uses the full range. Every sample is saved with the episode.</p>
@@ -145,8 +162,15 @@ a{color:#7fb6ff}
       <div class="sl"><span>Dynamics</span><input type="range" min="0" max="1" step="0.05" data-dr="dynamics"><output></output></div>
       <div class="sl"><span>Sensor noise</span><input type="range" min="0" max="1" step="0.05" data-dr="noise"><output></output></div>
       <div class="sl"><span>Expert noise</span><input type="range" min="0" max="1" step="0.05" data-dr="dart"><output></output></div>
+      <div class="sl"><span>Co-workers</span><input type="range" min="0" max="1" step="0.05" data-dr="people"><output></output></div>
+      <div class="sl"><span>Faults</span><input type="range" min="0" max="1" step="0.05" data-dr="faults"><output></output></div>
+      <div class="sl"><span>Weather</span><input type="range" min="0" max="1" step="0.05" data-dr="weather"><output></output></div>
       <p class="note">Lighting: sun angle, colour, haze, exposure. Materials: floor and wall textures. Dynamics: joint lag, speed limit, 0–2 step latency, payload. Expert noise perturbs the expert while keeping clean labels, so learned policies see recoveries.</p>
       <div class="btns"><button class="btn pri" id="btn-rand">Sample new world</button></div>
+      <p class="note">Co-workers: chance a person (or a diver) walks through the work zone and triggers protective stops. Faults: chance of a slow joint, sensor dropout, battery sag, tilt or current/gust. Weather: rain and fog outdoors.</p>
+      <h3 style="margin-top:14px">Run plan</h3>
+      <p class="muted">Load a run plan from the robot OS (robot, task, seed and randomization per run) to fill the gaps in your data. Also works as <code>?plan=URL</code>.</p>
+      <input type="file" id="plan-file" accept=".json,application/json" aria-label="Load run plan">
     </div>
     <div class="pane" id="pane-data" hidden>
       <h3>Dataset</h3>
@@ -171,10 +195,13 @@ a{color:#7fb6ff}
     <div class="pane" id="pane-vr" hidden>
       <h3>VR</h3>
       <div id="vrslot"></div>
+      <div id="arslot" style="margin-top:8px;position:relative;min-height:46px"></div>
+      <p class="muted">AR (Android Chrome, Quest passthrough): the robot and its task appear on your real floor at full size, for tailgate talks and site walk-throughs. On a phone or tablet without AR, use the on-screen pad to teleoperate.</p>
       <p class="muted">On a Quest or other WebXR headset, open this page in the headset browser and press Enter VR. You stand beside the robot at full scale. Hold the trigger to teleoperate: the tool follows your controller and every move is recorded as a demonstration.</p>
       <div class="btns"><button class="btn" id="btn-show">Showroom: featured models</button><button class="btn" id="btn-show-all">Showroom: all 24 built</button></div>
       <p class="note">The showroom puts every robot on a turntable at real scale (large machines scaled to fit), cycling through its task pose. Enter VR from the showroom to walk the line. The claude.ai preview cannot start a headset session; use the GitHub Pages copy.</p>
     </div>
+    
   </section>
 </div>
 <script src="robots.js"></script>
