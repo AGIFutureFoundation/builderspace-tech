@@ -38,6 +38,9 @@
     const map = {pilot: 'Pilot customer', partners: 'Training partnership', investors: 'Investor materials'};
     const h = location.hash.slice(1);
     if (map[h]) sel.value = map[h];
+    const want = new URLSearchParams(location.search).get('robot');
+    const rsel = form.querySelector('#f-robot');
+    if (want && rsel) { const o = [...rsel.options].find(o => o.dataset.key === want); if (o) rsel.value = o.value; }
     form.addEventListener('submit', ev => {
       ev.preventDefault();
       const v = n => (form.elements[n].value || '').trim();

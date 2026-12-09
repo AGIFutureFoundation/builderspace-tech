@@ -17,3 +17,17 @@ it already has `CNAME` (robotics.builderspace.tech), `.nojekyll`, `404.html`, `s
 Until then it is served at builderspace.tech/robotics/.
 
 DNS: add `CNAME robotics -> agifuturefoundation.github.io` at the builderspace.tech DNS host.
+
+## Robot pages
+
+build.py also writes one page per catalog robot (`robot-<id>.html`, 60 in all) with what it does, who it helps,
+stage and target year, related robots and a pilot link that preselects the robot on the contact form.
+
+## Moving to its own repository
+
+This folder is self-contained. To serve robotics.builderspace.tech, copy it to the root of a new repository
+(for example `robotics-builderspace-tech`), then in that repo's Settings > Pages choose "GitHub Actions" as the source.
+`.github/workflows/pages.yml` builds the site and deploys only the public files (no build scripts or data).
+Set the repository variable `SITE_CONTACT_EMAIL` for the real contact address.
+GitHub Pages from a private repository needs a paid GitHub plan (Pro, Team or Enterprise); the published site itself is always public.
+Then add the DNS record: CNAME `robotics` -> `agifuturefoundation.github.io`.

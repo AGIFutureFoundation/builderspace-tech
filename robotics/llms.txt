@@ -12,66 +12,66 @@
 - [Contact](https://robotics.builderspace.tech/contact.html)
 
 ## Robots
-- A1 Forge (Core line, built in Nebraska, designed + simulated, target 2028): 6-axis collaborative arm for machine tending, inspection and lab work.
-- S1 Swift (Core line, built in Nebraska, designed + simulated, target 2028): 4-axis SCARA for fast pick-and-place, kitting and screwdriving.
-- T1 Tender (Core line, built in Nebraska, designed + simulated, target 2028): CNC machine-tending cell: an A1 on a 3 m rail that loads two to four machines.
-- W1 Weld Cell (Construction and trades, built in Nebraska, concept + simulation, target 2029): MIG weld cell for repeat parts, built for the welder shortage.
-- L1 Layout Marker (Construction and trades, built in Nebraska, concept + simulation, target 2029): Prints the BIM layout straight onto a slab.
-- M2 Rover (Core line, built in Louisiana, designed + simulated, target 2028): Mobile manipulator that moves parts, totes and kits between stations.
-- D2 Overhead Driller (Construction and trades, built in Louisiana, concept + simulation, target 2029): Drills ceiling anchors from the model, with dust capture.
-- R2 Rebar Tier (Construction and trades, built in Louisiana, concept + simulation, target 2029): Ties rebar mats on slabs and bridge decks.
-- H3 Titan (Core line, built in Louisiana, designed + simulated, target 2028): Wheeled dual-arm humanoid for two-handed assembly, packing and research.
-- K1 Operator Kit (Construction and trades, built in Louisiana, concept + simulation, target 2029): Autonomy and remote-operation retrofit for excavators and skid-steers.
-- F2 Finisher (Construction and trades, built in Louisiana, concept + simulation, target 2029): Drywall sanding and paint spraying.
-- RF1 Roof Runner (Construction and trades, built in Louisiana, concept + simulation, target 2029): Lays and nails shingles on steep roofs while the crew stays on the ground.
-- C3 Confined-Space Crawler (Construction and trades, built in Louisiana, concept + simulation, target 2029): Cleans, samples and inspects inside tanks and vessels so no one has to enter.
-- R2-S Deck Stud Welder (Construction and trades, built in Louisiana, concept + simulation, target 2029): Shoots shear studs on composite deck edges.
-- Z1 Cone Arm (Construction and trades, built in Nebraska, concept + simulation, target 2029): Truck-mounted arm that places and picks up work-zone cones.
-- K1-F Forestry Kit (Construction and trades, built in Louisiana, concept + simulation, target 2030): Remote and assisted operation for feller-bunchers and loaders.
-- G1 Grind Cell (Construction and trades, built in Nebraska, concept + simulation, target 2030): Force-controlled grinding of foundry risers and flash.
-- X1 Demo Kit (Construction and trades, built in Louisiana, concept + simulation, target 2030): Remote breaker and demolition kit on the K1 lever pod; operator outside the collapse zone
-- S3 Cut Station (Construction and trades, built in Nebraska, concept + simulation, target 2030): Auto-fed miter saw cell that cuts studs, plate, trim and conduit from the BIM cut list
-- U1 Tool Head (Construction and trades, built in Nebraska, concept + simulation, target 2030): Quick-change flange so any of our arms uses the crew's US cordless tools
-- P1 Spray Coater (Construction and trades, built in Louisiana, concept + simulation, target 2030): M2 + A1 spraying primer, fireproofing and coatings to film thickness
-- A2 Fabric Cut Cell (Apparel and textiles, built in Nebraska, concept + simulation, target 2030): Roll spreader and oscillating-knife gantry for cut rooms
-- N2 Seam Line (Apparel and textiles, built in Nebraska, concept + simulation, target 2030): Three N1 stitch cells fed by one A1 on a rail
-- F3 Fold and Bag Cell (Apparel and textiles, built in Nebraska, concept + simulation, target 2030): Fold plates, A1 and poly-bagger for uniforms and scrubs
-- B1 Block Lift Assist (Construction and trades, built in Louisiana, concept, target 2031): Lifts and places concrete block to the mason's string line; the mason sets mortar and finishes
-- RB1 Rebar Cage Cell (Construction and trades, built in Louisiana, concept, target 2031): Ties pile, column and beam cages in the yard from the bar schedule, 2 tie heads in parallel
-- LP1 Line Striper (Construction and trades, built in Nebraska, concept, target 2031): Paints parking stalls, crosswalks and stencils from a CAD layout by GPS, without a crew walking in traffic
-- RC1 Recycling Sort Cell (Factories, labs and logistics, built in Nebraska, concept, target 2031): Picks recyclables and contaminants from the belt at 80 picks/min, with a material model updated across sites
-- Q1 Upholstery Sewing Cell (Apparel and textiles, built in Nebraska, concept, target 2031): Sews large panels and quilting patterns from CAD for seats, furniture and marine covers
-- E1 Conduit Bend Cell (Construction and trades, built in Nebraska, concept, target 2031): Bends offsets, kicks and saddles from the BIM conduit run and labels each piece for prefab racks
-- LG1 Truck Unloader (Factories, labs and logistics, built in Louisiana, concept, target 2031): Drives into a trailer and moves boxes onto the conveyor at 600+ boxes an hour; the worker supervises from the dock
-- N3 Pocket and Hem Cell (Apparel and textiles, built in Nebraska, concept, target 2031): Folds and sews patch pockets, hems and labels automatically on jeans, workwear and uniforms
-- QA1 Vision Inspection Cell (Factories, labs and logistics, built in Nebraska, concept, target 2031): Picks each part, shows it to the cameras from several sides and sorts good from bad; defect model trained on the customer's parts
-- FL1 Robo-Flagger (Construction and trades, built in Nebraska, concept, target 2031): Remote flagging station: the flagger runs it from the shoulder, out of the lane
-- BG1 Bridge Girder Crawler (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Rides girder flanges under the deck: spot-blasts and recoats corrosion, checks bolt torque, UT thickness
-- BC1 Bridge Cable Climber (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Climbs stay cables and hangers (100 to 300 mm) and scans for broken wires and wrap damage
-- MH1 Hull and Pile Crawler (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Holds onto steel hulls and piles on magnetic wheel pods; cleans fouling, reads UT and CP potential
-- UW1 Underwater Weld ROV (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Diver-free work ROV to 100 m: clamps on, cleans and wet-welds piles, jackets and hulls; welder works topside
-- AG1 Harvest Cart (Food, farm and forestry, built in Louisiana, concept, target 2031): Follows pickers down rows and carries full trays to the truck
-- PC1 Paint Booth Robot (Factories, labs and logistics, built in Nebraska, concept, target 2031): Paints or powder-coats parts on a hanging line, recipe per part number
-- AG2 Meat Cut Assist Cell (Food, farm and forestry, built in Nebraska, concept, target 2031): Makes repeat cuts on primals from a scan, with the worker trimming; takes the knife out of the riskiest motion
-- LB1 Lab Bench Arm (Factories, labs and logistics, built in Nebraska, concept, target 2031): Moves plates between instruments and runs simple pipetting protocols; scripts in Python
-- PB1 Press Brake Tender (Factories, labs and logistics, built in Nebraska, concept, target 2031): Loads blanks, holds the part through each bend and stacks parts; removes hands from the press-brake pinch point
-- KT1 Kitting Pick Cell (Factories, labs and logistics, built in Nebraska, concept, target 2031): Picks parts from bins into kit trays from a BOM list; the same cell kits our own robot builds
-- AG3 Greenhouse Spacing Bot (Food, farm and forestry, built in Nebraska, concept, target 2031): Spaces, picks and moves pots and trays on benches overnight
-- RC2 Curbside Cart Arm Kit (Factories, labs and logistics, built in Louisiana, concept, target 2031): Adds a camera-guided cart grabber to existing rear-load trucks so the collector stays in the cab
-- S4 Bolt-Up Bot (Construction and trades, built in Louisiana, concept, target 2031): Clamps to a steel beam, travels to each connection, inserts and torques bolts and logs every one, so the connector does not walk the beam
-- GR1 Pile Layout and Driver Kit (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Adds GPS layout and auto-plumb to a customer's pile driver; no survey crew stakes the field
-- UT1 Live-Line Robot Arm (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Does cutouts, jumper and insulator work on energized distribution lines, run from the truck cab; the lineman stays out of the minimum approach distance
-- WC1 Facade and Window Bot (Construction and trades, built in Louisiana, concept, target 2031): Hangs from the building's davits or BMU and cleans glass floor by floor while the operator stays on the roof
-- PL1 Orbital Pipe Weld Bug (Construction and trades, built in Nebraska, concept, target 2031): Clamps on the pipe and runs root-to-cap passes with seam tracking and a weld log; the fitter sets up and inspects
-- UT5 Vac-Excavation Arm Kit (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Auto-steers the vac-truck boom and air lance to locate buried lines from the locate marks, with a strike-avoidance stop
-- C4 Power Trowel Kit (Construction and trades, built in Louisiana, concept, target 2031): Turns a customer's ride-on power trowel into a remote/auto trowel that follows a pattern and stops at edges and penetrations
-- FS1 Fire Hose Cart (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Drags a charged hose into heat, smoke or collapse risk and aims the monitor nozzle by remote
-- W2 Glass Install Manipulator (Construction and trades, built in Louisiana, concept, target 2031): Picks and sets glass units up to 400 kg on a skid steer with fine positioning, so no glazier stands under the load
-- WT1 Hydroblast Lance Robot (Factories, labs and logistics, built in Louisiana, concept, target 2031): Holds and moves the lance or rotating head on exchangers, tanks and floors by remote, so no one is in the jet zone
-- UT4 Wind Blade Crawler (Energy, utilities and infrastructure, built in Nebraska, concept, target 2031): Climbs the blade from the nacelle ropes to inspect, sand and fill leading-edge erosion
-- SP1 Solar Module Installer (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Picks modules from a magazine and sets them on the tracker torque tube; the crew clips and torques
-- UT3 Magnetic Tank Crawler (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Climbs steel tank and boiler walls and maps wall thickness, so no inspector hangs on ropes inside
-- N1 Stitch Cell (Apparel and textiles, built in Nebraska, concept + simulation, target 2029): Sewing retrofit for US-made textiles.
+- [A1 Forge](https://robotics.builderspace.tech/robot-a1.html) (Core line, built in Nebraska, designed + simulated, target 2028): 6-axis collaborative arm for machine tending, inspection and lab work.
+- [S1 Swift](https://robotics.builderspace.tech/robot-s1.html) (Core line, built in Nebraska, designed + simulated, target 2028): 4-axis SCARA for fast pick-and-place, kitting and screwdriving.
+- [T1 Tender](https://robotics.builderspace.tech/robot-t1.html) (Core line, built in Nebraska, designed + simulated, target 2028): CNC machine-tending cell: an A1 on a 3 m rail that loads two to four machines.
+- [W1 Weld Cell](https://robotics.builderspace.tech/robot-w1.html) (Construction and trades, built in Nebraska, concept + simulation, target 2029): MIG weld cell for repeat parts, built for the welder shortage.
+- [L1 Layout Marker](https://robotics.builderspace.tech/robot-l1.html) (Construction and trades, built in Nebraska, concept + simulation, target 2029): Prints the BIM layout straight onto a slab.
+- [M2 Rover](https://robotics.builderspace.tech/robot-m2.html) (Core line, built in Louisiana, designed + simulated, target 2028): Mobile manipulator that moves parts, totes and kits between stations.
+- [D2 Overhead Driller](https://robotics.builderspace.tech/robot-d2.html) (Construction and trades, built in Louisiana, concept + simulation, target 2029): Drills ceiling anchors from the model, with dust capture.
+- [R2 Rebar Tier](https://robotics.builderspace.tech/robot-r2.html) (Construction and trades, built in Louisiana, concept + simulation, target 2029): Ties rebar mats on slabs and bridge decks.
+- [H3 Titan](https://robotics.builderspace.tech/robot-h3.html) (Core line, built in Louisiana, designed + simulated, target 2028): Wheeled dual-arm humanoid for two-handed assembly, packing and research.
+- [K1 Operator Kit](https://robotics.builderspace.tech/robot-k1.html) (Construction and trades, built in Louisiana, concept + simulation, target 2029): Autonomy and remote-operation retrofit for excavators and skid-steers.
+- [F2 Finisher](https://robotics.builderspace.tech/robot-f2.html) (Construction and trades, built in Louisiana, concept + simulation, target 2029): Drywall sanding and paint spraying.
+- [RF1 Roof Runner](https://robotics.builderspace.tech/robot-rf1.html) (Construction and trades, built in Louisiana, concept + simulation, target 2029): Lays and nails shingles on steep roofs while the crew stays on the ground.
+- [C3 Confined-Space Crawler](https://robotics.builderspace.tech/robot-c3.html) (Construction and trades, built in Louisiana, concept + simulation, target 2029): Cleans, samples and inspects inside tanks and vessels so no one has to enter.
+- [R2-S Deck Stud Welder](https://robotics.builderspace.tech/robot-r2s.html) (Construction and trades, built in Louisiana, concept + simulation, target 2029): Shoots shear studs on composite deck edges.
+- [Z1 Cone Arm](https://robotics.builderspace.tech/robot-z1.html) (Construction and trades, built in Nebraska, concept + simulation, target 2029): Truck-mounted arm that places and picks up work-zone cones.
+- [K1-F Forestry Kit](https://robotics.builderspace.tech/robot-k1f.html) (Construction and trades, built in Louisiana, concept + simulation, target 2030): Remote and assisted operation for feller-bunchers and loaders.
+- [G1 Grind Cell](https://robotics.builderspace.tech/robot-g1.html) (Construction and trades, built in Nebraska, concept + simulation, target 2030): Force-controlled grinding of foundry risers and flash.
+- [X1 Demo Kit](https://robotics.builderspace.tech/robot-x1.html) (Construction and trades, built in Louisiana, concept + simulation, target 2030): Remote breaker and demolition kit on the K1 lever pod; operator outside the collapse zone
+- [S3 Cut Station](https://robotics.builderspace.tech/robot-s3.html) (Construction and trades, built in Nebraska, concept + simulation, target 2030): Auto-fed miter saw cell that cuts studs, plate, trim and conduit from the BIM cut list
+- [U1 Tool Head](https://robotics.builderspace.tech/robot-u1.html) (Construction and trades, built in Nebraska, concept + simulation, target 2030): Quick-change flange so any of our arms uses the crew's US cordless tools
+- [P1 Spray Coater](https://robotics.builderspace.tech/robot-p1.html) (Construction and trades, built in Louisiana, concept + simulation, target 2030): M2 + A1 spraying primer, fireproofing and coatings to film thickness
+- [A2 Fabric Cut Cell](https://robotics.builderspace.tech/robot-a2.html) (Apparel and textiles, built in Nebraska, concept + simulation, target 2030): Roll spreader and oscillating-knife gantry for cut rooms
+- [N2 Seam Line](https://robotics.builderspace.tech/robot-n2.html) (Apparel and textiles, built in Nebraska, concept + simulation, target 2030): Three N1 stitch cells fed by one A1 on a rail
+- [F3 Fold and Bag Cell](https://robotics.builderspace.tech/robot-f3.html) (Apparel and textiles, built in Nebraska, concept + simulation, target 2030): Fold plates, A1 and poly-bagger for uniforms and scrubs
+- [B1 Block Lift Assist](https://robotics.builderspace.tech/robot-b1.html) (Construction and trades, built in Louisiana, concept, target 2031): Lifts and places concrete block to the mason's string line; the mason sets mortar and finishes
+- [RB1 Rebar Cage Cell](https://robotics.builderspace.tech/robot-rb1.html) (Construction and trades, built in Louisiana, concept, target 2031): Ties pile, column and beam cages in the yard from the bar schedule, 2 tie heads in parallel
+- [LP1 Line Striper](https://robotics.builderspace.tech/robot-lp1.html) (Construction and trades, built in Nebraska, concept, target 2031): Paints parking stalls, crosswalks and stencils from a CAD layout by GPS, without a crew walking in traffic
+- [RC1 Recycling Sort Cell](https://robotics.builderspace.tech/robot-rc1.html) (Factories, labs and logistics, built in Nebraska, concept, target 2031): Picks recyclables and contaminants from the belt at 80 picks/min, with a material model updated across sites
+- [Q1 Upholstery Sewing Cell](https://robotics.builderspace.tech/robot-q1.html) (Apparel and textiles, built in Nebraska, concept, target 2031): Sews large panels and quilting patterns from CAD for seats, furniture and marine covers
+- [E1 Conduit Bend Cell](https://robotics.builderspace.tech/robot-e1.html) (Construction and trades, built in Nebraska, concept, target 2031): Bends offsets, kicks and saddles from the BIM conduit run and labels each piece for prefab racks
+- [LG1 Truck Unloader](https://robotics.builderspace.tech/robot-lg1.html) (Factories, labs and logistics, built in Louisiana, concept, target 2031): Drives into a trailer and moves boxes onto the conveyor at 600+ boxes an hour; the worker supervises from the dock
+- [N3 Pocket and Hem Cell](https://robotics.builderspace.tech/robot-n3.html) (Apparel and textiles, built in Nebraska, concept, target 2031): Folds and sews patch pockets, hems and labels automatically on jeans, workwear and uniforms
+- [QA1 Vision Inspection Cell](https://robotics.builderspace.tech/robot-qa1.html) (Factories, labs and logistics, built in Nebraska, concept, target 2031): Picks each part, shows it to the cameras from several sides and sorts good from bad; defect model trained on the customer's parts
+- [FL1 Robo-Flagger](https://robotics.builderspace.tech/robot-fl1.html) (Construction and trades, built in Nebraska, concept, target 2031): Remote flagging station: the flagger runs it from the shoulder, out of the lane
+- [BG1 Bridge Girder Crawler](https://robotics.builderspace.tech/robot-bg1.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Rides girder flanges under the deck: spot-blasts and recoats corrosion, checks bolt torque, UT thickness
+- [BC1 Bridge Cable Climber](https://robotics.builderspace.tech/robot-bc1.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Climbs stay cables and hangers (100 to 300 mm) and scans for broken wires and wrap damage
+- [MH1 Hull and Pile Crawler](https://robotics.builderspace.tech/robot-mh1.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Holds onto steel hulls and piles on magnetic wheel pods; cleans fouling, reads UT and CP potential
+- [UW1 Underwater Weld ROV](https://robotics.builderspace.tech/robot-uw1.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Diver-free work ROV to 100 m: clamps on, cleans and wet-welds piles, jackets and hulls; welder works topside
+- [AG1 Harvest Cart](https://robotics.builderspace.tech/robot-ag1.html) (Food, farm and forestry, built in Louisiana, concept, target 2031): Follows pickers down rows and carries full trays to the truck
+- [PC1 Paint Booth Robot](https://robotics.builderspace.tech/robot-pc1.html) (Factories, labs and logistics, built in Nebraska, concept, target 2031): Paints or powder-coats parts on a hanging line, recipe per part number
+- [AG2 Meat Cut Assist Cell](https://robotics.builderspace.tech/robot-ag2.html) (Food, farm and forestry, built in Nebraska, concept, target 2031): Makes repeat cuts on primals from a scan, with the worker trimming; takes the knife out of the riskiest motion
+- [LB1 Lab Bench Arm](https://robotics.builderspace.tech/robot-lb1.html) (Factories, labs and logistics, built in Nebraska, concept, target 2031): Moves plates between instruments and runs simple pipetting protocols; scripts in Python
+- [PB1 Press Brake Tender](https://robotics.builderspace.tech/robot-pb1.html) (Factories, labs and logistics, built in Nebraska, concept, target 2031): Loads blanks, holds the part through each bend and stacks parts; removes hands from the press-brake pinch point
+- [KT1 Kitting Pick Cell](https://robotics.builderspace.tech/robot-kt1.html) (Factories, labs and logistics, built in Nebraska, concept, target 2031): Picks parts from bins into kit trays from a BOM list; the same cell kits our own robot builds
+- [AG3 Greenhouse Spacing Bot](https://robotics.builderspace.tech/robot-ag3.html) (Food, farm and forestry, built in Nebraska, concept, target 2031): Spaces, picks and moves pots and trays on benches overnight
+- [RC2 Curbside Cart Arm Kit](https://robotics.builderspace.tech/robot-rc2.html) (Factories, labs and logistics, built in Louisiana, concept, target 2031): Adds a camera-guided cart grabber to existing rear-load trucks so the collector stays in the cab
+- [S4 Bolt-Up Bot](https://robotics.builderspace.tech/robot-s4.html) (Construction and trades, built in Louisiana, concept, target 2031): Clamps to a steel beam, travels to each connection, inserts and torques bolts and logs every one, so the connector does not walk the beam
+- [GR1 Pile Layout and Driver Kit](https://robotics.builderspace.tech/robot-gr1.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Adds GPS layout and auto-plumb to a customer's pile driver; no survey crew stakes the field
+- [UT1 Live-Line Robot Arm](https://robotics.builderspace.tech/robot-ut1.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Does cutouts, jumper and insulator work on energized distribution lines, run from the truck cab; the lineman stays out of the minimum approach distance
+- [WC1 Facade and Window Bot](https://robotics.builderspace.tech/robot-wc1.html) (Construction and trades, built in Louisiana, concept, target 2031): Hangs from the building's davits or BMU and cleans glass floor by floor while the operator stays on the roof
+- [PL1 Orbital Pipe Weld Bug](https://robotics.builderspace.tech/robot-pl1.html) (Construction and trades, built in Nebraska, concept, target 2031): Clamps on the pipe and runs root-to-cap passes with seam tracking and a weld log; the fitter sets up and inspects
+- [UT5 Vac-Excavation Arm Kit](https://robotics.builderspace.tech/robot-ut5.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Auto-steers the vac-truck boom and air lance to locate buried lines from the locate marks, with a strike-avoidance stop
+- [C4 Power Trowel Kit](https://robotics.builderspace.tech/robot-c4.html) (Construction and trades, built in Louisiana, concept, target 2031): Turns a customer's ride-on power trowel into a remote/auto trowel that follows a pattern and stops at edges and penetrations
+- [FS1 Fire Hose Cart](https://robotics.builderspace.tech/robot-fs1.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Drags a charged hose into heat, smoke or collapse risk and aims the monitor nozzle by remote
+- [W2 Glass Install Manipulator](https://robotics.builderspace.tech/robot-w2.html) (Construction and trades, built in Louisiana, concept, target 2031): Picks and sets glass units up to 400 kg on a skid steer with fine positioning, so no glazier stands under the load
+- [WT1 Hydroblast Lance Robot](https://robotics.builderspace.tech/robot-wt1.html) (Factories, labs and logistics, built in Louisiana, concept, target 2031): Holds and moves the lance or rotating head on exchangers, tanks and floors by remote, so no one is in the jet zone
+- [UT4 Wind Blade Crawler](https://robotics.builderspace.tech/robot-ut4.html) (Energy, utilities and infrastructure, built in Nebraska, concept, target 2031): Climbs the blade from the nacelle ropes to inspect, sand and fill leading-edge erosion
+- [SP1 Solar Module Installer](https://robotics.builderspace.tech/robot-sp1.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Picks modules from a magazine and sets them on the tracker torque tube; the crew clips and torques
+- [UT3 Magnetic Tank Crawler](https://robotics.builderspace.tech/robot-ut3.html) (Energy, utilities and infrastructure, built in Louisiana, concept, target 2031): Climbs steel tank and boiler walls and maps wall thickness, so no inspector hangs on ropes inside
+- [N1 Stitch Cell](https://robotics.builderspace.tech/robot-n1.html) (Apparel and textiles, built in Nebraska, concept + simulation, target 2029): Sewing retrofit for US-made textiles.
 
 Simulator: https://builderspace.tech/sim/
 

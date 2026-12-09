@@ -10,7 +10,7 @@ import html, json, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://robotics.builderspace.tech"
-EMAIL = os.environ.get("SITE_CONTACT_EMAIL", "robotics@builderspace.tech")
+EMAIL = os.environ.get("SITE_CONTACT_EMAIL") or "robotics@builderspace.tech"
 BRAND = "BuilderSpace Robotics"
 
 # ---------------------------------------------------------------- robot data (public fields only)
@@ -126,7 +126,7 @@ e = html.escape
 
 def page(fname, title, desc, body):
     nav = "".join(
-        f'<a href="{f}"{" aria-current=\"page\"" if f == fname else ""}>{n}</a>' for f, n in PAGES[1:])
+        f'<a href="{f}"{" aria-current=\"page\"" if f == fname or (f == "robots.html" and fname.startswith("robot-")) else ""}>{n}</a>' for f, n in PAGES[1:])
     canon = SITE + "/" + ("" if fname == "index.html" else fname)
     full_title = f"{title} | {BRAND}" if fname != "index.html" else f"{BRAND}: American-made robots for hard work"
     return f"""<!DOCTYPE html>
@@ -188,10 +188,56 @@ def cat_card(m):
     helps = f'<p class="mut"><b>Helps:</b> {e(m["helps"])}</p>' if m["helps"] and not m["helps"].startswith("General") else ""
     return f"""<article class="robot" data-group="{m['group']}" data-haz="{int(m['hazard'])}" data-q="{e((m['id'] + ' ' + m['name'] + ' ' + m['short'] + ' ' + m['what'] + ' ' + m['helps'] + ' ' + m['sector']).lower())}">
   <div class="ph{' cad' if '/cad/' in m['img'] else ''}"><img src="{m['img']}" alt="{e(m['id'] + ' ' + m['name'])}, {'concept CAD' if '/cad/' in m['img'] else 'simulation render'}" loading="lazy" width="720" height="540"><span class="tag g-{m['group']}">{e(GNAME[m['group']])}</span>{haz}</div>
-  <div class="rb"><h3><span class="rid">{e(m['id'])}</span> {e(m['name'])}</h3>
+  <div class="rb"><h3><a class="rlink" href="{rpage(m)}"><span class="rid">{e(m['id'])}</span> {e(m['name'])}</a></h3>
   <p>{e(m['short'])}</p>{f'<details><summary>More</summary><p class="mut">{more}</p>{helps}</details>' if (more or helps) else ''}
   <dl>{plant}<div><dt>Stage</dt><dd>{CSTAGE[m['stage']]}</dd></div><div><dt>Target</dt><dd>{m['target']}{'+' if m['stage'] == 'concept' else ''}</dd></div></dl></div>
 </article>"""
+
+
+def rpage(m):
+    return "robot-" + m["key"].lower() + ".html"
+
+
+SIM_KEYS = {"A1", "S1", "T1", "M2", "H3", "W1", "L1", "D2", "R2", "K1", "F2", "N1", "RF1", "C3", "Z1", "K1F", "G1"}
+
+
+def robot_detail(m):
+    same = [x for x in CATALOG if x["group"] == m["group"] and x["key"] != m["key"]]
+    i = CATALOG.index(m)
+    same.sort(key=lambda x: (x["hazard"] != m["hazard"], abs(CATALOG.index(x) - i)))
+    cad = "/cad/" in m["img"]
+    haz = '<span class="haz">Dangerous job</span>' if m["hazard"] else ""
+    facts = "".join(f"<div><dt>{a}</dt><dd>{e(str(b))}</dd></div>" for a, b in [
+        ("Family", GNAME[m["group"]]), ("Sector", m["sector"]), ("Built in", m["plant"] or "To be decided"),
+        ("Stage", CSTAGE[m["stage"]]), ("Target", f"{m['target']}{'+' if m['stage'] == 'concept' else ''}")])
+    helps = f'<h2>Who it helps</h2><p>{e(m["helps"])}.</p>' if m["helps"] and not m["helps"].startswith("General") else ""
+    what = m["what"] if m["what"].endswith((".", "!", "?")) else m["what"] + "."
+    sim = (f'<p>{e(m["id"])} has a digital twin in <a href="{SIM_URL}">ForgeSim</a>, our browser training simulator, where crews and robots practice its tasks before a site visit.</p>'
+           if m["key"] in SIM_KEYS else
+           '<p>Every robot is designed and tested in simulation before it is printed. Its tasks come from union trade training scenarios, so crews learn it in XR first.</p>')
+    stage_note = {"design": "This robot is designed and simulated, and prototypes are planned first.",
+                  "concept-sim": "This robot is a concept with a simulation model. Pilot customers help us decide what we build next.",
+                  "concept": "This robot is an early concept. Pilot demand decides when it moves into design."}[m["stage"]]
+    body = f"""
+<section class="hero small"><div class="wrap hero-grid">
+  <div><p class="kicker"><a href="robots.html">Robots</a> / {e(GNAME[m['group']])}</p>
+  <h1><span class="rid big">{e(m['id'])}</span> {e(m['name'])}</h1>
+  <p class="lede">{e(m['short'].rstrip('.'))}.</p>
+  <p><a class="btn" href="contact.html?robot={e(m['key'])}#pilot">Ask about a pilot</a> <a class="btn ghost" href="robots.html#{m['group']}">See the {e(GNAME[m['group']].lower())}</a></p></div>
+  <div class="rhero{' cad' if cad else ''}"><img src="{m['img']}" alt="{e(m['id'] + ' ' + m['name'])}, {'concept CAD' if cad else 'simulation render'}" width="720" height="540">{haz}</div>
+</div></section>
+<section class="band"><div class="wrap split">
+  <div><h2>What it does</h2><p>{e(what)}</p>{helps}
+  <h2>How it is built</h2><p>Like every BuilderSpace robot, it is assembled from shared <a href="modules.html">BX modules</a> printed and built in our American plants, and it runs our <a href="platform.html">robot OS and fleet cloud</a>.</p>{sim}</div>
+  <aside class="specs"><h2>At a glance</h2><dl class="facts-dl">{facts}</dl><p class="mut">{stage_note} Dates are targets and may change.</p></aside>
+</div></section>
+<section class="band alt"><div class="wrap"><h2>More {e(GNAME[m['group']].lower())}</h2>
+  <div class="rgrid">{"".join(cat_card(x) for x in same[:4])}</div></div></section>
+<section class="band cta"><div class="wrap"><h2>Put {e(m['id'])} to work on your site</h2>
+  <p>Pilot customers shape the robot, train their crews in simulation first and get first production units.</p>
+  <p><a class="btn" href="contact.html?robot={e(m['key'])}#pilot">Join the pilot</a></p></div></section>"""
+    desc = f"{m['id']} {m['name']}: {m['short'].rstrip('.')}. American-made by {BRAND}."
+    return page(rpage(m), f"{m['id']} {m['name']}", desc, body)
 
 
 HERO_SVG = """<svg class="hero-art" viewBox="0 0 560 460" role="img" aria-labelledby="ha-t">
@@ -476,7 +522,7 @@ def build():
                                "BuilderSpace Robotics roadmap: prototypes in 2027, first production in 2028, the trades line and Nebraska plant in 2029.", road))
 
     # ---------------------------------------------------------------- contact
-    opts = "".join(f'<option>{e(m["id"] + " " + m["name"])}</option>' for m in CATALOG)
+    opts = "".join(f'<option data-key="{e(m["key"])}">{e(m["id"] + " " + m["name"])}</option>' for m in CATALOG)
     contact = f"""
 <section class="hero small"><div class="wrap">
   <p class="kicker">Contact</p><h1>Tell us about the work</h1>
@@ -510,14 +556,18 @@ def build():
         p404 = p404.replace(f'{a}="', f'{a}="/').replace(f'{a}="/http', f'{a}="http').replace(f'{a}="/mailto', f'{a}="mailto').replace(f'{a}="/#', f'{a}="#')
     write("404.html", p404)
 
+    for m in CATALOG:
+        write(rpage(m), robot_detail(m))
+
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          "".join(f"  <url><loc>{SITE}/{'' if f == 'index.html' else f}</loc></url>\n" for f, _ in PAGES) + "</urlset>\n")
+          "".join(f"  <url><loc>{SITE}/{'' if f == 'index.html' else f}</loc></url>\n" for f, _ in PAGES)
+          + "".join(f"  <url><loc>{SITE}/{rpage(m)}</loc></url>\n" for m in CATALOG) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     write("CNAME", "robotics.builderspace.tech\n")
     write(".nojekyll", "")
     write("llms.txt", f"# {BRAND}\n\n> American-made robots, designed and built in Louisiana and Nebraska, with a robot OS, fleet cloud, AI agents and XR trade training.\n\n"
           + "".join(f"- [{n}]({SITE}/{'' if f == 'index.html' else f})\n" for f, n in PAGES)
-          + "\n## Robots\n" + "".join(f"- {m['id']} {m['name']} ({GNAME[m['group']]}{', built in ' + m['plant'] if m['plant'] else ''}, {CSTAGE[m['stage']].lower()}, target {m['target']}): {m['short']}\n" for m in CATALOG)
+          + "\n## Robots\n" + "".join(f"- [{m['id']} {m['name']}]({SITE}/{rpage(m)}) ({GNAME[m['group']]}{', built in ' + m['plant'] if m['plant'] else ''}, {CSTAGE[m['stage']].lower()}, target {m['target']}): {m['short']}\n" for m in CATALOG)
           + f"\nSimulator: {SIM_URL}\n"
           + f"\nContact: {EMAIL}\n")
 
