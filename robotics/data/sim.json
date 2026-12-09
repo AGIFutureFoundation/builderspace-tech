@@ -170,13 +170,17 @@
    "sf-yerba-buena",
    "solar"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 24
  },
  "A2": {
   "env": "factory",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": true
+  "tasks": 2,
+  "trades": [
+   "cutters"
+  ],
+  "jointtest": true,
+  "episodes": 25
  },
  "BC1": {
   "env": "cable",
@@ -185,7 +189,8 @@
    "inspectors",
    "ironworkers"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 31
  },
  "BG1": {
   "env": "bridge",
@@ -197,7 +202,8 @@
    "painters",
    "welders"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 32
  },
  "C3": {
   "env": "tank",
@@ -206,7 +212,8 @@
    "hazmat",
    "sheetmetal"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 46
  },
  "D2": {
   "env": "interior",
@@ -219,7 +226,8 @@
    "operating engineers",
    "sheetmetal"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 47
  },
  "F2": {
   "env": "interior",
@@ -228,13 +236,17 @@
    "cement masons",
    "painters"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 39
  },
  "F3": {
   "env": "factory",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": true
+  "tasks": 2,
+  "trades": [
+   "laborers"
+  ],
+  "jointtest": true,
+  "episodes": 28
  },
  "G1": {
   "env": "factory",
@@ -242,7 +254,8 @@
   "trades": [
    "bricklayers"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 29
  },
  "H3": {
   "env": "warehouse",
@@ -280,7 +293,8 @@
    "s33-infogurus",
    "s34-als-dao"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 51
  },
  "K1": {
   "env": "slab",
@@ -293,7 +307,8 @@
    "operating-eng",
    "pipefitters"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 48
  },
  "K1F": {
   "env": "forest",
@@ -310,7 +325,8 @@
    "s26-lyka-dao",
    "s34-als-dao"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 47
  },
  "L1": {
   "env": "slab",
@@ -318,7 +334,8 @@
   "trades": [
    "surveyors"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 46
  },
  "M2": {
   "env": "warehouse",
@@ -508,7 +525,8 @@
    "wastewater",
    "welders"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 44
  },
  "MH1": {
   "env": "drydock",
@@ -519,25 +537,35 @@
    "painters",
    "shipfitters"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 26
  },
  "N1": {
   "env": "factory",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": true
+  "tasks": 2,
+  "trades": [
+   "sewing operators"
+  ],
+  "jointtest": true,
+  "episodes": 32
  },
  "N2": {
   "env": "factory",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": true
+  "tasks": 2,
+  "trades": [
+   "sewing operators"
+  ],
+  "jointtest": true,
+  "episodes": 35
  },
  "P1": {
   "env": "interior",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": true
+  "tasks": 2,
+  "trades": [
+   "painters"
+  ],
+  "jointtest": true,
+  "episodes": 27
  },
  "R2": {
   "env": "slab",
@@ -545,7 +573,8 @@
   "trades": [
    "ironworkers"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 41
  },
  "RF1": {
   "env": "roof",
@@ -553,7 +582,8 @@
   "trades": [
    "roofers"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 57
  },
  "S1": {
   "env": "factory",
@@ -562,7 +592,8 @@
    "robotics-dao",
    "s27-genomic-dao"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 36
  },
  "S3": {
   "env": "factory",
@@ -570,7 +601,8 @@
   "trades": [
    "bricklayers"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 31
  },
  "SV1": {
   "env": "site",
@@ -582,7 +614,8 @@
    "security",
    "surveyors"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 34
  },
  "T1": {
   "env": "factory",
@@ -590,13 +623,17 @@
   "trades": [
    "machinists"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 59
  },
  "U1": {
   "env": "factory",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": true
+  "tasks": 2,
+  "trades": [
+   "carpenters"
+  ],
+  "jointtest": true,
+  "episodes": 28
  },
  "UW1": {
   "env": "underwater",
@@ -604,7 +641,8 @@
   "trades": [
    "divers"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 28
  },
  "W1": {
   "env": "factory",
@@ -613,13 +651,17 @@
    "s04-curable-x",
    "welders"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 51
  },
  "X1": {
   "env": "slab",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": true
+  "tasks": 2,
+  "trades": [
+   "operating engineers"
+  ],
+  "jointtest": true,
+  "episodes": 24
  },
  "Z1": {
   "env": "highway",
@@ -627,91 +669,138 @@
   "trades": [
    "s16-echodawn-dao"
   ],
-  "jointtest": true
+  "jointtest": true,
+  "episodes": 55
  },
  "RC2": {
   "env": "highway",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "sanitation workers"
+  ],
+  "jointtest": false,
+  "episodes": 25
  },
  "S4": {
   "env": "slab",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "ironworkers"
+  ],
+  "jointtest": false,
+  "episodes": 27
  },
  "GR1": {
   "env": "slab",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "pile drivers"
+  ],
+  "jointtest": false,
+  "episodes": 36
  },
  "UT1": {
   "env": "highway",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "linemen"
+  ],
+  "jointtest": false,
+  "episodes": 30
  },
  "WC1": {
   "env": "interior",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "glaziers",
+   "window cleaners"
+  ],
+  "jointtest": false,
+  "episodes": 31
  },
  "PL1": {
   "env": "factory",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "pipefitters"
+  ],
+  "jointtest": false,
+  "episodes": 27
  },
  "UT5": {
   "env": "slab",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "laborers"
+  ],
+  "jointtest": false,
+  "episodes": 29
  },
  "C4": {
   "env": "slab",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "cement masons"
+  ],
+  "jointtest": false,
+  "episodes": 33
  },
  "FS1": {
   "env": "tank",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "firefighters"
+  ],
+  "jointtest": false,
+  "episodes": 30
  },
  "W2": {
   "env": "slab",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "glaziers"
+  ],
+  "jointtest": false,
+  "episodes": 29
  },
  "WT1": {
   "env": "tank",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "boilermakers",
+   "laborers"
+  ],
+  "jointtest": false,
+  "episodes": 29
  },
  "UT4": {
   "env": "roof",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "wind techs"
+  ],
+  "jointtest": false,
+  "episodes": 26
  },
  "SP1": {
   "env": "slab",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "electricians",
+   "laborers"
+  ],
+  "jointtest": false,
+  "episodes": 27
  },
  "UT3": {
   "env": "tank",
-  "tasks": 0,
-  "trades": [],
-  "jointtest": false
+  "tasks": 2,
+  "trades": [
+   "boilermakers",
+   "inspectors"
+  ],
+  "jointtest": false,
+  "episodes": 35
  },
  "RS1": {
   "env": "site",
@@ -719,7 +808,8 @@
   "trades": [
    "rad-techs"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 27
  },
  "SS1": {
   "env": "site",
@@ -727,7 +817,8 @@
   "trades": [
    "samplers"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 31
  },
  "AB1": {
   "env": "interior",
@@ -735,7 +826,8 @@
   "trades": [
    "abatement"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 28
  },
  "MS1": {
   "env": "marsh",
@@ -743,7 +835,8 @@
   "trades": [
    "laborers"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 26
  },
  "GD1": {
   "env": "site",
@@ -751,7 +844,8 @@
   "trades": [
    "security"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 30
  },
  "DR1": {
   "env": "marsh",
@@ -759,7 +853,8 @@
   "trades": [
    "surveyors"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 30
  },
  "DR2": {
   "env": "site",
@@ -767,7 +862,8 @@
   "trades": [
    "security"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 30
  },
  "HM1": {
   "env": "interior",
@@ -775,7 +871,8 @@
   "trades": [
    "community"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 30
  },
  "HM2": {
   "env": "interior",
@@ -783,7 +880,8 @@
   "trades": [
    "security"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 28
  },
  "HM3": {
   "env": "interior",
@@ -791,7 +889,8 @@
   "trades": [
    "painters"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 26
  },
  "SR1": {
   "env": "underwater",
@@ -799,7 +898,8 @@
   "trades": [
    "divers"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 9
  },
  "FR1": {
   "env": "factory",
@@ -807,7 +907,8 @@
   "trades": [
    "carpenters"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "DW1": {
   "env": "interior",
@@ -815,7 +916,8 @@
   "trades": [
    "carpenters"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "TL1": {
   "env": "slab",
@@ -824,7 +926,8 @@
    "floor layers",
    "tile setters"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "OH1": {
   "env": "interior",
@@ -834,7 +937,8 @@
    "sheet metal workers",
    "sprinkler fitters"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "WP1": {
   "env": "interior",
@@ -842,7 +946,8 @@
   "trades": [
    "electricians"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "PF1": {
   "env": "factory",
@@ -852,7 +957,8 @@
    "plumbers",
    "sprinkler fitters"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "EV1": {
   "env": "interior",
@@ -860,7 +966,8 @@
   "trades": [
    "elevator constructors"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "DM1": {
   "env": "slab",
@@ -869,7 +976,8 @@
    "laborers",
    "operating engineers"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "CS1": {
   "env": "slab",
@@ -877,7 +985,8 @@
   "trades": [
    "cement masons"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
  },
  "IN1": {
   "env": "interior",
@@ -885,6 +994,169 @@
   "trades": [
    "insulators"
   ],
-  "jointtest": false
+  "jointtest": false,
+  "episodes": 6
+ },
+ "R2S": {
+  "env": "slab",
+  "tasks": 2,
+  "trades": [
+   "ironworkers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "B1": {
+  "env": "site",
+  "tasks": 2,
+  "trades": [
+   "bricklayers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "RB1": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "ironworkers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "LP1": {
+  "env": "highway",
+  "tasks": 2,
+  "trades": [
+   "laborers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "RC1": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "laborers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "Q1": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "upholsterers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "E1": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "electricians"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "LG1": {
+  "env": "warehouse",
+  "tasks": 2,
+  "trades": [
+   "teamsters"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "N3": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "sewing operators"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "QA1": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "quality inspectors"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "FL1": {
+  "env": "highway",
+  "tasks": 2,
+  "trades": [
+   "laborers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "AG1": {
+  "env": "site",
+  "tasks": 2,
+  "trades": [
+   "farmworkers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "PC1": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "painters"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "AG2": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "meat cutters"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "LB1": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "lab techs"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "PB1": {
+  "env": "factory",
+  "tasks": 2,
+  "trades": [
+   "sheet metal workers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "KT1": {
+  "env": "warehouse",
+  "tasks": 2,
+  "trades": [
+   "assemblers"
+  ],
+  "jointtest": false,
+  "episodes": 6
+ },
+ "AG3": {
+  "env": "warehouse",
+  "tasks": 2,
+  "trades": [
+   "farmworkers"
+  ],
+  "jointtest": false,
+  "episodes": 6
  }
 }
