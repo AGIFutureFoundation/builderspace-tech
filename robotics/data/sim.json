@@ -1,0 +1,890 @@
+{
+ "A1": {
+  "env": "factory",
+  "tasks": 325,
+  "trades": [
+   "agentic-payments",
+   "agents-deploy-infrastructure",
+   "atl-airport",
+   "atl-beltline",
+   "atl-buckhead",
+   "atl-cumberland",
+   "atl-downtown",
+   "atl-edgewood",
+   "atl-inman-park",
+   "atl-midtown",
+   "atl-old-fourth",
+   "atl-sweet-auburn",
+   "atl-virginia-highland",
+   "atl-west-end",
+   "autonomous-organizations",
+   "battery-storage",
+   "biota-blockchain",
+   "bricklayers",
+   "cancer-dao",
+   "carpenters",
+   "chi-bridgeport",
+   "chi-chinatown",
+   "chi-hyde-park",
+   "chi-lincoln-park",
+   "chi-little-village",
+   "chi-loop",
+   "chi-ohare",
+   "chi-pilsen",
+   "chi-river-north",
+   "chi-south-loop",
+   "chi-west-loop",
+   "chi-wicker-park",
+   "climate-dao",
+   "dal-arts",
+   "dal-deep-ellum",
+   "dal-design",
+   "dal-downtown",
+   "dal-fort-worth",
+   "dal-irving",
+   "dal-lakewood",
+   "dal-oak-cliff",
+   "dal-plano",
+   "dal-richardson",
+   "dal-uptown",
+   "dal-victory",
+   "det-corktown",
+   "det-detroit-river",
+   "det-downtown",
+   "det-eastern",
+   "det-hamtramck",
+   "det-highland-park",
+   "det-lafayette",
+   "det-midtown",
+   "det-new-center",
+   "det-north-end",
+   "det-riverfront",
+   "det-west-side",
+   "diagnostic-x",
+   "ecology-dao",
+   "education-dao",
+   "electricians",
+   "empathic-x",
+   "ev-charging",
+   "glaziers",
+   "hazmat",
+   "hou-downtown",
+   "hou-east-end",
+   "hou-energy",
+   "hou-galleria",
+   "hou-heights",
+   "hou-med-center",
+   "hou-midtown",
+   "hou-montrose",
+   "hou-museum",
+   "hou-nasa",
+   "hou-ship-channel",
+   "hou-third-ward",
+   "hvacr",
+   "la-beverly-hills",
+   "la-culver",
+   "la-downtown",
+   "la-hollywood",
+   "la-pasadena",
+   "la-santa-monica",
+   "la-silicon-beach",
+   "la-venice",
+   "laborers",
+   "locator-x",
+   "millwrights",
+   "nola-bywater",
+   "nola-central-city",
+   "nola-french-quarter",
+   "nola-garden-district",
+   "nola-lower-ninth",
+   "nola-marigny",
+   "nola-mid-city",
+   "nola-treme",
+   "nola-uptown",
+   "nola-warehouse",
+   "pipefitters",
+   "pit-bloomfield",
+   "pit-downtown",
+   "pit-hazelwood",
+   "pit-lawrenceville",
+   "pit-oakland",
+   "pit-point",
+   "pit-shadyside",
+   "pit-south-side",
+   "pit-squirrel-hill",
+   "pit-strip",
+   "pit-tech-center",
+   "pit-university",
+   "public-health-dao",
+   "robotics-dao",
+   "s04-curable-x",
+   "s05-biopharma-go",
+   "s07-divine-dao",
+   "s11-molecular",
+   "s14-askdoc-x",
+   "s15-romanbridge-dao",
+   "s16-echodawn-dao",
+   "s17-curable-blockchain-dao",
+   "s20-cmmc",
+   "s21-incubator-dao",
+   "s23-avatar-chat",
+   "s24-donatello-dao",
+   "s25-mypet-ai",
+   "s26-lyka-dao",
+   "s27-genomic-dao",
+   "s28-genomic-blockchain",
+   "s29-metaverse-dao",
+   "s31-aerospace-dao",
+   "s33-infogurus",
+   "s34-als-dao",
+   "s35-parkinsons-dao",
+   "sf-bayview",
+   "sf-castro",
+   "sf-chinatown",
+   "sf-civic-center",
+   "sf-dogpatch",
+   "sf-embarcadero",
+   "sf-excelsior",
+   "sf-financial",
+   "sf-haight",
+   "sf-hayes-valley",
+   "sf-marina",
+   "sf-mission",
+   "sf-nob-hill",
+   "sf-nopa",
+   "sf-north-beach",
+   "sf-outer-sunset",
+   "sf-pacific-heights",
+   "sf-potrero",
+   "sf-presidio",
+   "sf-richmond",
+   "sf-rincon-hill",
+   "sf-russian-hill",
+   "sf-soma",
+   "sf-south-beach",
+   "sf-sunset",
+   "sf-telegraph-hill",
+   "sf-tenderloin",
+   "sf-visitacion",
+   "sf-western-addition",
+   "sf-yerba-buena",
+   "solar"
+  ],
+  "jointtest": true
+ },
+ "A2": {
+  "env": "factory",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": true
+ },
+ "BC1": {
+  "env": "cable",
+  "tasks": 3,
+  "trades": [
+   "inspectors",
+   "ironworkers"
+  ],
+  "jointtest": false
+ },
+ "BG1": {
+  "env": "bridge",
+  "tasks": 8,
+  "trades": [
+   "inspectors",
+   "ironworkers",
+   "laborers",
+   "painters",
+   "welders"
+  ],
+  "jointtest": false
+ },
+ "C3": {
+  "env": "tank",
+  "tasks": 2,
+  "trades": [
+   "hazmat",
+   "sheetmetal"
+  ],
+  "jointtest": true
+ },
+ "D2": {
+  "env": "interior",
+  "tasks": 7,
+  "trades": [
+   "electricians",
+   "fire-sprinkler",
+   "hvacr",
+   "ironworkers",
+   "operating engineers",
+   "sheetmetal"
+  ],
+  "jointtest": true
+ },
+ "F2": {
+  "env": "interior",
+  "tasks": 6,
+  "trades": [
+   "cement masons",
+   "painters"
+  ],
+  "jointtest": true
+ },
+ "F3": {
+  "env": "factory",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": true
+ },
+ "G1": {
+  "env": "factory",
+  "tasks": 1,
+  "trades": [
+   "bricklayers"
+  ],
+  "jointtest": true
+ },
+ "H3": {
+  "env": "warehouse",
+  "tasks": 42,
+  "trades": [
+   "agentic-payments",
+   "agents-deploy-infrastructure",
+   "autonomous-organizations",
+   "cancer-dao",
+   "diagnostic-x",
+   "ecology-dao",
+   "education-dao",
+   "electricians",
+   "empathic-x",
+   "hazmat",
+   "laborers",
+   "public-health-dao",
+   "robotics-dao",
+   "s05-biopharma-go",
+   "s06-blockchain",
+   "s07-divine-dao",
+   "s09-astrological-x",
+   "s11-molecular",
+   "s13-gonstead-x",
+   "s14-askdoc-x",
+   "s15-romanbridge-dao",
+   "s16-echodawn-dao",
+   "s17-curable-blockchain-dao",
+   "s21-incubator-dao",
+   "s23-avatar-chat",
+   "s24-donatello-dao",
+   "s25-mypet-ai",
+   "s26-lyka-dao",
+   "s28-genomic-blockchain",
+   "s33-infogurus",
+   "s34-als-dao"
+  ],
+  "jointtest": true
+ },
+ "K1": {
+  "env": "slab",
+  "tasks": 24,
+  "trades": [
+   "electricians",
+   "ev-charging",
+   "hazmat",
+   "laborers",
+   "operating-eng",
+   "pipefitters"
+  ],
+  "jointtest": true
+ },
+ "K1F": {
+  "env": "forest",
+  "tasks": 10,
+  "trades": [
+   "diagnostic-x",
+   "ecology-dao",
+   "empathic-x",
+   "grounds",
+   "line-workers",
+   "public-health-dao",
+   "robotics-dao",
+   "s21-incubator-dao",
+   "s26-lyka-dao",
+   "s34-als-dao"
+  ],
+  "jointtest": true
+ },
+ "L1": {
+  "env": "slab",
+  "tasks": 1,
+  "trades": [
+   "surveyors"
+  ],
+  "jointtest": true
+ },
+ "M2": {
+  "env": "warehouse",
+  "tasks": 936,
+  "trades": [
+   "agentic-payments",
+   "agents-deploy-infrastructure",
+   "atl-airport",
+   "atl-beltline",
+   "atl-buckhead",
+   "atl-cumberland",
+   "atl-downtown",
+   "atl-edgewood",
+   "atl-inman-park",
+   "atl-midtown",
+   "atl-old-fourth",
+   "atl-sweet-auburn",
+   "atl-virginia-highland",
+   "atl-west-end",
+   "autonomous-organizations",
+   "biota-blockchain",
+   "bricklayers",
+   "cancer-dao",
+   "carpenters",
+   "cement-masons",
+   "chi-bridgeport",
+   "chi-chinatown",
+   "chi-hyde-park",
+   "chi-lincoln-park",
+   "chi-little-village",
+   "chi-loop",
+   "chi-ohare",
+   "chi-pilsen",
+   "chi-river-north",
+   "chi-south-loop",
+   "chi-west-loop",
+   "chi-wicker-park",
+   "climate-dao",
+   "crane-ops",
+   "dal-arts",
+   "dal-deep-ellum",
+   "dal-design",
+   "dal-downtown",
+   "dal-fort-worth",
+   "dal-irving",
+   "dal-lakewood",
+   "dal-oak-cliff",
+   "dal-plano",
+   "dal-richardson",
+   "dal-uptown",
+   "dal-victory",
+   "det-corktown",
+   "det-detroit-river",
+   "det-downtown",
+   "det-eastern",
+   "det-hamtramck",
+   "det-highland-park",
+   "det-lafayette",
+   "det-midtown",
+   "det-new-center",
+   "det-north-end",
+   "det-riverfront",
+   "det-west-side",
+   "diagnostic-x",
+   "divers",
+   "ecology-dao",
+   "education-dao",
+   "electricians",
+   "glaziers",
+   "grounds",
+   "hazmat",
+   "hou-downtown",
+   "hou-east-end",
+   "hou-energy",
+   "hou-galleria",
+   "hou-heights",
+   "hou-med-center",
+   "hou-midtown",
+   "hou-montrose",
+   "hou-museum",
+   "hou-nasa",
+   "hou-ship-channel",
+   "hou-third-ward",
+   "hvacr",
+   "ironworkers",
+   "la-beverly-hills",
+   "la-culver",
+   "la-downtown",
+   "la-hollywood",
+   "la-pasadena",
+   "la-santa-monica",
+   "la-silicon-beach",
+   "la-venice",
+   "laborers",
+   "line-workers",
+   "locator-x",
+   "nola-bywater",
+   "nola-central-city",
+   "nola-french-quarter",
+   "nola-garden-district",
+   "nola-lower-ninth",
+   "nola-marigny",
+   "nola-mid-city",
+   "nola-treme",
+   "nola-uptown",
+   "nola-warehouse",
+   "operating-eng",
+   "painters",
+   "pipefitters",
+   "pit-bloomfield",
+   "pit-downtown",
+   "pit-hazelwood",
+   "pit-lawrenceville",
+   "pit-oakland",
+   "pit-point",
+   "pit-shadyside",
+   "pit-south-side",
+   "pit-squirrel-hill",
+   "pit-strip",
+   "pit-tech-center",
+   "pit-university",
+   "public-health-dao",
+   "riggers",
+   "robotics-dao",
+   "roofers",
+   "s04-curable-x",
+   "s06-blockchain",
+   "s07-divine-dao",
+   "s09-astrological-x",
+   "s11-molecular",
+   "s12-parking-smart-x",
+   "s13-gonstead-x",
+   "s14-askdoc-x",
+   "s15-romanbridge-dao",
+   "s16-echodawn-dao",
+   "s17-curable-blockchain-dao",
+   "s19-moscone-x",
+   "s20-cmmc",
+   "s21-incubator-dao",
+   "s22-get-delivery-dao",
+   "s23-avatar-chat",
+   "s24-donatello-dao",
+   "s25-mypet-ai",
+   "s26-lyka-dao",
+   "s27-genomic-dao",
+   "s28-genomic-blockchain",
+   "s29-metaverse-dao",
+   "s31-aerospace-dao",
+   "s32-solar-dao",
+   "s33-infogurus",
+   "s34-als-dao",
+   "s35-parkinsons-dao",
+   "security",
+   "sf-bayview",
+   "sf-castro",
+   "sf-chinatown",
+   "sf-civic-center",
+   "sf-dogpatch",
+   "sf-embarcadero",
+   "sf-excelsior",
+   "sf-financial",
+   "sf-haight",
+   "sf-hayes-valley",
+   "sf-marina",
+   "sf-mission",
+   "sf-nob-hill",
+   "sf-nopa",
+   "sf-north-beach",
+   "sf-outer-sunset",
+   "sf-pacific-heights",
+   "sf-potrero",
+   "sf-presidio",
+   "sf-richmond",
+   "sf-rincon-hill",
+   "sf-russian-hill",
+   "sf-soma",
+   "sf-south-beach",
+   "sf-sunset",
+   "sf-telegraph-hill",
+   "sf-tenderloin",
+   "sf-visitacion",
+   "sf-western-addition",
+   "sf-yerba-buena",
+   "sheetmetal",
+   "solar",
+   "teamsters",
+   "wastewater",
+   "welders"
+  ],
+  "jointtest": true
+ },
+ "MH1": {
+  "env": "drydock",
+  "tasks": 6,
+  "trades": [
+   "boilermakers",
+   "laborers",
+   "painters",
+   "shipfitters"
+  ],
+  "jointtest": false
+ },
+ "N1": {
+  "env": "factory",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": true
+ },
+ "N2": {
+  "env": "factory",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": true
+ },
+ "P1": {
+  "env": "interior",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": true
+ },
+ "R2": {
+  "env": "slab",
+  "tasks": 15,
+  "trades": [
+   "ironworkers"
+  ],
+  "jointtest": true
+ },
+ "RF1": {
+  "env": "roof",
+  "tasks": 2,
+  "trades": [
+   "roofers"
+  ],
+  "jointtest": true
+ },
+ "S1": {
+  "env": "factory",
+  "tasks": 4,
+  "trades": [
+   "robotics-dao",
+   "s27-genomic-dao"
+  ],
+  "jointtest": true
+ },
+ "S3": {
+  "env": "factory",
+  "tasks": 1,
+  "trades": [
+   "bricklayers"
+  ],
+  "jointtest": true
+ },
+ "SV1": {
+  "env": "site",
+  "tasks": 7,
+  "trades": [
+   "operating-eng",
+   "riggers",
+   "roofers",
+   "security",
+   "surveyors"
+  ],
+  "jointtest": false
+ },
+ "T1": {
+  "env": "factory",
+  "tasks": 6,
+  "trades": [
+   "machinists"
+  ],
+  "jointtest": true
+ },
+ "U1": {
+  "env": "factory",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": true
+ },
+ "UW1": {
+  "env": "underwater",
+  "tasks": 8,
+  "trades": [
+   "divers"
+  ],
+  "jointtest": false
+ },
+ "W1": {
+  "env": "factory",
+  "tasks": 131,
+  "trades": [
+   "s04-curable-x",
+   "welders"
+  ],
+  "jointtest": true
+ },
+ "X1": {
+  "env": "slab",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": true
+ },
+ "Z1": {
+  "env": "highway",
+  "tasks": 1,
+  "trades": [
+   "s16-echodawn-dao"
+  ],
+  "jointtest": true
+ },
+ "RC2": {
+  "env": "highway",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "S4": {
+  "env": "slab",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "GR1": {
+  "env": "slab",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "UT1": {
+  "env": "highway",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "WC1": {
+  "env": "interior",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "PL1": {
+  "env": "factory",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "UT5": {
+  "env": "slab",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "C4": {
+  "env": "slab",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "FS1": {
+  "env": "tank",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "W2": {
+  "env": "slab",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "WT1": {
+  "env": "tank",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "UT4": {
+  "env": "roof",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "SP1": {
+  "env": "slab",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "UT3": {
+  "env": "tank",
+  "tasks": 0,
+  "trades": [],
+  "jointtest": false
+ },
+ "RS1": {
+  "env": "site",
+  "tasks": 2,
+  "trades": [
+   "rad-techs"
+  ],
+  "jointtest": false
+ },
+ "SS1": {
+  "env": "site",
+  "tasks": 1,
+  "trades": [
+   "samplers"
+  ],
+  "jointtest": false
+ },
+ "AB1": {
+  "env": "interior",
+  "tasks": 1,
+  "trades": [
+   "abatement"
+  ],
+  "jointtest": false
+ },
+ "MS1": {
+  "env": "marsh",
+  "tasks": 1,
+  "trades": [
+   "laborers"
+  ],
+  "jointtest": false
+ },
+ "GD1": {
+  "env": "site",
+  "tasks": 1,
+  "trades": [
+   "security"
+  ],
+  "jointtest": false
+ },
+ "DR1": {
+  "env": "marsh",
+  "tasks": 1,
+  "trades": [
+   "surveyors"
+  ],
+  "jointtest": false
+ },
+ "DR2": {
+  "env": "site",
+  "tasks": 1,
+  "trades": [
+   "security"
+  ],
+  "jointtest": false
+ },
+ "HM1": {
+  "env": "interior",
+  "tasks": 1,
+  "trades": [
+   "community"
+  ],
+  "jointtest": false
+ },
+ "HM2": {
+  "env": "interior",
+  "tasks": 1,
+  "trades": [
+   "security"
+  ],
+  "jointtest": false
+ },
+ "HM3": {
+  "env": "interior",
+  "tasks": 1,
+  "trades": [
+   "painters"
+  ],
+  "jointtest": false
+ },
+ "SR1": {
+  "env": "underwater",
+  "tasks": 2,
+  "trades": [
+   "divers"
+  ],
+  "jointtest": false
+ },
+ "FR1": {
+  "env": "factory",
+  "tasks": 3,
+  "trades": [
+   "carpenters"
+  ],
+  "jointtest": false
+ },
+ "DW1": {
+  "env": "interior",
+  "tasks": 3,
+  "trades": [
+   "carpenters"
+  ],
+  "jointtest": false
+ },
+ "TL1": {
+  "env": "slab",
+  "tasks": 3,
+  "trades": [
+   "floor layers",
+   "tile setters"
+  ],
+  "jointtest": false
+ },
+ "OH1": {
+  "env": "interior",
+  "tasks": 4,
+  "trades": [
+   "electricians",
+   "sheet metal workers",
+   "sprinkler fitters"
+  ],
+  "jointtest": false
+ },
+ "WP1": {
+  "env": "interior",
+  "tasks": 2,
+  "trades": [
+   "electricians"
+  ],
+  "jointtest": false
+ },
+ "PF1": {
+  "env": "factory",
+  "tasks": 3,
+  "trades": [
+   "pipefitters",
+   "plumbers",
+   "sprinkler fitters"
+  ],
+  "jointtest": false
+ },
+ "EV1": {
+  "env": "interior",
+  "tasks": 2,
+  "trades": [
+   "elevator constructors"
+  ],
+  "jointtest": false
+ },
+ "DM1": {
+  "env": "slab",
+  "tasks": 3,
+  "trades": [
+   "laborers",
+   "operating engineers"
+  ],
+  "jointtest": false
+ },
+ "CS1": {
+  "env": "slab",
+  "tasks": 2,
+  "trades": [
+   "cement masons"
+  ],
+  "jointtest": false
+ },
+ "IN1": {
+  "env": "interior",
+  "tasks": 3,
+  "trades": [
+   "insulators"
+  ],
+  "jointtest": false
+ }
+}

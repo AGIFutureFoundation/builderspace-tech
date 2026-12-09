@@ -31,3 +31,10 @@ This folder is self-contained. To serve robotics.builderspace.tech, copy it to t
 Set the repository variable `SITE_CONTACT_EMAIL` for the real contact address.
 GitHub Pages from a private repository needs a paid GitHub plan (Pro, Team or Enterprise); the published site itself is always public.
 Then add the DNS record: CNAME `robotics` -> `agifuturefoundation.github.io`.
+
+## VR/AR training coverage
+
+Each robot page has a "Train and test in VR and AR" section. `tools/export_sim.py /mnt/project-files` reads the
+ForgeSim app files (robots.js, tasks.json, jointtest.json) into `data/sim.json`; robots with a twin link to
+`https://builderspace.tech/sim/?robot=<CODE>` and show their task count, others say their twin is in progress.
+Re-run it and build.py when the simulator adds twins.

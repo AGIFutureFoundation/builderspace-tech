@@ -198,7 +198,8 @@ def rpage(m):
     return "robot-" + m["key"].lower() + ".html"
 
 
-SIM_KEYS = {"A1", "S1", "T1", "M2", "H3", "W1", "L1", "D2", "R2", "K1", "F2", "N1", "RF1", "C3", "Z1", "K1F", "G1"}
+# Which robots have a ForgeSim twin, exported from the simulator by tools/export_sim.py.
+SIMD = json.load(open(os.path.join(OUT, "data", "sim.json")))
 
 
 def robot_detail(m):
@@ -212,9 +213,34 @@ def robot_detail(m):
         ("Stage", CSTAGE[m["stage"]]), ("Target", f"{m['target']}{'+' if m['stage'] == 'concept' else ''}")])
     helps = f'<h2>Who it helps</h2><p>{e(m["helps"])}.</p>' if m["helps"] and not m["helps"].startswith("General") else ""
     what = m["what"] if m["what"].endswith((".", "!", "?")) else m["what"] + "."
-    sim = (f'<p>{e(m["id"])} has a digital twin in <a href="{SIM_URL}">ForgeSim</a>, our browser training simulator, where crews and robots practice its tasks before a site visit.</p>'
-           if m["key"] in SIM_KEYS else
-           '<p>Every robot is designed and tested in simulation before it is printed. Its tasks come from union trade training scenarios, so crews learn it in XR first.</p>')
+    tw = SIMD.get(m["key"].replace("-", ""))
+    if tw:
+        n = tw["tasks"]
+        sim = f"""
+<section class="band dark"><div class="wrap split">
+  <div><h2>Train and test in VR and AR</h2>
+  <p>{e(m['id'])} has a digital twin in ForgeSim, our training simulator. Crews practice with the robot before it reaches the site, and every run is recorded as test data.</p>
+  <p><a class="btn" href="{SIM_URL}?robot={e(m['key'])}">Open {e(m['id'])} in ForgeSim</a></p></div>
+  <ul class="ticks">
+    <li><b>VR, AR or desktop.</b> Use a VR headset, an AR view on a phone or tablet, or a laptop browser. Nothing to install.</li>
+    <li><b>{n} training task{'s' if n != 1 else ''}</b> from union trade scenarios, with safety stops, sign-offs and a co-worker in the scene.</li>
+    <li><b>Crew and trainee modes.</b> The robot holds the dangerous part while the journeyman does the skilled step, and trainees practice the emergency stop.</li>
+    <li><b>Data collection.</b> Each run records joint states, sensors, safety events and headset and hand poses as a dataset that our robot OS uses to test the robot's skills.</li>
+    {'<li><b>Joint loads checked</b> in a physics simulation before any parts are printed.</li>' if tw['jointtest'] else ''}
+  </ul>
+</div></section>"""
+    else:
+        sim = f"""
+<section class="band dark"><div class="wrap split">
+  <div><h2>Train and test in VR and AR</h2>
+  <p>The ForgeSim twin of {e(m['id'])} is being built now. When it is ready, crews will practice with it in VR, in AR on a phone or tablet, or in a browser, and every run will be recorded as test data.</p>
+  <p><a class="btn" href="{SIM_URL}">Try ForgeSim with other robots</a></p></div>
+  <ul class="ticks">
+    <li><b>VR, AR or desktop</b>, with nothing to install.</li>
+    <li><b>Training tasks</b> from union trade scenarios, with safety stops and sign-offs.</li>
+    <li><b>Data collection</b> of joint states, sensors, safety events and headset poses to test the robot before it is built.</li>
+  </ul>
+</div></section>"""
     stage_note = {"design": "This robot is designed and simulated, and prototypes are planned first.",
                   "concept-sim": "This robot is a concept with a simulation model. Pilot customers help us decide what we build next.",
                   "concept": "This robot is an early concept. Pilot demand decides when it moves into design."}[m["stage"]]
@@ -228,9 +254,9 @@ def robot_detail(m):
 </div></section>
 <section class="band"><div class="wrap split">
   <div><h2>What it does</h2><p>{e(what)}</p>{helps}
-  <h2>How it is built</h2><p>Like every BuilderSpace robot, it is assembled from shared <a href="modules.html">BX modules</a> printed and built in our American plants, and it runs our <a href="platform.html">robot OS and fleet cloud</a>.</p>{sim}</div>
+  <h2>How it is built</h2><p>Like every BuilderSpace robot, it is assembled from shared <a href="modules.html">BX modules</a> printed and built in our American plants, and it runs our <a href="platform.html">robot OS and fleet cloud</a>.</p></div>
   <aside class="specs"><h2>At a glance</h2><dl class="facts-dl">{facts}</dl><p class="mut">{stage_note} Dates are targets and may change.</p></aside>
-</div></section>
+</div></section>{sim}
 <section class="band alt"><div class="wrap"><h2>More {e(GNAME[m['group']].lower())}</h2>
   <div class="rgrid">{"".join(cat_card(x) for x in same[:4])}</div></div></section>
 <section class="band cta"><div class="wrap"><h2>Put {e(m['id'])} to work on your site</h2>
@@ -433,9 +459,9 @@ def build():
 </div></section>
 <section class="band shot"><div class="wrap"><a href="{SIM_URL}"><img src="img/forgesim.jpg" alt="ForgeSim running the W1 weld cell on a weld task, with wrist camera, depth and segmentation views" width="1200" height="750"></a></div></section>
 <section class="band facts"><div class="wrap fgrid">
-  <div><b>38</b><span>robots and robot twins to drive</span></div>
-  <div><b>8</b><span>worlds: factory cells, jobsites, roofs, trenches and more</span></div>
-  <div><b>1,506</b><span>tasks drawn from our trade scenario library</span></div>
+  <div><b>{len(SIMD)}</b><span>robots and robot twins to drive</span></div>
+  <div><b>{len({v["env"] for v in SIMD.values()})}</b><span>worlds: factory cells, jobsites, roofs, trenches and more</span></div>
+  <div><b>{sum(v["tasks"] for v in SIMD.values()):,}</b><span>tasks drawn from our trade scenario library</span></div>
   <div><b>0</b><span>installs: it runs in the browser, with VR on a headset</span></div>
 </div></section>
 <section class="band"><div class="wrap cols3">
