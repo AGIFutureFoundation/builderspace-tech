@@ -1,63 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://builderspace.tech/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/guide.html</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/louisiana.html</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/faq.html</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/resources/founder-credits/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/resources/</loc>
-    <lastmod>2026-11-12</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/resources/founder-credits/get-the-guide.html</loc>
-    <lastmod>2026-11-12</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/stack.html</loc>
-    <lastmod>2026-11-13</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/courses.html</loc>
-    <lastmod>2026-11-13</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/start-here.html</loc>
-    <lastmod>2026-11-13</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/credits-academy.html</loc>
-    <lastmod>2026-11-13</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/employer-needs.html</loc>
-    <lastmod>2026-11-13</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/offers.html</loc>
-    <lastmod>2026-11-15</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/partners.html</loc>
-    <lastmod>2026-11-16</lastmod>
-  </url>
-  <url>
-    <loc>https://builderspace.tech/one-apply.html</loc>
-    <lastmod>2026-11-16</lastmod>
-  </url>
+<url><loc>https://builderspace.tech/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/go/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/credits-concierge/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/guide.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/louisiana.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/faq.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/resources/founder-credits/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/resources/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/stack.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/courses.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/start-here.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/credits-academy.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/employer-needs.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/offers.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/partners.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://builderspace.tech/one-apply.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
