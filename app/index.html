@@ -44,6 +44,38 @@ footer{color:#9db6d8;margin-top:48px;line-height:1.6}
 .check label{font-weight:400}.tourbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .progress{height:10px;background:#04101f;border:1px solid #2a4d7d;border-radius:999px;overflow:hidden;margin:12px 0}
 .progress i{display:block;height:100%;background:#f2c94c;width:0}
+
+/* VIVID VISUAL LAYER 2026-12-13 */
+:root{--gold:#f2c94c;--cyan:#37e0ff;--violet:#9b6bff;--pink:#ff6bcb;--green:#37e08b}
+html{scroll-behavior:smooth}body{background:linear-gradient(125deg,#04101f,#07162e 35%,#123a6b 65%,#2a1454);background-size:220% 220%;animation:mesh 18s ease infinite;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(600px 400px at 15% 10%,rgba(55,224,255,.28),transparent 60%),radial-gradient(700px 500px at 85% 15%,rgba(255,107,203,.22),transparent 60%),radial-gradient(800px 600px at 50% 90%,rgba(242,201,76,.18),transparent 60%);pointer-events:none;z-index:-1;animation:floaty 14s ease-in-out infinite alternate}
+@keyframes mesh{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes floaty{from{transform:translateY(-2%) scale(1)}to{transform:translateY(2%) scale(1.05)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(242,201,76,.45)}50%{box-shadow:0 0 0 10px rgba(242,201,76,0)}}
+main{animation:rise .7s ease both}h1{background:linear-gradient(90deg,#fff,var(--gold),var(--cyan),var(--pink),#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;filter:drop-shadow(0 6px 24px rgba(0,0,0,.35))}
+h1 .gold{color:transparent}h2{font-size:clamp(26px,4vw,40px)}
+nav{position:sticky;top:10px;z-index:20;background:rgba(4,16,31,.72);backdrop-filter:blur(14px);border:1px solid rgba(127,163,209,.45);border-radius:999px;padding:12px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.card,section,.tool{background:linear-gradient(160deg,rgba(29,78,137,.72),rgba(16,41,77,.82) 55%,rgba(42,20,84,.72))!important;border:1px solid rgba(127,163,209,.55)!important;border-radius:22px!important;box-shadow:0 18px 45px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover,.tool:hover{transform:translateY(-6px) scale(1.01);border-color:var(--gold)!important;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 32px rgba(55,224,255,.18)}
+.btn{background:linear-gradient(90deg,var(--gold),#ff9f43,var(--pink));color:#07162e!important;box-shadow:0 12px 30px rgba(242,201,76,.35);transition:transform .2s,filter .2s;min-height:48px}
+.btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.08)}.btn.ghost{background:rgba(4,16,31,.55)!important;color:#fff!important;border:1px solid var(--cyan)!important}
+.heroArt{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch;margin:28px 0}
+.heroArt figure{margin:0;border-radius:26px;overflow:hidden;border:1px solid rgba(242,201,76,.65);box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;min-height:320px}
+.heroArt img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform .6s}.heroArt figure:hover img{transform:scale(1.08)}
+.heroArt figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(4,16,31,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px 14px;font-weight:800}
+.statStrip{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.stat{border-radius:20px;padding:20px;background:linear-gradient(145deg,rgba(55,224,255,.22),rgba(155,107,255,.22));border:1px solid rgba(255,255,255,.28)}.stat b{font-size:34px;color:var(--gold);display:block}
+.promoRibbon{position:relative;overflow:hidden;background:linear-gradient(90deg,#f2c94c,#ff6bcb,#37e0ff)!important;color:#07162e!important;border:0!important;font-size:20px;font-weight:900;animation:pulseGlow 2.4s infinite}
+.promoRibbon a{color:#07162e;text-decoration:underline}.promoRibbon p{color:#07162e}
+.vendorMarquee{overflow:hidden;border-block:1px solid rgba(242,201,76,.5);padding:14px 0;margin:28px -24px;background:rgba(4,16,31,.55);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.vendorTrack{display:flex;gap:12px;width:max-content;animation:marquee 28s linear infinite}.vendorMarquee:hover .vendorTrack{animation-play-state:paused}
+.vbadge{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.35);font-weight:900;white-space:nowrap}.vbadge i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}.vbadge.pending i{background:var(--gold);box-shadow:0 0 14px var(--gold)}.vbadge.stub i{background:var(--pink);box-shadow:0 0 14px var(--pink)}
+.chip{box-shadow:0 6px 18px rgba(0,0,0,.3)}input,select,textarea{border-radius:14px!important}input:focus,select:focus,textarea:focus{outline:3px solid rgba(55,224,255,.55);border-color:var(--cyan)!important}
+.out{border-color:rgba(55,224,255,.5)!important;box-shadow:inset 0 0 30px rgba(55,224,255,.06)}
+@media(max-width:760px){main{padding:20px 14px 88px}nav{border-radius:20px;font-size:14px}.heroArt{grid-template-columns:1fr}.heroArt figure{min-height:260px}.statStrip{grid-template-columns:1fr 1fr}.btn{display:block;text-align:center;width:100%;margin:10px 0}p,li{font-size:17px}.vendorMarquee{margin-inline:-14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -56,7 +88,7 @@ footer{color:#9db6d8;margin-top:48px;line-height:1.6}
 
 <div class="banner" role="note"><strong>Sample data only.</strong> Everything on this page runs in your browser. No real claim is submitted, no message or call is sent, no payment is taken, and nothing you type leaves this device. Offered amounts are labelled sample / claim-pending — nothing counts as held without in-account evidence.</div>
 
-<section aria-labelledby="s0" id="onboarding">
+<div class="heroArt"><figure><img src="/assets/vendor-stack.webp" alt="Credits Concierge vendor stack at Frontier Tower, navy and gold hackathon art" loading="eager"><figcaption>Frontier Tower · Personal Agents Hackathon · $700 offered / $0 held until evidenced</figcaption></figure><div class="statStrip"><div class="stat"><b>1,603</b>deduped credits, grants &amp; sponsors</div><div class="stat"><b>$0</b>hard spend cap, in code</div><div class="stat"><b>36/36</b>Python tests · 31/31 JS</div><div class="stat"><b>AGENTS</b>free 30-day paid tier</div></div></div><div class="vendorMarquee" aria-label="Hackathon vendors honest status"><div class="vendorTrack"><span class="vbadge"><i></i>NOTTE · LIVE $29.98</span><span class="vbadge pending"><i></i>OPENAI · $100 PENDING</span><span class="vbadge pending"><i></i>PHOTON · $100 PENDING</span><span class="vbadge stub"><i></i>PRIMITIVE · $500 UNVERIFIED</span><span class="vbadge stub"><i></i>SMOL · STUB</span><span class="vbadge"><i></i>TRACEROOT · BUILT</span><span class="vbadge"><i></i>BUILDERBASE · SUBMITTED</span><span class="vbadge"><i></i>VOICE · PREVIEW</span><span class="vbadge"><i></i>x402 · BUILT</span><span class="vbadge"><i></i>PROMO AGENTS · 30 DAYS FREE</span><span class="vbadge"><i></i>NOTTE · LIVE $29.98</span><span class="vbadge pending"><i></i>OPENAI · $100 PENDING</span><span class="vbadge pending"><i></i>PHOTON · $100 PENDING</span><span class="vbadge stub"><i></i>PRIMITIVE · $500 UNVERIFIED</span><span class="vbadge stub"><i></i>SMOL · STUB</span><span class="vbadge"><i></i>TRACEROOT · BUILT</span><span class="vbadge"><i></i>BUILDERBASE · SUBMITTED</span><span class="vbadge"><i></i>VOICE · PREVIEW</span><span class="vbadge"><i></i>x402 · BUILT</span><span class="vbadge"><i></i>PROMO AGENTS · 30 DAYS FREE</span></div></div><section aria-labelledby="s0" id="onboarding">
 <div class="step">START HERE — 60 SECONDS</div>
 <h2 id="s0">Get started: one click, or tell the agent about you</h2>
 <p>One click builds a sample starter plan and seeds your evidence ledger as
@@ -122,7 +154,7 @@ browser only — it is <strong>not evidence</strong> and counts no credits as he
 </section>
 
 
-<section aria-labelledby="spromo" id="promo">
+<section aria-labelledby="spromo" id="promo" class="promoRibbon">
 <p class="kicker">🎟 HACKATHON PROMO — FREE 30 DAYS</p>
 <h2 id="spromo">Code <span class="gold">AGENTS</span> unlocks the paid tier free for 30 days</h2>
 <p id="promoBanner">Personal Agents Hackathon users: redeem AGENTS for 30-day paid-tier access in this browser. No card, no payment.</p>
