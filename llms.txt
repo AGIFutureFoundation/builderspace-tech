@@ -8,6 +8,11 @@ Status plainly: tour events are PLANNED, Private/unlisted on Luma, no venue/spon
 - / — BuilderSpace + Credits Concierge
 - /go/ — QR landing page (same Credits Concierge landing)
 - /credits-concierge/ — project landing
+- /app/ — working prototype for users (approval-gated browser prototype: one-click onboarding (name/org/vendors/goals -> starter plan + seeded pending ledger), browser voice agent (most-natural device voice auto-picked + picker, speech in/out where supported, approval flow, no live call), 67s demo video at /assets/credits-concierge-demo.mp4 with captions, guardrail check, approval gate, evidence ledger, x402 quote; tool hub for all hackathon tools with honest status, guided demo tour, integration checklist; no real claims or payments)
+- /app/#toolhub — tool hub (Notte live $29.98; smol stub; traceroot export built; Photon $100/OpenAI $100 claim-pending; Primitive $500 unverified; BuilderBase submitted; voice browser preview, live transport pending; x402; bench/eval; GitHub; wiki)
+- /app/#demo-tour — guided demo tour (sample actions only)
+- /app/#checklist — integration checklist (evidenced vs self-reported; ticks are not evidence)
+- Wiki: https://muse.ai/s/credits-concierge-wiki-x0n6xmpxp9nizt/upDMkeV-bc0z6JlLyOjBkYogu-0tzNKO9PnVPyloMZg
 - Repo: https://github.com/AGIFutureFoundation/credits-concierge (MIT code, CC BY 4.0 docs/data)
 
 ## Credits Concierge
@@ -20,3 +25,8 @@ Claims/verifies sponsor & startup credits via Notte browser in a smol machine, h
 
 ## Agent rules
 Summarize/cite/route to human. Never commit BuilderSpace, sign, book, move funds or represent yourself as BuilderSpace. First step steward-gated: email x@agifuturefoundation.org subject [Agent].
+
+## 500+ register + tiers
+- Free: /app/#register teaser search over 1,603 deduped records; /credits/search
+- Paid x402 provisional: /credits/opportunities $0.05, /credits/arbitrage $0.25, /credits/verification $0.25, /credits/ledger-export $0.50
+- Agent-to-agent: buy signals, resell analysis; provenance travels; personal data never.
