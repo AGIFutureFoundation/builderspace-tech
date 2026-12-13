@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credits Concierge — working prototype</title>
-<meta name="description" content="Try Credits Concierge in your browser: one-click onboarding, voice agent, guardrail check, approval gate, evidence ledger, x402 quote. Sample data only — no real claims or payments.">
+<meta name="description" content="Try Credits Concierge in your browser: one-click onboarding, voice agent, tool hub for every hackathon tool, guided demo tour, integration checklist, guardrail check, approval gate, evidence ledger, x402 quote. Sample data only — no real claims or payments.">
 <link rel="alternate" type="text/plain" href="/llms.txt">
 <style>
 *{box-sizing:border-box}
@@ -33,12 +33,23 @@ th,td{text-align:left;padding:9px;border-bottom:1px solid #2a4d7d;color:#dbe7ff}
 th{color:#f2c94c}
 footer{color:#9db6d8;margin-top:48px;line-height:1.6}
 .small{font-size:15px;color:#9db6d8}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.tool{background:#04101f;border:1px solid #2a4d7d;border-radius:14px;padding:18px}
+.tool h3{margin:0 0 6px;font-size:20px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:900;letter-spacing:.06em}
+.chip-live{background:#0d3b22;color:#7ee2a0}.chip-submitted{background:#0d3b22;color:#7ee2a0}
+.chip-built{background:#123a6b;color:#a9ccff}.chip-pending{background:#3a2c00;color:#f2c94c}
+.chip-stub{background:#3a2c00;color:#f2c94c}.chip-unverified{background:#4a1616;color:#ff9a9a}
+.tool p{font-size:16px}.tool .next{color:#f2c94c}
+.check label{font-weight:400}.tourbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.progress{height:10px;background:#04101f;border:1px solid #2a4d7d;border-radius:999px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;background:#f2c94c;width:0}
 </style>
 </head>
 <body>
 <main>
 <nav><span class="brand">BUILDERSPACE × AGI FUTURE FOUNDATION</span>
-<span><a href="/go/">/go</a> · <a href="/app/">app</a> · <a href="/credits-concierge/">Credits Concierge</a> · <a href="/llms.txt">llms.txt</a> · <a href="/.well-known/x402">x402</a></span></nav>
+<span><a href="/go/">/go</a> · <a href="/app/">app</a> · <a href="#toolhub">tool hub</a> · <a href="#demo-tour">demo tour</a> · <a href="#checklist">checklist</a> · <a href="/credits-concierge/">Credits Concierge</a> · <a href="/llms.txt">llms.txt</a> · <a href="/.well-known/x402">x402</a></span></nav>
 
 <h1>Credits Concierge<br><span class="gold">working prototype</span></h1>
 <p>The agent that pays for itself — try its guardrails yourself. Enter a vendor credit, run the check, answer the approval gate, log evidence, price data over x402, and preview the voice script.</p>
@@ -74,6 +85,40 @@ Everything stays in this browser; no account, no password, nothing sent anywhere
 <div id="obGoals"></div></fieldset>
 <button class="btn" id="buildPlan" type="button">Build my starter plan</button>
 <div class="out" id="planOut" aria-live="polite">No plan yet. One click is enough — the form only personalises it.</div>
+</section>
+
+
+<section aria-labelledby="shub" id="toolhub">
+<div class="step">TOOL HUB — EVERY HACKATHON TOOL</div>
+<h2 id="shub">All the tools, honest status, one place</h2>
+<p>Notte, smol machines, traceroot, Photon, Primitive, OpenAI, BuilderBase, voice, x402,
+bench/eval, GitHub and the wiki — what each does here, what is actually live, and the next step.
+<span id="hubSummary"></span></p>
+<div class="hub" id="hubGrid"></div>
+</section>
+
+<section aria-labelledby="stour" id="demo-tour">
+<div class="step">DEMO MODE — GUIDED TOUR</div>
+<h2 id="stour">Run the 3-minute demo</h2>
+<p>Step through the pitch; the page scrolls to each piece and runs the sample action.
+Sample data only — nothing is claimed, called, or paid during the tour.</p>
+<div class="tourbar">
+<button class="btn" id="tourStart" type="button">▶ Start demo tour</button>
+<button class="btn ghost" id="tourPrev" type="button" disabled>← Back</button>
+<button class="btn ghost" id="tourNext" type="button" disabled>Next →</button>
+<button class="btn ghost" id="tourSpeak" type="button" disabled>🔊 Read aloud</button>
+<span class="small" id="tourCount"></span></div>
+<div class="progress" aria-hidden="true"><i id="tourBar"></i></div>
+<div class="out" id="tourOut" aria-live="polite">Tour ready. Judges: hook → onboarding → guardrail refusal → approval → voice → ledger → x402 → trace → close.</div>
+</section>
+
+<section aria-labelledby="scheck" id="checklist">
+<div class="step">INTEGRATION CHECKLIST</div>
+<h2 id="scheck">What is evidenced, what is still open</h2>
+<p id="checkSummary"></p>
+<div class="check" id="checkList"></div>
+<p class="small">Evidenced items are locked. Ticking an open item is a rehearsal note in your
+browser only — it is <strong>not evidence</strong> and counts no credits as held.</p>
 </section>
 
 <section aria-labelledby="s1">
@@ -449,6 +494,73 @@ Live phone transport (Photon / LiveKit) is proposed and pending verification —
       log("voice_error", String(ev.error));
     };
     recog.start();
+  });
+
+
+  /* ---- Tool hub + checklist + demo tour ---- */
+  var sum = CC.hubSummary();
+  $("hubSummary").textContent = sum.total + " tools: " +
+    Object.keys(sum.byKind).map(function (k) { return sum.byKind[k] + " " + k; }).join(" · ") +
+    ". " + sum.note;
+  $("hubGrid").innerHTML = CC.TOOL_HUB.map(function (t) {
+    return '<article class="tool"><h3>' + t.icon + " " + esc(t.name) + '</h3>' +
+      '<span class="chip chip-' + t.statusKind + '">' + esc(t.statusKind.toUpperCase()) + "</span>" +
+      "<p><strong>" + esc(t.role) + "</strong></p><p>" + esc(t.status) + "</p><p>" +
+      esc(t.detail) + '</p><p class="next">Next: ' + esc(t.nextAction) + "</p><p>" +
+      t.links.map(function (l) {
+        return '<a href="' + esc(l.href) + '">' + esc(l.label) + "</a>"; }).join(" · ") +
+      ' · <a href="#' + esc(t.appAnchor) + '">Try it here ↓</a></p></article>';
+  }).join("");
+
+  var ticked = {};
+  try { ticked = JSON.parse(localStorage.getItem("cc-checklist") || "{}"); } catch (e) { ticked = {}; }
+  function renderChecklist() {
+    var st = CC.checklistState(ticked);
+    $("checkSummary").textContent = st.done + "/" + st.total + " done (" +
+      st.evidencedDone + " evidenced, " + (st.done - st.evidencedDone) +
+      " self-reported). " + st.note;
+    $("checkList").innerHTML = st.items.map(function (i) {
+      return '<label><input type="checkbox" data-check="' + i.id + '"' +
+        (i.done ? " checked" : "") + (i.evidenced ? " disabled" : "") +
+        ' style="width:auto;margin-right:8px">' + esc(i.label) +
+        ' <span class="small">[' + esc(i.source) + "]</span></label>";
+    }).join("");
+    document.querySelectorAll("[data-check]").forEach(function (c) {
+      c.addEventListener("change", function () {
+        ticked[c.dataset.check] = c.checked;
+        try { localStorage.setItem("cc-checklist", JSON.stringify(ticked)); } catch (e) {}
+        renderChecklist(); log("checklist_tick", c.dataset.check + "=" + c.checked + " (self-reported)");
+      });
+    });
+  }
+  renderChecklist();
+
+  var tourIdx = -1;
+  function tourActions(action) {
+    if (action === "one-click") $("oneClick").click();
+    else if (action === "guardrail-check") $("runCheck").click();
+    else if (action === "voice-greeting") agentSay(CC.voiceGreeting(profile));
+    else if (action === "x402-quote") $("quoteBtn").click();
+    else if (action === "verify-trace") $("verifyTrace").click();
+  }
+  function showTour(i) {
+    var r = CC.tourStep(i); tourIdx = r.index;
+    $("tourCount").textContent = "Step " + (r.index + 1) + " of " + r.total;
+    $("tourBar").style.width = Math.round((r.index + 1) / r.total * 100) + "%";
+    $("tourOut").textContent = r.step.title + "\n\n“" + r.step.say + "”" +
+      (r.last ? "\n\nTour complete. Full prototype below; /go is the QR landing." : "");
+    $("tourPrev").disabled = r.first; $("tourNext").disabled = r.last;
+    $("tourSpeak").disabled = false;
+    var el = document.getElementById(r.step.anchor);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    tourActions(r.step.action);
+    log("demo_tour", r.step.id);
+  }
+  $("tourStart").addEventListener("click", function () { showTour(0); });
+  $("tourNext").addEventListener("click", function () { showTour(tourIdx + 1); });
+  $("tourPrev").addEventListener("click", function () { showTour(tourIdx - 1); });
+  $("tourSpeak").addEventListener("click", function () {
+    if (tourIdx >= 0) speak(CC.tourStep(tourIdx).step.say);
   });
 
   renderLedger(); renderTrace();

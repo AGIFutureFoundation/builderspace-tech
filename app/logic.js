@@ -349,6 +349,157 @@
       synthesis: !!win.speechSynthesis };
   }
 
+
+  /* ---- Tool hub: every hackathon tool, honest status, one place ----
+     statusKind: live | submitted | built | pending | stub | unverified.
+     "built" = code exists here/in repo, not a live external account.
+     Nothing in this table counts credits as held. */
+  var WIKI_URL = "https://muse.ai/s/credits-concierge-wiki-x0n6xmpxp9nizt/upDMkeV-bc0z6JlLyOjBkYogu-0tzNKO9PnVPyloMZg";
+  var TOOL_HUB = [
+    { id: "notte", name: "Notte", icon: "🖥", role: "Browser the agent drives — sessions, page actions, personas, vaults, functions",
+      statusKind: "live", status: "LIVE, verified Dec 13: free plan, $29.98 balance, 1 real session run",
+      detail: "Deep adapter in repo (sessions/page/personas/vaults/functions/search); payment command hard-blocked; dry-run by default, approval before claim/submit.",
+      nextAction: "Run an approved claim flow and capture evidence; never enter a card.",
+      appAnchor: "s1", links: [{ label: "notte.cc", href: "https://notte.cc" },
+        { label: "Docs in repo", href: "https://github.com/AGIFutureFoundation/credits-concierge" }] },
+    { id: "smol", name: "smol machines", icon: "📦", role: "Isolated microVM containment for the agent run",
+      statusKind: "stub", status: "Integration stub — no live machine claimed yet",
+      detail: "Guardrailed runner stub in repo: dry-run, $0 cap, approval gates, env keys only. Containment is designed, not yet provisioned.",
+      nextAction: "Provision a machine at the booth, run the agent inside, capture the trace.",
+      appAnchor: "toolhub", links: [{ label: "Hackathon", href: "https://builderbase.com/event/personal-agents-hackathon" }] },
+    { id: "traceroot", name: "traceroot", icon: "🔍", role: "Traces + evals — prove what the agent did and refused",
+      statusKind: "built", status: "Export built, account to verify: hash-chained trace → OTLP-style spans",
+      detail: "Eval v2 6/6 vs v1 failures; 30/30 Python tests. Held-out bench reported separately, never blended.",
+      nextAction: "Connect the traceroot workspace and upload a real trace.",
+      appAnchor: "s6", links: [{ label: "Trace demo below", href: "/app/#s6" }] },
+    { id: "photon", name: "Photon", icon: "💬", role: "Approval text/voice channel to the human before any claim",
+      statusKind: "pending", status: "$100 credits offered per checked-in builder — claim pending, nothing sent",
+      detail: "Approval flow built and rehearsed in browser voice preview; live Photon transport not wired or verified.",
+      nextAction: "Claim at booth/link, verify balance in account, then wire messaging behind the approval gate.",
+      appAnchor: "s5", links: [{ label: "photon.codes", href: "https://photon.codes" }] },
+    { id: "primitive", name: "Primitive", icon: "🧱", role: "Agent-infrastructure credits",
+      statusKind: "unverified", status: "$500 credits offered — claim surface unverified, verify at booth",
+      detail: "Never faked: no claim route is entered until a human confirms the surface. Verify-only recipe in repo.",
+      nextAction: "Confirm the claim surface with booth/resources, then claim legitimately with evidence.",
+      appAnchor: "onboarding", links: [{ label: "primitive.dev", href: "https://primitive.dev" }] },
+    { id: "openai", name: "OpenAI", icon: "🤖", role: "Agent reasoning + evals",
+      statusKind: "pending", status: "$100 API credits offered (may be first 100 checked-in) — claim pending",
+      detail: "Supported the hackathon. Planned use is reasoning/evals once credits are verified in platform billing.",
+      nextAction: "Claim first (first-come risk), screenshot balance as evidence, log it in the ledger.",
+      appAnchor: "onboarding", links: [{ label: "platform.openai.com", href: "https://platform.openai.com" }] },
+    { id: "builderbase", name: "BuilderBase", icon: "🏗", role: "Hackathon platform — submission, resources, demos",
+      statusKind: "submitted", status: "SUBMITTED Dec 13, 11:42 PT; edits until 17:00 PT, demos 18:30 PT",
+      detail: "Demo URL points at builderspace.tech/go. Bench result left blank until actually run — never invented.",
+      nextAction: "Final factual edit before 17:00; demo at 18:30 from /go + /app.",
+      appAnchor: "demo-tour", links: [{ label: "Hackathon", href: "https://builderbase.com/event/personal-agents-hackathon" }] },
+    { id: "voice", name: "Voice agents", icon: "🎙", role: "AI-disclosed voice approval + Ask Humanity voice chore agent",
+      statusKind: "built", status: "Browser voice preview live on this page; live phone transport pending verification",
+      detail: "Yes/press 1, no/press 2, unclear never approves, negation-safe parser, hash-chained transcript. Proposed transport: Photon/LiveKit, Deepgram STT, Cartesia TTS — proposed, not live.",
+      nextAction: "Verify Photon/LiveKit channel + number, then wire transport behind the existing parser/gates.",
+      appAnchor: "s5", links: [{ label: "Talk to it", href: "/app/#s5" }] },
+    { id: "x402", name: "x402 data layer", icon: "💸", role: "Agent-to-agent data priced per call, USDC on Base",
+      statusKind: "built", status: "Catalogue/llms.txt/agent card free; paid routes priced, credits prices provisional",
+      detail: "Receive-only payTo wallet, never signs or moves funds. Personal data never for sale. Quote on this page is a sample 402 — no payment taken.",
+      nextAction: "Mike rules on provisional credits prices; wire live backends behind paid routes.",
+      appAnchor: "s4", links: [{ label: "/.well-known/x402", href: "/.well-known/x402" },
+        { label: "/llms.txt", href: "/llms.txt" }] },
+    { id: "bench", name: "Bench + eval", icon: "📏", role: "personal-agent-bench + guardrail evals — self-improvement evidence",
+      statusKind: "built", status: "Eval v2 6/6, 30/30 Python + JS tests; held-out bench releases 15:45 PT Dec 13",
+      detail: "Public and held-out results reported separately. No bench score is claimed until a run actually happens.",
+      nextAction: "Run held-out tasks at 15:45, record the real result, edit BuilderBase before 17:00 only if factual.",
+      appAnchor: "s6", links: [{ label: "GitHub repo", href: "https://github.com/AGIFutureFoundation/credits-concierge" }] },
+    { id: "github", name: "GitHub — open source", icon: "🐙", role: "Code, docs, recipes, tests (MIT code, CC BY 4.0 docs/data)",
+      statusKind: "live", status: "Public repo live: AGIFutureFoundation/credits-concierge",
+      detail: "Stdlib Python agent, Notte deep adapter, voice, vendors, x402 server, evals. This page's logic mirrors the Python guardrails.",
+      nextAction: "Push the latest package; keep README status honest per vendor.",
+      appAnchor: "toolhub", links: [{ label: "Repo", href: "https://github.com/AGIFutureFoundation/credits-concierge" }] },
+    { id: "wiki", name: "Project wiki", icon: "📚", role: "Status board, criteria, stack, credits, checklist, countdown",
+      statusKind: "live", status: "Live shared wiki (demo/status surface)",
+      detail: "The human-readable companion to /go (QR landing) and /app (working prototype).",
+      nextAction: "Keep wiki, /go and BuilderBase telling the same honest status.",
+      appAnchor: "toolhub", links: [{ label: "Open wiki", href: WIKI_URL }] }
+  ];
+
+  function hubSummary(tools) {
+    var counts = {};
+    (tools || TOOL_HUB).forEach(function (t) {
+      counts[t.statusKind] = (counts[t.statusKind] || 0) + 1; });
+    return { total: (tools || TOOL_HUB).length, byKind: counts,
+      note: "Live/submitted/built are evidenced or in-repo; pending/stub/unverified are labelled, never counted as held." };
+  }
+  function toolById(id) {
+    var found = null;
+    TOOL_HUB.forEach(function (t) { if (t.id === id) found = t; });
+    return found;
+  }
+
+  /* Integration checklist: evidenced items start done; user-ticked items are
+     self-reported rehearsal only — a tick is NOT evidence and counts nothing. */
+  var CHECKLIST = [
+    { id: "notte-live", label: "Notte account live + balance verified ($29.98, Dec 13)", tool: "notte", evidenced: true },
+    { id: "builderbase-submitted", label: "BuilderBase submission in (11:42 PT Dec 13)", tool: "builderbase", evidenced: true },
+    { id: "go-app-live", label: "/go QR landing + /app prototype live", tool: "github", evidenced: true },
+    { id: "tests-green", label: "Guardrail/voice/ledger tests green (30/30 Python, JS suite)", tool: "bench", evidenced: true },
+    { id: "claim-openai", label: "Claim OpenAI $100 + screenshot balance as evidence", tool: "openai", evidenced: false },
+    { id: "claim-photon", label: "Claim Photon $100 + verify balance in account", tool: "photon", evidenced: false },
+    { id: "verify-primitive", label: "Verify Primitive $500 claim surface at booth, then claim", tool: "primitive", evidenced: false },
+    { id: "provision-smol", label: "Provision smol machine, run agent inside, capture trace", tool: "smol", evidenced: false },
+    { id: "connect-traceroot", label: "Connect traceroot workspace, upload a real trace", tool: "traceroot", evidenced: false },
+    { id: "voice-transport", label: "Verify Photon/LiveKit voice transport + number", tool: "voice", evidenced: false },
+    { id: "heldout-bench", label: "Run held-out bench (15:45 PT), record real result separately", tool: "bench", evidenced: false },
+    { id: "final-edit", label: "Final factual BuilderBase edit before 17:00 PT freeze", tool: "builderbase", evidenced: false },
+    { id: "x402-prices", label: "Mike rules on provisional x402 credits prices", tool: "x402", evidenced: false }
+  ];
+  function checklistState(ticked) {
+    ticked = ticked || {};
+    var items = CHECKLIST.map(function (c) {
+      return { id: c.id, label: c.label, tool: c.tool, evidenced: c.evidenced,
+        done: c.evidenced || !!ticked[c.id],
+        source: c.evidenced ? "evidenced" : (ticked[c.id] ? "self-reported (not evidence)" : "open") };
+    });
+    var done = items.filter(function (i) { return i.done; }).length;
+    return { items: items, done: done, total: items.length,
+      evidencedDone: items.filter(function (i) { return i.evidenced; }).length,
+      note: "Ticks are rehearsal notes in your browser only — they never count credits as held." };
+  }
+
+  /* Guided demo tour: narration + where to look + optional sample action.
+     Actions run the page's own sample logic only; nothing is submitted. */
+  var DEMO_TOUR = [
+    { id: "hook", anchor: "toolhub", title: "The hook — $700 offered, $0 held",
+      say: "Every builder here is offered $700 in sponsor credits. My agent collects them — and its best feature is what it refuses to do. Honest status: offered and claim-pending, zero counted as held.",
+      action: null },
+    { id: "onboard", anchor: "onboarding", title: "One-click onboarding",
+      say: "One click builds a starter plan ranked by urgency — OpenAI first, it may be first-100 — and seeds a pending-only ledger.",
+      action: "one-click" },
+    { id: "guardrail", anchor: "s1", title: "Guardrails refuse",
+      say: "Allowlist, hard $0 cap, approval gate, evidence rule — in code, not in a prompt. Watch it stop and ask.",
+      action: "guardrail-check" },
+    { id: "approval", anchor: "s2", title: "Approval gate",
+      say: "Unclear never approves. 'Yes but no' is a no. Only an explicit yes unlocks the gate — and still nothing submits from this page.",
+      action: null },
+    { id: "voice", anchor: "s5", title: "Voice approval",
+      say: "AI disclosure first, zero cost stated, yes or press 1, no or press 2. Browser preview today; live phone transport is pending verification — we say so.",
+      action: "voice-greeting" },
+    { id: "ledger", anchor: "s3", title: "Evidence ledger",
+      say: "Claimed requires confirmation evidence. Totals per status, never summed. Discounts are not credits.",
+      action: null },
+    { id: "x402", anchor: "s4", title: "x402 close",
+      say: "The data layer prices per call in USDC on Base, receive-only wallet, personal data never for sale. Credits prices are provisional.",
+      action: "x402-quote" },
+    { id: "trace", anchor: "s6", title: "Trace + eval evidence",
+      say: "Every step hash-chains; eval v2 is 6/6 and tests are green. Held-out bench is reported separately — only numbers actually run.",
+      action: "verify-trace" },
+    { id: "close", anchor: "checklist", title: "Close — trust by refusal",
+      say: "An agent you can trust with accounts because it cannot spend. The checklist shows exactly what is evidenced and what is still open.",
+      action: null }
+  ];
+  function tourStep(index) {
+    var i = Math.max(0, Math.min(DEMO_TOUR.length - 1, Math.floor(Number(index) || 0)));
+    return { index: i, total: DEMO_TOUR.length, step: DEMO_TOUR[i],
+      first: i === 0, last: i === DEMO_TOUR.length - 1 };
+  }
+
   var api = { SPEND_CAP_USD: SPEND_CAP_USD, ALLOWLIST: ALLOWLIST, APPROVAL_GATES: APPROVAL_GATES,
     PAY_TO: PAY_TO, SAMPLE_VENDORS: SAMPLE_VENDORS, X402_CATALOGUE: X402_CATALOGUE,
     LEDGER_STATUSES: LEDGER_STATUSES, checkUrl: checkUrl, checkSpend: checkSpend, gate: gate,
@@ -358,7 +509,10 @@
     ONBOARDING_VENDORS: ONBOARDING_VENDORS, ONBOARDING_GOALS: ONBOARDING_GOALS,
     oneClickProfile: oneClickProfile, validateOnboarding: validateOnboarding,
     buildStarterPlan: buildStarterPlan, voiceGreeting: voiceGreeting,
-    voiceTurn: voiceTurn, speechSupport: speechSupport };
+    voiceTurn: voiceTurn, speechSupport: speechSupport,
+    WIKI_URL: WIKI_URL, TOOL_HUB: TOOL_HUB, hubSummary: hubSummary, toolById: toolById,
+    CHECKLIST: CHECKLIST, checklistState: checklistState,
+    DEMO_TOUR: DEMO_TOUR, tourStep: tourStep };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.CreditsConcierge = api;
