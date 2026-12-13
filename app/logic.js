@@ -1,6 +1,6 @@
 /* Credits Concierge — working prototype logic (client-side only).
    Mirrors credits_concierge/guardrails.py, voice.py, ledger.py, catalogue.py.
-   SAMPLE DATA ONLY: this module never claims credits, sends messages,
+   APPROVAL-GATED: this module never claims credits, sends messages,
    places calls, signs, or moves funds. No network calls. */
 (function (root) {
   "use strict";

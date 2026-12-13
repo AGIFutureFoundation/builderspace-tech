@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credits Concierge — working prototype</title>
 <meta name="description" content="Try Credits Concierge in your browser: one-click onboarding, voice agent, tool hub for every hackathon tool, guided demo tour, integration checklist, guardrail check, approval gate, evidence ledger, x402 quote. Guided live register — approval-gated claims, $0 spend cap.">
-<link rel="alternate" type="text/plain" href="/llms.txt"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://www.builderspace.tech/app/"><meta name="theme-color" content="#07162e"><meta property="og:type" content="website"><meta property="og:site_name" content="BuilderSpace"><meta property="og:title" content="Credits Concierge — the agent that pays for itself"><meta property="og:description" content="Search 1,603 credits, grants and sponsors. Approval-gated claims, hard $0 spend cap, voice approval, x402 agent-to-agent tiers. Promo AGENTS = 30 days free."><meta property="og:url" content="https://www.builderspace.tech/app/"><meta property="og:image" content="https://www.builderspace.tech/assets/demo-poster.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Credits Concierge — the agent that pays for itself"><meta name="twitter:description" content="Search 1,603 credits, grants and sponsors. Approval-gated claims, hard $0 spend cap, voice approval, x402 agent-to-agent tiers. Promo AGENTS = 30 days free."><meta name="twitter:image" content="https://www.builderspace.tech/assets/demo-poster.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Credits Concierge","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://www.builderspace.tech/app/","description":"Search 1,603 credits, grants and sponsors. Approval-gated claims, hard $0 spend cap, voice approval, x402 agent-to-agent tiers. Promo AGENTS = 30 days free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free tier; paid agent-to-agent depth over x402, provisional prices. Promo AGENTS: 30 days free."}}</script><link rel="alternate" type="text/plain" href="/llms.txt"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#1d4e89,#07162e 60%);color:#fff}
@@ -99,10 +99,10 @@ p,li{max-width:72ch}section{padding:clamp(22px,4vw,38px);margin:clamp(20px,4vw,3
 .wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(4n){animation-delay:.45s}
 @keyframes wave{0%,100%{height:10px}50%{height:32px}}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}h1{font-size:clamp(40px,13vw,64px)}section{border-radius:20px}}
-</style>
+.skip{position:absolute;left:-9999px;top:0;background:#f2c94c;color:#07162e;padding:12px 18px;font-weight:900;z-index:99;border-radius:0 0 12px 0}.skip:focus{left:0}:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}.judgePath{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.judgePath a{flex:1 1 150px;text-align:center}</style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a><main id="main">
 <nav><span class="brand">BUILDERSPACE × AGI FUTURE FOUNDATION</span>
 <span><a href="/go/">/go</a> · <a href="/app/">app</a> · <a href="#register">500+ register</a> · <a href="#a2a">agent-to-agent</a> · <a href="#toolhub">tool hub</a> · <a href="#demo-tour">demo tour</a> · <a href="#checklist">checklist</a> · <a href="/credits-concierge/">Credits Concierge</a> · <a href="/llms.txt">llms.txt</a> · <a href="/.well-known/x402">x402</a></span></nav>
 
@@ -186,12 +186,13 @@ browser only — it is <strong>not evidence</strong> and counts no credits as he
 <div class="out" id="promoOut" aria-live="polite">Free tier active. Paid tier normally x402 per call.</div>
 </section>
 
+<section aria-labelledby="sjudge" id="judge"><p class="kicker">JUDGES — 60-SECOND PATH</p><h2 id="sjudge">See the whole chore in one minute</h2><div class="judgePath"><a class="btn" href="#register">1 · Search 1,603</a><a class="btn" href="#onboarding">2 · One-click plan</a><a class="btn" href="#demo-tour">3 · Guided tour</a><a class="btn" href="#a2a">4 · x402 tiers</a><a class="btn ghost" href="#promo">Promo AGENTS</a></div><p class="small">Honest status: Notte live, $700 sponsor credits offered / $0 held until evidenced, smol + Traceroot built pending provisioning, voice browser preview. Nothing here spends, claims, or calls without approval.</p></section>
 <section aria-labelledby="sreg" id="register">
 <p class="kicker">500+ REGISTER — GUIDED FOUNDER FLOW</p>
 <h2 id="sreg">Instant access: search 1,603 deduped credits, grants &amp; sponsors</h2>
 <p id="regStats">Loading register…</p>
 <div class="grid">
-<div><label for="regQ">Search (free tier)</label><input id="regQ" placeholder="e.g. robotics, OpenAI, education"></div>
+<div><label for="regQ">Search (free tier)</label><input id="regQ" type="search" autocomplete="off" aria-describedby="regHint" placeholder="e.g. robotics, OpenAI, education (press / to focus)"><p class="small" id="regHint">Type to search live. Free tier caps at 10 results; promo AGENTS unlocks 50.</p></div>
 <div><label for="regKind">Kind</label><select id="regKind"><option value="">all kinds</option></select></div>
 <div><label for="regStatus">Status</label><select id="regStatus"><option value="">all statuses</option></select></div>
 </div>
@@ -720,10 +721,22 @@ Live phone transport (Photon / LiveKit) is proposed and pending verification —
     if(r.ok){ promoRec=r; try{localStorage.setItem("cc-promo",JSON.stringify(r));}catch(e){} log("promo_redeem","AGENTS 30d"); }
     else $("promoOut").textContent="❌ "+r.error; renderPromo(); });
   renderPromo();
-  $("regSearch").addEventListener("click", function(){
+  function runRegSearch(){
     var r = CC.registerSearchTier(REG, $("regQ").value, $("regKind").value, $("regStatus").value, promoRec);
     renderReg(r.results, r.totalMatches+" matches, showing "+r.returned+(r.capped?" (free cap)":"")+". "+r.note);
     log("register_search", $("regQ").value+" -> "+r.totalMatches);
+  }
+  $("regSearch").addEventListener("click", runRegSearch);
+  var regTimer=null;
+  ["regQ","regKind","regStatus"].forEach(function(id){
+    $(id).addEventListener("input", function(){ clearTimeout(regTimer); regTimer=setTimeout(runRegSearch,220); });
+    $(id).addEventListener("change", runRegSearch);
+  });
+  $("regQ").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); runRegSearch(); } });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      e.preventDefault(); $("regQ").focus(); $("register").scrollIntoView({behavior:"smooth"});
+    }
   });
   $("regGuided").addEventListener("click", function(){
     var goals=[]; document.querySelectorAll("#obGoals input:checked").forEach(function(c){goals.push(c.value);});
