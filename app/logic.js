@@ -345,6 +345,56 @@
       say: "I did not hear a clear yes, so I will not proceed. Say approve, or no to stop.",
       next: "await-approval" };
   }
+
+  /* Natural voice selection: browsers ship very uneven TTS. Rank neural /
+     natural / premium voices first, then known-good named voices, en-US,
+     local service; penalise novelty/robotic voices. Pure + testable. */
+  var VOICE_SETTINGS = { rate: 0.96, pitch: 1.02, volume: 1, lang: "en-US" };
+  var VOICE_NAME_SCORES = [
+    [/google us english/i, 90], [/microsoft (aria|jenny|guy|emma|brian).*natural/i, 95],
+    [/microsoft (aria|jenny)/i, 80], [/\bsamantha\b/i, 85], [/\bava\b.*premium/i, 88],
+    [/\b(zoe|allison|nicky|evan|nathan)\b.*(premium|enhanced)/i, 82],
+    [/\b(siri|neural|natural|premium|enhanced)\b/i, 70],
+    [/\b(zira|david|daniel|karen|moira|tessa|fiona)\b/i, 45],
+    [/\b(compact|espeak|festival|robot|novelty|whisper|bells|organ|trinoids|zarvox)\b/i, -90]
+  ];
+  function scoreVoice(v) {
+    if (!v || !v.name) return -999;
+    var score = 0, lang = String(v.lang || "").replace("_", "-").toLowerCase();
+    if (lang === "en-us") score += 40; else if (lang.indexOf("en") === 0) score += 18; else score -= 60;
+    VOICE_NAME_SCORES.forEach(function (pair) { if (pair[0].test(v.name)) score += pair[1]; });
+    if (v.localService) score += 6;
+    if (v.default) score += 4;
+    return score;
+  }
+  function rankVoices(voices) {
+    return (voices || []).slice().sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); });
+  }
+  function pickVoice(voices, preferredName) {
+    var list = voices || [];
+    if (preferredName) {
+      var chosen = list.filter(function (v) { return v.name === preferredName; })[0];
+      if (chosen) return chosen;
+    }
+    return rankVoices(list)[0] || null;
+  }
+  /* Split into sentence chunks so the synth breathes between thoughts
+     instead of one flat robotic run-on. */
+  function speechChunks(text) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return [];
+    var parts = clean.match(/[^.!?…]+[.!?…]+["')\]]*\s*|[^.!?…]+$/g) || [clean];
+    var chunks = [], cur = "";
+    parts.forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      if (cur && (cur.length + part.length > 160)) { chunks.push(cur); cur = part; }
+      else cur = cur ? cur + " " + part : part;
+    });
+    if (cur) chunks.push(cur);
+    return chunks;
+  }
+
   function speechSupport(win) {
     win = win || {};
     return { recognition: !!(win.SpeechRecognition || win.webkitSpeechRecognition),
@@ -589,7 +639,8 @@
     ONBOARDING_VENDORS: ONBOARDING_VENDORS, ONBOARDING_GOALS: ONBOARDING_GOALS,
     oneClickProfile: oneClickProfile, validateOnboarding: validateOnboarding,
     buildStarterPlan: buildStarterPlan, voiceGreeting: voiceGreeting,
-    voiceTurn: voiceTurn, speechSupport: speechSupport,
+    voiceTurn: voiceTurn, speechSupport: speechSupport, VOICE_SETTINGS: VOICE_SETTINGS,
+    scoreVoice: scoreVoice, rankVoices: rankVoices, pickVoice: pickVoice, speechChunks: speechChunks,
     WIKI_URL: WIKI_URL, TOOL_HUB: TOOL_HUB, hubSummary: hubSummary, toolById: toolById,
     CHECKLIST: CHECKLIST, checklistState: checklistState, TIERS: TIERS,
     registerSearch: registerSearch, founderChecklist: founderChecklist, guidedMatches: guidedMatches,

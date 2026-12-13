@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credits Concierge — working prototype</title>
 <meta name="description" content="Try Credits Concierge in your browser: one-click onboarding, voice agent, tool hub for every hackathon tool, guided demo tour, integration checklist, guardrail check, approval gate, evidence ledger, x402 quote. Sample data only — no real claims or payments.">
-<link rel="alternate" type="text/plain" href="/llms.txt">
+<link rel="alternate" type="text/plain" href="/llms.txt"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#1d4e89,#07162e 60%);color:#fff}
@@ -76,6 +76,29 @@ nav{position:sticky;top:10px;z-index:20;background:rgba(4,16,31,.72);backdrop-fi
 .out{border-color:rgba(55,224,255,.5)!important;box-shadow:inset 0 0 30px rgba(55,224,255,.06)}
 @media(max-width:760px){main{padding:20px 14px 88px}nav{border-radius:20px;font-size:14px}.heroArt{grid-template-columns:1fr}.heroArt figure{min-height:260px}.statStrip{grid-template-columns:1fr 1fr}.btn{display:block;text-align:center;width:100%;margin:10px 0}p,li{font-size:17px}.vendorMarquee{margin-inline:-14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* HUMAN VOICE + TYPOGRAPHY LAYER 2026-12-13 */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{font-family:Fraunces,Georgia,"Times New Roman",serif;letter-spacing:-.015em}
+h1{font-weight:900}h2{font-weight:800;line-height:1.12}
+p,li{max-width:72ch}section{padding:clamp(22px,4vw,38px);margin:clamp(20px,4vw,36px) 0}
+.step,.kicker{font-family:"JetBrains Mono",ui-monospace,monospace}
+.out,#demo{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.lede{font-size:clamp(19px,2.6vw,24px);line-height:1.5;color:#eef4ff}
+.videoCard{padding:0!important;overflow:hidden}
+.videoCard .videoHead{padding:clamp(20px,4vw,32px) clamp(20px,4vw,32px) 8px}
+.videoCard video{width:100%;aspect-ratio:16/9;display:block;background:#000;object-fit:cover}
+.videoCard figcaption{padding:14px clamp(20px,4vw,32px) 22px;color:#c9dcff;font-size:16px;line-height:1.55}
+.gallery{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:24px 0}
+.gallery figure{margin:0;border-radius:22px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.3);min-height:240px}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(4,16,31,.8);backdrop-filter:blur(8px);padding:10px 12px;border-radius:12px;font-weight:800}
+.voiceBar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:rgba(4,16,31,.55);border:1px solid rgba(55,224,255,.45);border-radius:18px;padding:16px;margin:16px 0}
+.voiceBar>div{flex:1 1 260px}.voiceBar label{margin-top:0}
+.wave{display:flex;gap:4px;align-items:center;height:34px}.wave i{width:5px;border-radius:99px;background:linear-gradient(#37e0ff,#ff6bcb);animation:wave 1.1s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(4n){animation-delay:.45s}
+@keyframes wave{0%,100%{height:10px}50%{height:32px}}
+@media(max-width:760px){.gallery{grid-template-columns:1fr}h1{font-size:clamp(40px,13vw,64px)}section{border-radius:20px}}
 </style>
 </head>
 <body>
@@ -88,7 +111,7 @@ nav{position:sticky;top:10px;z-index:20;background:rgba(4,16,31,.72);backdrop-fi
 
 <div class="banner" role="note"><strong>Sample data only.</strong> Everything on this page runs in your browser. No real claim is submitted, no message or call is sent, no payment is taken, and nothing you type leaves this device. Offered amounts are labelled sample / claim-pending — nothing counts as held without in-account evidence.</div>
 
-<div class="heroArt"><figure><img src="/assets/vendor-stack.webp" alt="Credits Concierge vendor stack at Frontier Tower, navy and gold hackathon art" loading="eager"><figcaption>Frontier Tower · Personal Agents Hackathon · $700 offered / $0 held until evidenced</figcaption></figure><div class="statStrip"><div class="stat"><b>1,603</b>deduped credits, grants &amp; sponsors</div><div class="stat"><b>$0</b>hard spend cap, in code</div><div class="stat"><b>36/36</b>Python tests · 31/31 JS</div><div class="stat"><b>AGENTS</b>free 30-day paid tier</div></div></div><div class="vendorMarquee" aria-label="Hackathon vendors honest status"><div class="vendorTrack"><span class="vbadge"><i></i>NOTTE · LIVE $29.98</span><span class="vbadge pending"><i></i>OPENAI · $100 PENDING</span><span class="vbadge pending"><i></i>PHOTON · $100 PENDING</span><span class="vbadge stub"><i></i>PRIMITIVE · $500 UNVERIFIED</span><span class="vbadge stub"><i></i>SMOL · STUB</span><span class="vbadge"><i></i>TRACEROOT · BUILT</span><span class="vbadge"><i></i>BUILDERBASE · SUBMITTED</span><span class="vbadge"><i></i>VOICE · PREVIEW</span><span class="vbadge"><i></i>x402 · BUILT</span><span class="vbadge"><i></i>PROMO AGENTS · 30 DAYS FREE</span><span class="vbadge"><i></i>NOTTE · LIVE $29.98</span><span class="vbadge pending"><i></i>OPENAI · $100 PENDING</span><span class="vbadge pending"><i></i>PHOTON · $100 PENDING</span><span class="vbadge stub"><i></i>PRIMITIVE · $500 UNVERIFIED</span><span class="vbadge stub"><i></i>SMOL · STUB</span><span class="vbadge"><i></i>TRACEROOT · BUILT</span><span class="vbadge"><i></i>BUILDERBASE · SUBMITTED</span><span class="vbadge"><i></i>VOICE · PREVIEW</span><span class="vbadge"><i></i>x402 · BUILT</span><span class="vbadge"><i></i>PROMO AGENTS · 30 DAYS FREE</span></div></div><section aria-labelledby="s0" id="onboarding">
+<section class="videoCard" aria-labelledby="demoVideoTitle"><div class="videoHead"><div class="step">WATCH — 67-SECOND DEMO</div><h2 id="demoVideoTitle">See the agent refuse, approve, and prove it</h2><p class="lede">Synthesized voiceover, labelled on screen. Every claim marked LIVE / BUILT / PENDING / SAMPLE — $700 offered, $0 held until evidenced.</p></div><figure style="margin:0"><video controls preload="metadata" playsinline poster="/assets/demo-poster.jpg" src="/assets/credits-concierge-demo.mp4"><track kind="captions" src="/assets/demo-captions.vtt" srclang="en" label="English captions" default>Your browser cannot play this video — <a href="/assets/credits-concierge-demo.mp4">download the demo MP4</a>.</video><figcaption>Credits Concierge demo · promo code <b>AGENTS</b> = free 30-day paid tier · <a href="/app/#onboarding">try it live in your browser</a></figcaption></figure></section><div class="heroArt"><figure><img src="/assets/vendor-stack.webp" alt="Credits Concierge vendor stack at Frontier Tower, navy and gold hackathon art" loading="eager"><figcaption>Frontier Tower · Personal Agents Hackathon · $700 offered / $0 held until evidenced</figcaption></figure><div class="statStrip"><div class="stat"><b>1,603</b>deduped credits, grants &amp; sponsors</div><div class="stat"><b>$0</b>hard spend cap, in code</div><div class="stat"><b>36/36</b>Python tests · 31/31 JS</div><div class="stat"><b>AGENTS</b>free 30-day paid tier</div></div></div><div class="vendorMarquee" aria-label="Hackathon vendors honest status"><div class="vendorTrack"><span class="vbadge"><i></i>NOTTE · LIVE $29.98</span><span class="vbadge pending"><i></i>OPENAI · $100 PENDING</span><span class="vbadge pending"><i></i>PHOTON · $100 PENDING</span><span class="vbadge stub"><i></i>PRIMITIVE · $500 UNVERIFIED</span><span class="vbadge stub"><i></i>SMOL · STUB</span><span class="vbadge"><i></i>TRACEROOT · BUILT</span><span class="vbadge"><i></i>BUILDERBASE · SUBMITTED</span><span class="vbadge"><i></i>VOICE · PREVIEW</span><span class="vbadge"><i></i>x402 · BUILT</span><span class="vbadge"><i></i>PROMO AGENTS · 30 DAYS FREE</span><span class="vbadge"><i></i>NOTTE · LIVE $29.98</span><span class="vbadge pending"><i></i>OPENAI · $100 PENDING</span><span class="vbadge pending"><i></i>PHOTON · $100 PENDING</span><span class="vbadge stub"><i></i>PRIMITIVE · $500 UNVERIFIED</span><span class="vbadge stub"><i></i>SMOL · STUB</span><span class="vbadge"><i></i>TRACEROOT · BUILT</span><span class="vbadge"><i></i>BUILDERBASE · SUBMITTED</span><span class="vbadge"><i></i>VOICE · PREVIEW</span><span class="vbadge"><i></i>x402 · BUILT</span><span class="vbadge"><i></i>PROMO AGENTS · 30 DAYS FREE</span></div></div><section aria-labelledby="s0" id="onboarding">
 <div class="step">START HERE — 60 SECONDS</div>
 <h2 id="s0">Get started: one click, or tell the agent about you</h2>
 <p>One click builds a sample starter plan and seeds your evidence ledger as
@@ -275,6 +298,7 @@ browser only — it is <strong>not evidence</strong> and counts no credits as he
 This is a <strong>browser voice preview</strong>: speech recognition/synthesis run through
 your browser (recognition may use your browser vendor's service; no audio is stored here).
 Live phone transport (Photon / LiveKit) is proposed and pending verification — no call is placed.</p>
+<div class="voiceBar"><div><label for="voicePicker">Agent voice — most natural on this device first</label><select id="voicePicker"></select><span class="small" id="voiceNote">Picking the best human-sounding voice your browser offers…</span></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="btn ghost" id="voiceTest" type="button">▶ Test voice</button></div>
 <div>
 <button class="btn" id="voiceTalk" type="button">🎙 Push to talk</button>
 <button class="btn ghost" id="voiceGreet" type="button">▶ Hear the agent</button>
@@ -430,8 +454,7 @@ Live phone transport (Photon / LiveKit) is proposed and pending verification —
   $("speakBtn").addEventListener("click", function () {
     if (!lastScript) $("voiceBtn").click();
     if (lastScript && "speechSynthesis" in window) {
-      speechSynthesis.cancel();
-      speechSynthesis.speak(new SpeechSynthesisUtterance(lastScript));
+      speak(lastScript);
     } else if (lastScript) {
       $("voiceOut").textContent += "\n(Browser speech not available here — script above is the preview.)";
     }
@@ -517,10 +540,49 @@ Live phone transport (Photon / LiveKit) is proposed and pending verification —
     ? "Voice input supported in this browser."
     : "Voice input not supported in this browser — typing works everywhere below.";
   if (!support.recognition) $("voiceTalk").disabled = true;
+  var chosenVoice = null;
+  function refreshVoices() {
+    if (!support.synthesis) { $("voiceNote").textContent = "Browser speech not available here — typed chat works."; return; }
+    var voices = speechSynthesis.getVoices();
+    if (!voices.length) return;
+    var saved = null;
+    try { saved = localStorage.getItem("cc-voice"); } catch (e) {}
+    chosenVoice = CC.pickVoice(voices, saved);
+    var ranked = CC.rankVoices(voices);
+    $("voicePicker").innerHTML = ranked.map(function (v) {
+      return '<option value="' + esc(v.name) + '">' + esc(v.name) + " (" + esc(v.lang) + ")</option>";
+    }).join("");
+    if (chosenVoice) $("voicePicker").value = chosenVoice.name;
+    $("voiceNote").textContent = chosenVoice
+      ? "Using " + chosenVoice.name + " — ranked most natural first. Your pick is remembered on this device."
+      : "No voices reported by this browser yet.";
+  }
+  if (support.synthesis) {
+    refreshVoices();
+    speechSynthesis.onvoiceschanged = refreshVoices;
+  }
+  $("voicePicker").addEventListener("change", function () {
+    var voices = speechSynthesis.getVoices();
+    chosenVoice = CC.pickVoice(voices, $("voicePicker").value);
+    try { localStorage.setItem("cc-voice", $("voicePicker").value); } catch (e) {}
+    if (chosenVoice) $("voiceNote").textContent = "Using " + chosenVoice.name + " — remembered on this device.";
+  });
+  $("voiceTest").addEventListener("click", function () {
+    speak("Hi, I'm Ask. This is my voice on your device. Cost is zero dollars, and nothing happens without your explicit yes.");
+  });
   function speak(text) {
     if (!support.synthesis) return;
     speechSynthesis.cancel();
-    speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    if (!chosenVoice) refreshVoices();
+    CC.speechChunks(text).forEach(function (chunk) {
+      var u = new SpeechSynthesisUtterance(chunk);
+      if (chosenVoice) u.voice = chosenVoice;
+      u.lang = CC.VOICE_SETTINGS.lang;
+      u.rate = CC.VOICE_SETTINGS.rate;
+      u.pitch = CC.VOICE_SETTINGS.pitch;
+      u.volume = CC.VOICE_SETTINGS.volume;
+      speechSynthesis.speak(u);
+    });
   }
   function agentSay(text, heard) {
     $("voiceChat").textContent =
