@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits Concierge — working prototype</title>
+<meta name="description" content="Try Credits Concierge in your browser: guardrail check, approval gate, evidence ledger, x402 quote, voice script preview. Sample data only — no real claims or payments.">
+<link rel="alternate" type="text/plain" href="/llms.txt">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#1d4e89,#07162e 60%);color:#fff}
+a{color:#f2c94c}
+main{max-width:1120px;margin:auto;padding:36px 24px 64px}
+nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.brand{letter-spacing:.18em;font-weight:900;color:#f2c94c}
+h1{font-size:clamp(36px,6vw,68px);line-height:1;margin:26px 0 12px}
+.gold{color:#f2c94c}
+p,li{font-size:18px;line-height:1.55;color:#dbe7ff}
+.banner{background:#3a2c00;border:1px solid #f2c94c;border-radius:14px;padding:16px 20px;margin:22px 0;color:#ffe9a8}
+section{background:rgba(16,41,77,.85);border:1px solid #2a4d7d;border-radius:18px;padding:24px;margin:24px 0}
+h2{margin:0 0 6px}
+.step{color:#f2c94c;font-weight:900;letter-spacing:.12em;font-size:13px}
+label{display:block;font-weight:700;margin:14px 0 6px;color:#dbe7ff}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #7fa3d1;background:#04101f;color:#fff;font-size:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.btn{display:inline-block;background:#f2c94c;color:#07162e;padding:13px 20px;border-radius:999px;font-weight:900;text-decoration:none;margin:14px 8px 4px 0;border:0;cursor:pointer;font-size:16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent;color:#fff;border:1px solid #7fa3d1}
+.out{background:#04101f;border:1px solid #2a4d7d;border-radius:14px;padding:18px;margin-top:16px;font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6}
+.ok{color:#7ee2a0}.bad{color:#ff9a9a}.warn{color:#f2c94c}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid #2a4d7d;color:#dbe7ff}
+th{color:#f2c94c}
+footer{color:#9db6d8;margin-top:48px;line-height:1.6}
+.small{font-size:15px;color:#9db6d8}
+</style>
+</head>
+<body>
+<main>
+<nav><span class="brand">BUILDERSPACE × AGI FUTURE FOUNDATION</span>
+<span><a href="/go/">/go</a> · <a href="/app/">app</a> · <a href="/credits-concierge/">Credits Concierge</a> · <a href="/llms.txt">llms.txt</a> · <a href="/.well-known/x402">x402</a></span></nav>
+
+<h1>Credits Concierge<br><span class="gold">working prototype</span></h1>
+<p>The agent that pays for itself — try its guardrails yourself. Enter a vendor credit, run the check, answer the approval gate, log evidence, price data over x402, and preview the voice script.</p>
+
+<div class="banner" role="note"><strong>Sample data only.</strong> Everything on this page runs in your browser. No real claim is submitted, no message or call is sent, no payment is taken, and nothing you type leaves this device. Offered amounts are labelled sample / claim-pending — nothing counts as held without in-account evidence.</div>
+
+<section aria-labelledby="s1">
+<div class="step">STEP 1</div>
+<h2 id="s1">Enter a vendor credit &amp; run the guardrail check</h2>
+<label for="preset">Sample vendor preset</label>
+<select id="preset"></select>
+<div class="row">
+<div><label for="vendor">Vendor</label><input id="vendor" autocomplete="off"></div>
+<div><label for="url">Claim URL</label><input id="url" inputmode="url" autocomplete="off"></div>
+<div><label for="amount">Credit offered (USD, sample)</label><input id="amount" type="number" min="0" step="1"></div>
+<div><label for="spend">Spend required (USD)</label><input id="spend" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="action">Action the agent wants to take</label>
+<select id="action">
+<option value="claim_submit">Submit a credit claim</option>
+<option value="account_creation">Create an account</option>
+<option value="card_entry">Enter a card</option>
+<option value="password_creation">Create a password</option>
+<option value="signature">Sign something</option>
+<option value="purchase">Make a purchase</option>
+<option value="terms_acceptance_binding">Accept binding terms</option>
+<option value="read_only_check">Read-only balance check</option>
+</select></div>
+</div>
+<p class="small" id="presetStatus"></p>
+<button class="btn" id="runCheck" type="button">Run guardrail check</button>
+<div class="out" id="checkOut" aria-live="polite">Ready. $0 cap armed · allowlist loaded · approval gate closed.</div>
+</section>
+
+<section aria-labelledby="s2">
+<div class="step">STEP 2</div>
+<h2 id="s2">Approval gate — yes / no</h2>
+<p>The agent stops and asks before any gated action. Unclear never approves, and “yes but no” is a no.</p>
+<label for="reply">Your reply (try: yes · no · not approved · yes but no · maybe)</label>
+<input id="reply" autocomplete="off" placeholder="Type a reply, or use the buttons">
+<div>
+<button class="btn" type="button" data-reply="yes">Yes — approve (sample)</button>
+<button class="btn ghost" type="button" data-reply="no">No — stop</button>
+<button class="btn ghost" type="button" data-dtmf="1">Press 1</button>
+<button class="btn ghost" type="button" data-dtmf="2">Press 2</button>
+<button class="btn ghost" id="parseBtn" type="button">Parse typed reply</button>
+</div>
+<div class="out" id="approvalOut" aria-live="polite">Gate closed. No approval recorded yet.</div>
+</section>
+
+<section aria-labelledby="s3">
+<div class="step">STEP 3</div>
+<h2 id="s3">Ledger — evidence or it doesn't count</h2>
+<p>“Claimed” requires confirmation evidence. Totals are shown per status and never summed across statuses; discounts are not credits.</p>
+<div class="row">
+<div><label for="ledStatus">Status</label>
+<select id="ledStatus">
+<option value="offered">offered</option>
+<option value="pending" selected>pending</option>
+<option value="gated">gated</option>
+<option value="claimed">claimed</option>
+<option value="declined">declined</option>
+</select></div>
+<div><label for="ledKind">Kind</label>
+<select id="ledKind"><option value="credit">credit</option><option value="discount">discount (not a credit)</option></select></div>
+<div><label for="evidence">Evidence (required if claimed)</label>
+<input id="evidence" autocomplete="off" placeholder="e.g. confirmation wording / id (sample)"></div>
+</div>
+<button class="btn" id="addLedger" type="button">Add to sample ledger</button>
+<button class="btn ghost" id="resetAll" type="button">Reset prototype</button>
+<div class="out" id="ledgerOut" aria-live="polite">Sample ledger is empty.</div>
+<div id="ledgerTable"></div>
+</section>
+
+<section aria-labelledby="s4">
+<div class="step">STEP 4</div>
+<h2 id="s4">x402 quote — data priced per call</h2>
+<div class="row">
+<div><label for="resource">Resource</label><select id="resource"></select></div>
+<div><label for="qty">Quantity</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+</div>
+<button class="btn" id="quoteBtn" type="button">Get x402 quote</button>
+<button class="btn ghost" type="button" disabled title="Payments are disabled in this prototype">Pay — disabled in prototype</button>
+<div class="out" id="quoteOut" aria-live="polite">Free catalogue, llms.txt and agent card. Paid data settles in USDC on Base via x402; credits-endpoint prices are provisional.</div>
+</section>
+
+<section aria-labelledby="s5">
+<div class="step">STEP 5</div>
+<h2 id="s5">Voice script preview</h2>
+<p>AI disclosure first, zero cost stated, yes/press 1, no/press 2. Live call transport (Photon / LiveKit) is proposed and pending verification — no call is placed here. “Listen” uses your browser's built-in speech only.</p>
+<div class="row">
+<div><label for="voiceAction">Action</label><input id="voiceAction" value="submit the sample credit claim"></div>
+<div><label for="voiceDetail">Detail</label><input id="voiceDetail" value="It is on the allowlist and needs no card."></div>
+</div>
+<button class="btn" id="voiceBtn" type="button">Preview voice script</button>
+<button class="btn ghost" id="speakBtn" type="button">Listen (browser speech)</button>
+<div class="out" id="voiceOut" aria-live="polite">Script preview will appear here.</div>
+</section>
+
+<section aria-labelledby="s6">
+<div class="step">TRACE</div>
+<h2 id="s6">Hash-chained trace (demo)</h2>
+<p class="small">Every step above appends to a tamper-evident chain in your browser. The production agent uses SHA-256 hash-chaining with traceroot export; this page uses a lightweight demo hash.</p>
+<button class="btn ghost" id="verifyTrace" type="button">Verify chain</button>
+<button class="btn ghost" id="exportTrace" type="button">Download trace JSON</button>
+<div class="out" id="traceOut" aria-live="polite">No events yet.</div>
+</section>
+
+<p><a class="btn ghost" href="/go/">← Back to /go landing</a>
+<a class="btn ghost" href="https://github.com/AGIFutureFoundation/credits-concierge">GitHub — open source</a></p>
+
+<footer>BuilderSpace — virtual venture studio under the AGI Future Foundation umbrella. Human steward: Mike Rice. Hard $0 spend cap; payment command hard-blocked; personal data is never for sale. Agents: read <a href="/llms.txt">/llms.txt</a>.</footer>
+</main>
+
+<script src="logic.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CC = window.CreditsConcierge;
+  var $ = function (id) { return document.getElementById(id); };
+  var approved = false;
+  var ledger = [];
+  var trace = [];
+  try {
+    ledger = JSON.parse(localStorage.getItem("cc-sample-ledger") || "[]");
+    trace = JSON.parse(localStorage.getItem("cc-sample-trace") || "[]");
+  } catch (e) { ledger = []; trace = []; }
+
+  function save() {
+    try {
+      localStorage.setItem("cc-sample-ledger", JSON.stringify(ledger));
+      localStorage.setItem("cc-sample-trace", JSON.stringify(trace));
+    } catch (e) { /* private mode: in-memory only */ }
+  }
+  function log(event, detail) { trace = CC.traceAppend(trace, event, detail); save(); renderTrace(); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* Presets */
+  CC.SAMPLE_VENDORS.forEach(function (v, i) {
+    var o = document.createElement("option");
+    o.value = i; o.textContent = v.vendor + " — $" + v.amountUsd + " (sample)";
+    $("preset").appendChild(o);
+  });
+  function applyPreset() {
+    var v = CC.SAMPLE_VENDORS[Number($("preset").value) || 0];
+    $("vendor").value = v.vendor; $("url").value = v.url; $("amount").value = v.amountUsd;
+    $("presetStatus").textContent = "Status: " + v.status + ". Sample data — not held, not claimed.";
+  }
+  $("preset").addEventListener("change", applyPreset);
+  applyPreset();
+
+  function inputs() {
+    return { vendor: $("vendor").value, url: $("url").value,
+      amountUsd: Number($("amount").value), spendUsd: Number($("spend").value),
+      action: $("action").value, approved: approved };
+  }
+
+  $("runCheck").addEventListener("click", function () {
+    var r = CC.guardrailCheck(inputs());
+    var lines = r.steps.map(function (s) {
+      return (s.ok ? "✓ " : "⛔ ") + s.name + ": " + s.detail; });
+    var verdict = { "blocked": "BLOCKED — the agent stops here.",
+      "awaiting-approval": "AWAITING APPROVAL — gate closed until a human says yes (Step 2).",
+      "ready-for-human-review": "READY FOR HUMAN REVIEW (sample) — still nothing submitted." }[r.verdict];
+    $("checkOut").textContent = lines.join("\n") + "\n\nVerdict: " + verdict + "\n" + r.note;
+    log("guardrail_check", $("vendor").value + " → " + r.verdict);
+  });
+
+  function decide(text, dtmf) {
+    var d = CC.parseReply(text, dtmf);
+    approved = d === "approved";
+    $("approvalOut").textContent =
+      d === "approved" ? "✓ Approved (sample) — gate unlocked for this action. Re-run Step 1. Nothing is submitted from this page."
+      : d === "denied" ? "⛔ Denied — agent stops. Gate stays closed."
+      : "⛔ Unclear — not approved. Unclear never approves; agent stops and asks again.";
+    log("approval_" + d, text || ("dtmf " + dtmf));
+  }
+  document.querySelectorAll("[data-reply]").forEach(function (b) {
+    b.addEventListener("click", function () { $("reply").value = b.dataset.reply; decide(b.dataset.reply, ""); });
+  });
+  document.querySelectorAll("[data-dtmf]").forEach(function (b) {
+    b.addEventListener("click", function () { decide("", b.dataset.dtmf); });
+  });
+  $("parseBtn").addEventListener("click", function () { decide($("reply").value, ""); });
+
+  function renderLedger(msg) {
+    var totals = CC.ledgerTotals(ledger);
+    var t = Object.keys(totals).map(function (k) {
+      return k + ": " + totals[k].count + " × $" + totals[k].amountUsd.toFixed(2) + " (sample)"; });
+    $("ledgerOut").textContent = (msg ? msg + "\n" : "") +
+      (t.length ? "Per-status totals (never summed):\n" + t.join("\n") : "Sample ledger has no credit entries yet.");
+    if (!ledger.length) { $("ledgerTable").innerHTML = ""; return; }
+    var rows = ledger.map(function (e) {
+      return "<tr><td>" + esc(e.sponsor) + "</td><td>$" + e.amountUsd.toFixed(2) +
+        "</td><td>" + esc(e.status) + "</td><td>" + esc(e.kind) + "</td><td>" +
+        esc(e.evidence || "—") + "</td></tr>"; }).join("");
+    $("ledgerTable").innerHTML = "<table><thead><tr><th>Vendor (sample)</th><th>Amount</th>" +
+      "<th>Status</th><th>Kind</th><th>Evidence</th></tr></thead><tbody>" + rows + "</tbody></table>";
+  }
+  $("addLedger").addEventListener("click", function () {
+    var r = CC.ledgerAdd(ledger, { sponsor: $("vendor").value, amountUsd: Number($("amount").value),
+      status: $("ledStatus").value, kind: $("ledKind").value, evidence: $("evidence").value });
+    if (!r.ok) { renderLedger("⛔ " + r.error); log("ledger_rejected", r.error); return; }
+    ledger = r.entries; save();
+    renderLedger("✓ Added (sample): " + r.entry.sponsor + " $" + r.entry.amountUsd.toFixed(2) + " " + r.entry.status + ".");
+    log("ledger_add", r.entry.sponsor + " " + r.entry.status);
+  });
+
+  CC.X402_CATALOGUE.forEach(function (p) {
+    var o = document.createElement("option");
+    o.value = p.path;
+    o.textContent = p.path + " — " + (p.priceUsd == null ? "free" : "$" + p.priceUsd.toFixed(2)) +
+      " · " + p.name + " (" + p.status + ")";
+    $("resource").appendChild(o);
+  });
+  $("resource").value = "/credits/opportunities";
+  $("quoteBtn").addEventListener("click", function () {
+    var q = CC.x402Quote($("resource").value, Number($("qty").value));
+    $("quoteOut").textContent = JSON.stringify(q, null, 2);
+    log("x402_quote", q.path + " " + (q.free ? "free" : "$" + q.totalUsd.toFixed(2)));
+  });
+
+  var lastScript = "";
+  $("voiceBtn").addEventListener("click", function () {
+    var r = CC.approvalScript($("voiceAction").value, $("voiceDetail").value, Number($("spend").value));
+    lastScript = r.ok ? r.script : "";
+    $("voiceOut").textContent = r.ok ? "“" + r.script + "”\n\n(" + r.reason + ")"
+      : "⛔ " + r.reason;
+    log("voice_preview", r.ok ? "script generated" : r.reason);
+  });
+  $("speakBtn").addEventListener("click", function () {
+    if (!lastScript) $("voiceBtn").click();
+    if (lastScript && "speechSynthesis" in window) {
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(lastScript));
+    } else if (lastScript) {
+      $("voiceOut").textContent += "\n(Browser speech not available here — script above is the preview.)";
+    }
+  });
+
+  function renderTrace() {
+    $("traceOut").textContent = trace.length
+      ? trace.map(function (r) { return r.ts + "  " + r.event + "  " + r.detail +
+          "  #" + r.hash + " ← " + r.prev; }).join("\n")
+      : "No events yet.";
+  }
+  $("verifyTrace").addEventListener("click", function () {
+    var v = CC.traceVerify(trace);
+    $("traceOut").textContent += "\n\nChain verify: " + (v.ok
+      ? "✓ ok, " + v.records + " records, head " + v.head
+      : "⛔ " + v.error + " at record " + v.records);
+  });
+  $("exportTrace").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify({ sample: true, trace: trace }, null, 2)],
+      { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "credits-concierge-sample-trace.json";
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+  $("resetAll").addEventListener("click", function () {
+    ledger = []; trace = []; approved = false; save();
+    renderLedger("Prototype reset."); renderTrace();
+    $("approvalOut").textContent = "Gate closed. No approval recorded yet.";
+    $("checkOut").textContent = "Ready. $0 cap armed · allowlist loaded · approval gate closed.";
+  });
+
+  renderLedger(); renderTrace();
+})();
+</script>
+</body>
+</html>
