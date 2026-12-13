@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credits Concierge — working prototype</title>
-<meta name="description" content="Try Credits Concierge in your browser: guardrail check, approval gate, evidence ledger, x402 quote, voice script preview. Sample data only — no real claims or payments.">
+<meta name="description" content="Try Credits Concierge in your browser: one-click onboarding, voice agent, guardrail check, approval gate, evidence ledger, x402 quote. Sample data only — no real claims or payments.">
 <link rel="alternate" type="text/plain" href="/llms.txt">
 <style>
 *{box-sizing:border-box}
@@ -44,6 +44,37 @@ footer{color:#9db6d8;margin-top:48px;line-height:1.6}
 <p>The agent that pays for itself — try its guardrails yourself. Enter a vendor credit, run the check, answer the approval gate, log evidence, price data over x402, and preview the voice script.</p>
 
 <div class="banner" role="note"><strong>Sample data only.</strong> Everything on this page runs in your browser. No real claim is submitted, no message or call is sent, no payment is taken, and nothing you type leaves this device. Offered amounts are labelled sample / claim-pending — nothing counts as held without in-account evidence.</div>
+
+<section aria-labelledby="s0" id="onboarding">
+<div class="step">START HERE — 60 SECONDS</div>
+<h2 id="s0">Get started: one click, or tell the agent about you</h2>
+<p>One click builds a sample starter plan and seeds your evidence ledger as
+<em>offered / pending</em> — never claimed. Or fill the short form to personalise it.
+Everything stays in this browser; no account, no password, nothing sent anywhere.</p>
+<button class="btn" id="oneClick" type="button">▶ Start in one click</button>
+<button class="btn ghost" id="talkStart" type="button">🎙 Talk to the agent</button>
+<span class="small" id="speechNote"></span>
+<div class="row">
+<div><label for="obName">Your name (optional)</label><input id="obName" autocomplete="name" placeholder="e.g. Mike Rice"></div>
+<div><label for="obOrg">Organisation (optional)</label><input id="obOrg" autocomplete="organization" placeholder="e.g. AGI Future Foundation"></div>
+<div><label for="obEntity">You are a</label>
+<select id="obEntity"><option value="startup">Startup / builder</option>
+<option value="nonprofit">Nonprofit</option><option value="school">School / classroom</option>
+<option value="individual">Individual</option><option value="other">Other</option></select></div>
+<div><label for="obStage">Stage</label>
+<select id="obStage"><option value="hackathon">Hackathon today</option>
+<option value="pre-seed">Pre-seed</option><option value="seed">Seed</option>
+<option value="operating">Operating</option><option value="classroom">Classroom</option></select></div>
+</div>
+<fieldset style="border:1px solid #2a4d7d;border-radius:12px;margin-top:16px">
+<legend style="color:#f2c94c;font-weight:800;padding:0 8px">Vendors to pursue (sample offers)</legend>
+<div id="obVendors"></div></fieldset>
+<fieldset style="border:1px solid #2a4d7d;border-radius:12px;margin-top:16px">
+<legend style="color:#f2c94c;font-weight:800;padding:0 8px">Your goals</legend>
+<div id="obGoals"></div></fieldset>
+<button class="btn" id="buildPlan" type="button">Build my starter plan</button>
+<div class="out" id="planOut" aria-live="polite">No plan yet. One click is enough — the form only personalises it.</div>
+</section>
 
 <section aria-labelledby="s1">
 <div class="step">STEP 1</div>
@@ -126,8 +157,21 @@ footer{color:#9db6d8;margin-top:48px;line-height:1.6}
 
 <section aria-labelledby="s5">
 <div class="step">STEP 5</div>
-<h2 id="s5">Voice script preview</h2>
-<p>AI disclosure first, zero cost stated, yes/press 1, no/press 2. Live call transport (Photon / LiveKit) is proposed and pending verification — no call is placed here. “Listen” uses your browser's built-in speech only.</p>
+<h2 id="s5">Voice agent — talk to it</h2>
+<p>AI disclosure first, zero cost stated, yes/press 1, no/press 2; unclear never approves.
+This is a <strong>browser voice preview</strong>: speech recognition/synthesis run through
+your browser (recognition may use your browser vendor's service; no audio is stored here).
+Live phone transport (Photon / LiveKit) is proposed and pending verification — no call is placed.</p>
+<div>
+<button class="btn" id="voiceTalk" type="button">🎙 Push to talk</button>
+<button class="btn ghost" id="voiceGreet" type="button">▶ Hear the agent</button>
+<button class="btn ghost" id="voiceStop" type="button">Stop voice</button>
+</div>
+<label for="voiceTyped">Or type what you'd say (try: plan · status · approve · no · help)</label>
+<input id="voiceTyped" autocomplete="off" placeholder="Type, then Send to agent">
+<button class="btn ghost" id="voiceSend" type="button">Send to agent</button>
+<div class="out" id="voiceChat" aria-live="polite">Agent: (tap “Hear the agent” or push to talk)</div>
+<p class="small">Approval script the agent uses before any gated step:</p>
 <div class="row">
 <div><label for="voiceAction">Action</label><input id="voiceAction" value="submit the sample credit claim"></div>
 <div><label for="voiceDetail">Detail</label><input id="voiceDetail" value="It is on the allowlist and needs no card."></div>
@@ -299,10 +343,112 @@ footer{color:#9db6d8;margin-top:48px;line-height:1.6}
     a.click(); URL.revokeObjectURL(a.href);
   });
   $("resetAll").addEventListener("click", function () {
-    ledger = []; trace = []; approved = false; save();
+    ledger = []; trace = []; approved = false; profile = null; planHeadline = ""; try { localStorage.removeItem("cc-profile"); } catch (e) {} save();
     renderLedger("Prototype reset."); renderTrace();
     $("approvalOut").textContent = "Gate closed. No approval recorded yet.";
     $("checkOut").textContent = "Ready. $0 cap armed · allowlist loaded · approval gate closed.";
+  });
+
+  /* ---- Onboarding + voice agent ---- */
+  var profile = null, planHeadline = "";
+  try { profile = JSON.parse(localStorage.getItem("cc-profile") || "null"); } catch (e) { profile = null; }
+  function checks(el, items, name, checkedIds) {
+    el.innerHTML = items.map(function (x) {
+      return '<label style="font-weight:400"><input type="checkbox" name="' + name +
+        '" value="' + x.id + '"' + (checkedIds.indexOf(x.id) !== -1 ? " checked" : "") +
+        ' style="width:auto;margin-right:8px">' + esc(x.label || (x.vendor + " — $" +
+        x.amountUsd + " offered (sample) · " + x.status)) + "</label>"; }).join("");
+  }
+  var defaults = CC.oneClickProfile();
+  checks($("obVendors"), CC.ONBOARDING_VENDORS, "obVendor",
+    (profile && profile.vendorIds) || defaults.vendorIds);
+  checks($("obGoals"), CC.ONBOARDING_GOALS, "obGoal",
+    (profile && profile.goalIds) || defaults.goalIds);
+  if (profile) { $("obName").value = profile.name || ""; $("obOrg").value = profile.org || ""; }
+  function picked(name) {
+    return Array.prototype.map.call(
+      document.querySelectorAll('input[name="' + name + '"]:checked'),
+      function (c) { return c.value; });
+  }
+  function showPlan(plan) {
+    if (!plan.ok) { $("planOut").textContent = "⛔ " + plan.errors.join("; ") + "."; return; }
+    profile = plan.profile; planHeadline = plan.headline;
+    try { localStorage.setItem("cc-profile", JSON.stringify(profile)); } catch (e) {}
+    /* Seed ledger with pending entries, skipping vendors already present. */
+    plan.ledger.forEach(function (e) {
+      if (!ledger.some(function (x) { return x.sponsor.toLowerCase() === e.sponsor.toLowerCase(); }))
+        ledger = ledger.concat([e]);
+    });
+    save(); renderLedger("Starter ledger seeded (pending, sample).");
+    $("planOut").textContent = plan.headline + "\n\n" + plan.steps.map(function (s) {
+      return s.order + ". " + s.vendor + (s.amountUsd ? " — $" + s.amountUsd + " offered (sample)" : "") +
+        "\n   Status: " + s.status + "\n   Next: " + s.nextAction +
+        "\n   Gate: " + s.gate; }).join("\n") + "\n\n" + plan.note +
+        "\nNext: run Step 1, rehearse approval in Step 2 or by voice in Step 5.";
+    if (plan.steps[0]) { $("voiceAction").value = "start step 1: " + plan.steps[0].vendor; }
+    log("onboarding_plan", plan.steps.length + " steps, $" + plan.offeredTotalUsd + " offered sample");
+  }
+  $("oneClick").addEventListener("click", function () {
+    showPlan(CC.buildStarterPlan(CC.oneClickProfile()));
+    document.getElementById("onboarding").scrollIntoView({ behavior: "smooth" });
+  });
+  $("buildPlan").addEventListener("click", function () {
+    showPlan(CC.buildStarterPlan({ name: $("obName").value, org: $("obOrg").value,
+      entityType: $("obEntity").value, stage: $("obStage").value,
+      vendorIds: picked("obVendor"), goalIds: picked("obGoal") }));
+  });
+
+  var support = CC.speechSupport(window);
+  $("speechNote").textContent = support.recognition
+    ? "Voice input supported in this browser."
+    : "Voice input not supported in this browser — typing works everywhere below.";
+  if (!support.recognition) $("voiceTalk").disabled = true;
+  function speak(text) {
+    if (!support.synthesis) return;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  }
+  function agentSay(text, heard) {
+    $("voiceChat").textContent =
+      (heard ? "You: " + heard + "\n" : "") + "Agent: " + text;
+    speak(text);
+  }
+  function voiceReply(transcript, dtmf) {
+    var r = CC.voiceTurn(transcript, { dtmf: dtmf || "", planHeadline: planHeadline });
+    agentSay(r.say, transcript || ("pressed " + dtmf));
+    if (r.decision === "approved" || r.decision === "denied") decide(transcript, dtmf || "");
+    log("voice_turn", r.intent + "/" + r.decision);
+    return r;
+  }
+  $("voiceGreet").addEventListener("click", function () {
+    agentSay(CC.voiceGreeting(profile)); log("voice_greeting", "browser preview");
+  });
+  $("talkStart").addEventListener("click", function () {
+    document.getElementById("s5").scrollIntoView({ behavior: "smooth" });
+    agentSay(CC.voiceGreeting(profile));
+  });
+  $("voiceSend").addEventListener("click", function () {
+    voiceReply($("voiceTyped").value, ""); $("voiceTyped").value = "";
+  });
+  $("voiceStop").addEventListener("click", function () {
+    if (support.synthesis) speechSynthesis.cancel();
+    if (recog) { try { recog.stop(); } catch (e) {} }
+  });
+  var recog = null;
+  $("voiceTalk").addEventListener("click", function () {
+    if (!support.recognition) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recog = new SR(); recog.lang = "en-US"; recog.interimResults = false;
+    $("voiceChat").textContent = "Listening… say: plan, status, approve, no, or help.";
+    recog.onresult = function (ev) {
+      voiceReply(ev.results[0][0].transcript, "");
+    };
+    recog.onerror = function (ev) {
+      $("voiceChat").textContent = "Voice input error (" + ev.error +
+        "). Nothing approved. Type instead below.";
+      log("voice_error", String(ev.error));
+    };
+    recog.start();
   });
 
   renderLedger(); renderTrace();

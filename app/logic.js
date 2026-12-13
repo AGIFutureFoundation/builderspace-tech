@@ -203,12 +203,162 @@
     return { ok: true, records: trace.length, head: prev };
   }
 
+  /* ---- Onboarding: one-click start + form -> starter plan/ledger ----
+     Sample logic only. A plan is advice + a seeded ledger of offered/pending
+     entries; it never claims, submits, or counts anything as held. */
+  var ONBOARDING_VENDORS = [
+    { id: "openai", vendor: "OpenAI", url: "https://platform.openai.com", amountUsd: 100,
+      urgency: 1, status: "offered — claim pending (may be first 100 checked-in)",
+      nextAction: "Claim first: check in, open billing/credits, screenshot any balance as evidence." },
+    { id: "photon", vendor: "Photon", url: "https://photon.codes", amountUsd: 100,
+      urgency: 2, status: "offered — claim pending",
+      nextAction: "Claim at booth/link, verify balance in account, then wire approval messaging." },
+    { id: "primitive", vendor: "Primitive", url: "https://primitive.dev", amountUsd: 500,
+      urgency: 3, status: "offered — claim surface unverified, verify at booth",
+      nextAction: "Verify the claim surface with a human at the booth before entering anything." },
+    { id: "notte", vendor: "Notte", url: "https://notte.cc", amountUsd: 0,
+      urgency: 4, status: "browser stack — verify your own account/balance",
+      nextAction: "Confirm plan + balance in your account; this is the agent's browser, not a credit." }
+  ];
+  var ONBOARDING_GOALS = [
+    { id: "claim-credits", label: "Claim sponsor/startup credits" },
+    { id: "voice-approvals", label: "Voice/text approvals before any action" },
+    { id: "evidence-ledger", label: "Evidence ledger — prove what's held" },
+    { id: "x402-data", label: "Sell/buy agent data over x402" },
+    { id: "team-onboarding", label: "Onboard my team / students" }
+  ];
+
+  function oneClickProfile() {
+    return { name: "", org: "", entityType: "startup", stage: "hackathon",
+      vendorIds: ["openai", "photon", "primitive"],
+      goalIds: ["claim-credits", "voice-approvals", "evidence-ledger"],
+      oneClick: true, sample: true };
+  }
+
+  function validateOnboarding(input) {
+    input = input || {};
+    var errors = [];
+    var vendorIds = Array.isArray(input.vendorIds) ? input.vendorIds : [];
+    var known = ONBOARDING_VENDORS.map(function (v) { return v.id; });
+    vendorIds = vendorIds.filter(function (id) { return known.indexOf(id) !== -1; });
+    if (!vendorIds.length) errors.push("pick at least one vendor");
+    var goalIds = (Array.isArray(input.goalIds) ? input.goalIds : [])
+      .filter(function (id) {
+        return ONBOARDING_GOALS.some(function (g) { return g.id === id; }); });
+    if (!goalIds.length) errors.push("pick at least one goal");
+    /* Name/org are optional: one-click start must work with zero typing.
+       Nothing here is sent anywhere — profile stays in the browser. */
+    return { ok: !errors.length, errors: errors,
+      profile: { name: String(input.name || "").trim().slice(0, 80),
+        org: String(input.org || "").trim().slice(0, 120),
+        entityType: ["startup", "nonprofit", "school", "individual", "other"]
+          .indexOf(input.entityType) !== -1 ? input.entityType : "startup",
+        stage: ["hackathon", "pre-seed", "seed", "operating", "classroom"]
+          .indexOf(input.stage) !== -1 ? input.stage : "hackathon",
+        vendorIds: vendorIds, goalIds: goalIds,
+        oneClick: !!input.oneClick, sample: true } };
+  }
+
+  function buildStarterPlan(input) {
+    var v = validateOnboarding(input);
+    if (!v.ok) return { ok: false, errors: v.errors, sample: true, submitted: false };
+    var p = v.profile;
+    var chosen = ONBOARDING_VENDORS
+      .filter(function (x) { return p.vendorIds.indexOf(x.id) !== -1; })
+      .sort(function (a, b) { return a.urgency - b.urgency; });
+    var steps = chosen.map(function (x, i) {
+      return { order: i + 1, vendor: x.vendor, url: x.url, amountUsd: x.amountUsd,
+        status: x.status, nextAction: x.nextAction,
+        gate: "human approval required before submit; $0 spend cap; evidence required to count" };
+    });
+    if (p.goalIds.indexOf("voice-approvals") !== -1)
+      steps.push({ order: steps.length + 1, vendor: "Voice approval", url: null,
+        amountUsd: 0, status: "preview in browser — live call transport pending verification",
+        nextAction: "Rehearse the approval conversation below; unclear never approves.",
+        gate: "AI disclosure first; explicit yes only" });
+    if (p.goalIds.indexOf("x402-data") !== -1)
+      steps.push({ order: steps.length + 1, vendor: "x402 data layer", url: null,
+        amountUsd: 0, status: "catalogue free; credits-endpoint prices provisional",
+        nextAction: "Read /.well-known/x402 and llms.txt; quote before any payment.",
+        gate: "receive-only wallet; personal data never for sale" });
+    var offeredTotal = chosen.reduce(function (s, x) { return s + x.amountUsd; }, 0);
+    var ledger = [];
+    chosen.forEach(function (x) {
+      if (x.amountUsd > 0) {
+        var r = ledgerAdd(ledger, { sponsor: x.vendor, amountUsd: x.amountUsd,
+          status: "pending", kind: "credit", evidence: "" });
+        if (r.ok) ledger = r.entries;
+      }
+    });
+    var who = p.name || "there";
+    var orgBit = p.org ? " for " + p.org : "";
+    return { ok: true, sample: true, submitted: false, profile: p, steps: steps,
+      ledger: ledger, offeredTotalUsd: offeredTotal,
+      headline: "Starter plan for " + who + orgBit + ": " + steps.length +
+        " steps, $" + offeredTotal + " offered (sample, claim-pending — $0 held until evidenced).",
+      note: "Plan only — nothing claimed, submitted, called, or paid. " +
+        "Each claim still needs your approval and in-account evidence." };
+  }
+
+  /* ---- Voice agent conversation (browser preview) ----
+     Pure turn logic so it is testable; the page wires SpeechRecognition /
+     speechSynthesis around it. No telephony, no recording stored. */
+  function voiceGreeting(profile) {
+    var name = profile && profile.name ? " " + profile.name : "";
+    return "Hi" + name + ", I'm Ask, an AI agent with Credits Concierge. " +
+      "I can walk your starter plan and ask approval before any claim. " +
+      "Cost is zero dollars and nothing is submitted without your explicit yes. " +
+      "Say plan, approve, no, or help.";
+  }
+  function voiceTurn(transcript, context) {
+    context = context || {};
+    var t = String(transcript || "").toLowerCase();
+    var decision = parseReply(transcript, context.dtmf || "");
+    if (/\b(plan|start|onboard|begin)\b/.test(t))
+      return { intent: "plan", decision: "unclear",
+        say: context.planHeadline
+          ? context.planHeadline + " Say approve to rehearse the approval gate, or no to stop."
+          : "Tap Start in one click and I will build your starter plan. Nothing is claimed without evidence.",
+        next: "await-approval" };
+    if (/\b(help|what can you do|options)\b/.test(t))
+      return { intent: "help", decision: "unclear",
+        say: "Say plan to hear your starter plan, approve or press 1 to rehearse approval, " +
+          "no or press 2 to stop. Unclear answers never approve anything.",
+        next: "await-approval" };
+    if (/\b(status|balance|held|claimed)\b/.test(t))
+      return { intent: "status", decision: "unclear",
+        say: "Honest status: sponsor credits are offered and claim-pending. " +
+          "Zero dollars is counted as held until there is in-account evidence.",
+        next: "await-approval" };
+    if (decision === "approved")
+      return { intent: "approval", decision: "approved",
+        say: "Approved for this rehearsal. In a live run I would proceed only on the " +
+          "allowlisted step, then bring back evidence. Nothing was submitted here.",
+        next: "approved" };
+    if (decision === "denied")
+      return { intent: "approval", decision: "denied",
+        say: "Understood. I stop here. The gate stays closed and nothing is submitted.",
+        next: "stopped" };
+    return { intent: "unclear", decision: "unclear",
+      say: "I did not hear a clear yes, so I will not proceed. Say approve, or no to stop.",
+      next: "await-approval" };
+  }
+  function speechSupport(win) {
+    win = win || {};
+    return { recognition: !!(win.SpeechRecognition || win.webkitSpeechRecognition),
+      synthesis: !!win.speechSynthesis };
+  }
+
   var api = { SPEND_CAP_USD: SPEND_CAP_USD, ALLOWLIST: ALLOWLIST, APPROVAL_GATES: APPROVAL_GATES,
     PAY_TO: PAY_TO, SAMPLE_VENDORS: SAMPLE_VENDORS, X402_CATALOGUE: X402_CATALOGUE,
     LEDGER_STATUSES: LEDGER_STATUSES, checkUrl: checkUrl, checkSpend: checkSpend, gate: gate,
     guardrailCheck: guardrailCheck, parseReply: parseReply, approvalScript: approvalScript,
     ledgerAdd: ledgerAdd, ledgerTotals: ledgerTotals, x402Quote: x402Quote,
-    traceAppend: traceAppend, traceVerify: traceVerify };
+    traceAppend: traceAppend, traceVerify: traceVerify,
+    ONBOARDING_VENDORS: ONBOARDING_VENDORS, ONBOARDING_GOALS: ONBOARDING_GOALS,
+    oneClickProfile: oneClickProfile, validateOnboarding: validateOnboarding,
+    buildStarterPlan: buildStarterPlan, voiceGreeting: voiceGreeting,
+    voiceTurn: voiceTurn, speechSupport: speechSupport };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.CreditsConcierge = api;
