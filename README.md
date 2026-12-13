@@ -135,3 +135,4 @@ This repo is drawn to be finished visually. Queued for the follow-on art pass
 
 *BuilderSpace is stewarded by humans; sponsorship, venue, and speaker agreements are
 made by the human steward, in writing, only. Contact: x@agifuturefoundation.org.*
+
