@@ -36,6 +36,8 @@
     { path: "/data/robotics/record", priceUsd: 0.25, name: "Robotics scenario record", status: "live-priced" },
     { path: "/data/edgar/graded", priceUsd: 0.50, name: "Graded EDGAR record", status: "live-priced" },
     { path: "/data/mmh/record", priceUsd: 0.10, name: "MMH record", status: "live-priced-with-caveat" },
+    { path: "/credits/search", priceUsd: null, name: "Register search (free tier)", status: "free" },
+    { path: "/credits/arbitrage", priceUsd: 0.25, name: "Knowledge-arbitrage signals", status: "provisional-price" },
     { path: "/credits/opportunities", priceUsd: 0.05, name: "Credit opportunities", status: "provisional-price" },
     { path: "/credits/verification", priceUsd: 0.25, name: "Claim verification report", status: "provisional-price" },
     { path: "/credits/ledger-export", priceUsd: 0.50, name: "Credits ledger export", status: "provisional-price" },
@@ -500,7 +502,85 @@
       first: i === 0, last: i === DEMO_TOUR.length - 1 };
   }
 
-  var api = { SPEND_CAP_USD: SPEND_CAP_USD, ALLOWLIST: ALLOWLIST, APPROVAL_GATES: APPROVAL_GATES,
+
+  /* ---- 500+ register: free teaser search + guided founder flow + A2A tiers ----
+     window.CC_REGISTER (register-data.js) ships FREE fields only. Paid fields
+     (apply routes/gates/evidence) are never in the static bundle; the paid
+     x402 endpoints serve them after payment. No eligibility is guaranteed. */
+  var TIERS = {
+    free: { priceUsd: 0, includes: ["catalogue/llms/agent card", "register teaser search (capped)",
+      "guided checklist template", "one-click starter plan"],
+      excludes: ["apply routes", "gates", "evidence notes", "arbitrage signals", "ledger export"] },
+    paid: { settlement: "x402 USDC on Base per call; credits prices provisional pending Mike",
+      includes: ["deep verification", "apply routes + gates + evidence", "arbitrage signals",
+        "ledger export"], never: ["personal/contact data", "credentials", "guaranteed credits"] },
+    arbitrageRule: "Agents may buy signals and resell analysis; provenance+date travel with records; provider terms always."
+  };
+  function registerSearch(bundle, query, kind, status) {
+    var recs = (bundle && bundle.records) || [];
+    var q = String(query || "").toLowerCase();
+    var hits = recs.filter(function (r) {
+      return (!q || r.n.toLowerCase().indexOf(q) !== -1 || r.c.toLowerCase().indexOf(q) !== -1) &&
+        (!kind || r.k === kind) && (!status || r.s === status); });
+    return { tier: "free", totalMatches: hits.length, returned: Math.min(10, hits.length),
+      capped: hits.length > 10, results: hits.slice(0, 10),
+      note: "Free teaser: name/category/kind/status only. Recheck on provider site before applying; $0 counted until evidenced." };
+  }
+  function founderChecklist(rec) {
+    var steps = ["Confirm eligibility on the provider's own site (terms change)",
+      "Confirm your applicant entity is a real legal entity you control",
+      "Prepare evidence capture (confirmation wording/screenshot) for the ledger",
+      "Stop at card/password/signature/EIN/payment gates for human approval — $0 cap"];
+    if (rec && !rec.u) steps.unshift("No verified apply link in register — find the route on the provider site first (paid tier shows recorded routes/gates)");
+    if (rec && rec.s === "to verify") steps.unshift("Status is 'to verify' — recheck this programme is live before investing time");
+    if (rec && rec.s === "ineligible (per source)") steps.unshift("Register marks this ineligible for our entities — check your own fit before proceeding");
+    return steps;
+  }
+  function guidedMatches(bundle, profile) {
+    profile = profile || {};
+    var terms = (profile.goals || []).concat([profile.entity || "", profile.stage || ""])
+      .join(" ").toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length > 3; });
+    var recs = ((bundle && bundle.records) || []).map(function (r) {
+      var hay = (r.n + " " + r.c + " " + r.k).toLowerCase();
+      var score = terms.reduce(function (a, t) { return a + (hay.indexOf(t) !== -1 ? 1 : 0); }, 0);
+      if (r.u) score += 1; if (r.src > 1) score += 1;
+      if (r.s === "ineligible (per source)" || r.s === "excluded") score -= 5;
+      return { rec: r, score: score }; })
+      .filter(function (x) { return x.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; }).slice(0, 10);
+    return { matches: recs, note: "Ranked teaser matches only — not eligibility. Paid tier unlocks routes/gates/evidence per record." };
+  }
+
+  /* Promo AGENTS: hackathon free 30-day paid-tier access (client-side) */
+  var PROMO = { code: "AGENTS", days: 30, audience: "Personal Agents Hackathon users",
+    unlocks: ["paid-tier register depth in app (uncapped search, checklists, guided matches)",
+      "x402 paid endpoints quoted $0 during promo (sample, no payment taken)"] };
+  function redeemPromo(code, nowMs) {
+    if (String(code||"").trim().toUpperCase() !== PROMO.code)
+      return { ok:false, error:"Invalid promo code." };
+    var start = Number(nowMs) || Date.now();
+    return { ok:true, code:PROMO.code, tier:"paid (promo)", startedAt:start,
+      expiresAt:start + PROMO.days*24*60*60*1000, days:PROMO.days,
+      note:"Free 30-day hackathon access. Promo unlock in this browser only; no payment, no credits guaranteed." };
+  }
+  function promoStatus(record, nowMs) {
+    if (!record || record.code !== PROMO.code) return { active:false, tier:"free" };
+    var now = Number(nowMs) || Date.now();
+    var active = now < record.expiresAt;
+    return { active:active, tier: active ? "paid (promo)" : "free",
+      expiresAt:record.expiresAt, daysLeft: active ? Math.ceil((record.expiresAt-now)/86400000) : 0 };
+  }
+  function registerSearchTier(bundle,q,kind,status,promoRecord,nowMs){
+    var st=promoStatus(promoRecord,nowMs), r=registerSearch(bundle,q,kind,status);
+    if(!st.active) return r;
+    var recs=(bundle&&bundle.records)||[], qq=String(q||"").toLowerCase();
+    var hits=recs.filter(function(x){return (!qq||x.n.toLowerCase().indexOf(qq)!==-1||x.c.toLowerCase().indexOf(qq)!==-1)&&(!kind||x.k===kind)&&(!status||x.s===status);});
+    return { tier:"paid (promo)", totalMatches:hits.length, returned:Math.min(50,hits.length),
+      capped:hits.length>50, results:hits.slice(0,50),
+      note:"Promo paid tier: uncapped to 50 + checklists. Apply routes served by paid x402 backend when live; recheck provider site." };
+  }
+
+  var api = { PROMO:PROMO, redeemPromo:redeemPromo, promoStatus:promoStatus, registerSearchTier:registerSearchTier, SPEND_CAP_USD: SPEND_CAP_USD, ALLOWLIST: ALLOWLIST, APPROVAL_GATES: APPROVAL_GATES,
     PAY_TO: PAY_TO, SAMPLE_VENDORS: SAMPLE_VENDORS, X402_CATALOGUE: X402_CATALOGUE,
     LEDGER_STATUSES: LEDGER_STATUSES, checkUrl: checkUrl, checkSpend: checkSpend, gate: gate,
     guardrailCheck: guardrailCheck, parseReply: parseReply, approvalScript: approvalScript,
@@ -511,7 +591,8 @@
     buildStarterPlan: buildStarterPlan, voiceGreeting: voiceGreeting,
     voiceTurn: voiceTurn, speechSupport: speechSupport,
     WIKI_URL: WIKI_URL, TOOL_HUB: TOOL_HUB, hubSummary: hubSummary, toolById: toolById,
-    CHECKLIST: CHECKLIST, checklistState: checklistState,
+    CHECKLIST: CHECKLIST, checklistState: checklistState, TIERS: TIERS,
+    registerSearch: registerSearch, founderChecklist: founderChecklist, guidedMatches: guidedMatches,
     DEMO_TOUR: DEMO_TOUR, tourStep: tourStep };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

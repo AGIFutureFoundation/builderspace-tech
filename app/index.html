@@ -49,7 +49,7 @@ footer{color:#9db6d8;margin-top:48px;line-height:1.6}
 <body>
 <main>
 <nav><span class="brand">BUILDERSPACE × AGI FUTURE FOUNDATION</span>
-<span><a href="/go/">/go</a> · <a href="/app/">app</a> · <a href="#toolhub">tool hub</a> · <a href="#demo-tour">demo tour</a> · <a href="#checklist">checklist</a> · <a href="/credits-concierge/">Credits Concierge</a> · <a href="/llms.txt">llms.txt</a> · <a href="/.well-known/x402">x402</a></span></nav>
+<span><a href="/go/">/go</a> · <a href="/app/">app</a> · <a href="#register">500+ register</a> · <a href="#a2a">agent-to-agent</a> · <a href="#toolhub">tool hub</a> · <a href="#demo-tour">demo tour</a> · <a href="#checklist">checklist</a> · <a href="/credits-concierge/">Credits Concierge</a> · <a href="/llms.txt">llms.txt</a> · <a href="/.well-known/x402">x402</a></span></nav>
 
 <h1>Credits Concierge<br><span class="gold">working prototype</span></h1>
 <p>The agent that pays for itself — try its guardrails yourself. Enter a vendor credit, run the check, answer the approval gate, log evidence, price data over x402, and preview the voice script.</p>
@@ -119,6 +119,42 @@ Sample data only — nothing is claimed, called, or paid during the tour.</p>
 <div class="check" id="checkList"></div>
 <p class="small">Evidenced items are locked. Ticking an open item is a rehearsal note in your
 browser only — it is <strong>not evidence</strong> and counts no credits as held.</p>
+</section>
+
+
+<section aria-labelledby="spromo" id="promo">
+<p class="kicker">🎟 HACKATHON PROMO — FREE 30 DAYS</p>
+<h2 id="spromo">Code <span class="gold">AGENTS</span> unlocks the paid tier free for 30 days</h2>
+<p id="promoBanner">Personal Agents Hackathon users: redeem AGENTS for 30-day paid-tier access in this browser. No card, no payment.</p>
+<div class="row"><div><label for="promoCode">Promo code</label><input id="promoCode" placeholder="AGENTS" autocomplete="off"></div></div>
+<button class="btn" id="promoRedeem" type="button">Redeem AGENTS — free 30 days</button>
+<div class="out" id="promoOut" aria-live="polite">Free tier active. Paid tier normally x402 per call.</div>
+</section>
+
+<section aria-labelledby="sreg" id="register">
+<p class="kicker">500+ REGISTER — GUIDED FOUNDER FLOW</p>
+<h2 id="sreg">Instant access: search 1,603 deduped credits, grants &amp; sponsors</h2>
+<p id="regStats">Loading register…</p>
+<div class="grid">
+<div><label for="regQ">Search (free tier)</label><input id="regQ" placeholder="e.g. robotics, OpenAI, education"></div>
+<div><label for="regKind">Kind</label><select id="regKind"><option value="">all kinds</option></select></div>
+<div><label for="regStatus">Status</label><select id="regStatus"><option value="">all statuses</option></select></div>
+</div>
+<button class="btn" id="regSearch" type="button">Search free teaser</button>
+<button class="btn ghost" id="regGuided" type="button">Guide me from my profile</button>
+<div class="out" id="regOut" aria-live="polite">Free tier shows name/category/kind/status, capped at 10. Paid x402 tier unlocks apply routes, gates, evidence notes, checklists and arbitrage signals. Nothing is eligibility-guaranteed; recheck on the provider site.</div>
+<div id="regTable"></div>
+</section>
+
+<section aria-labelledby="sa2a" id="a2a">
+<p class="kicker">AGENT-TO-AGENT — x402 KNOWLEDGE ARBITRAGE</p>
+<h2 id="sa2a">Free tier hooks agents; paid tier sells verified depth</h2>
+<div class="grid">
+<div class="card"><b>Free</b><p>Catalogue, llms.txt, agent card, register teaser search, checklist template, one-click plan. Agents discover and qualify at $0.</p></div>
+<div class="card"><b>Paid (x402, provisional)</b><p>Deep verification $0.25 · arbitrage signals $0.25 · opportunities $0.05 · ledger export $0.50. USDC on Base, receive-only wallet.</p></div>
+<div class="card"><b>Arbitrage rule</b><p>Buy signals, resell analysis. Provenance + date travel with records. Personal data never; provider terms always; no guaranteed credits.</p></div>
+</div>
+<p><a href="/.well-known/x402">/.well-known/x402</a> · <a href="/.well-known/agent-card.json">agent card</a> · <a href="/llms.txt">llms.txt</a> · Quote a paid endpoint in Step 4 below — sample only, no payment taken here.</p>
 </section>
 
 <section aria-labelledby="s1">
@@ -241,6 +277,7 @@ Live phone transport (Photon / LiveKit) is proposed and pending verification —
 <footer>BuilderSpace — virtual venture studio under the AGI Future Foundation umbrella. Human steward: Mike Rice. Hard $0 spend cap; payment command hard-blocked; personal data is never for sale. Agents: read <a href="/llms.txt">/llms.txt</a>.</footer>
 </main>
 
+<script src="register-data.js"></script>
 <script src="logic.js"></script>
 <script>
 (function () {
@@ -561,6 +598,44 @@ Live phone transport (Photon / LiveKit) is proposed and pending verification —
   $("tourPrev").addEventListener("click", function () { showTour(tourIdx - 1); });
   $("tourSpeak").addEventListener("click", function () {
     if (tourIdx >= 0) speak(CC.tourStep(tourIdx).step.say);
+  });
+
+
+  /* Register + guided flow (free teaser bundle only) */
+  var REG = window.CC_REGISTER || { records: [], stats: {} };
+  if (REG.stats.deduped_records) $("regStats").textContent =
+    REG.stats.deduped_records.toLocaleString() + " deduped records from " +
+    REG.stats.raw_total.toLocaleString() + " register rows (580-name dedupe baseline + grants500 + sponsors500 + startup-credits tracker); " +
+    REG.stats.with_apply_url + " carry a source apply URL (paid tier). Counts are register rows — not credits held.";
+  ["regKind","regStatus"].forEach(function(id){
+    var key = id==="regKind" ? "k" : "s", seen={};
+    REG.records.forEach(function(r){ if(!seen[r[key]]){seen[r[key]]=1;
+      var o=document.createElement("option");o.value=r[key];o.textContent=r[key];$(id).appendChild(o);} });
+  });
+  function renderReg(rows, note){
+    $("regOut").textContent = note;
+    $("regTable").innerHTML = rows.length ? "<table><thead><tr><th>Name</th><th>Category</th><th>Kind</th><th>Status</th><th>Next step</th></tr></thead><tbody>"+
+      rows.map(function(r){ return "<tr><td>"+esc(r.n)+"</td><td>"+esc(r.c)+"</td><td>"+esc(r.k)+"</td><td>"+esc(r.s)+
+        "</td><td>"+esc(CC.founderChecklist(r)[0])+"</td></tr>"; }).join("")+"</tbody></table>" : "";
+  }
+  var promoRec=null; try{promoRec=JSON.parse(localStorage.getItem("cc-promo")||"null");}catch(e){}
+  function renderPromo(){ var st=CC.promoStatus(promoRec);
+    $("promoOut").textContent = st.active ? ("✅ Paid tier unlocked (promo AGENTS) — "+st.daysLeft+" days left, expires "+new Date(st.expiresAt).toLocaleDateString()+". No payment taken.") : "Free tier active. Redeem AGENTS for free 30-day paid access.";
+    $("promoBanner").textContent = st.active ? "🎟 Promo active: paid tier free until "+new Date(st.expiresAt).toLocaleDateString()+"." : "Personal Agents Hackathon users: redeem AGENTS for 30-day paid-tier access. No card, no payment."; }
+  $("promoRedeem").addEventListener("click", function(){ var r=CC.redeemPromo($("promoCode").value);
+    if(r.ok){ promoRec=r; try{localStorage.setItem("cc-promo",JSON.stringify(r));}catch(e){} log("promo_redeem","AGENTS 30d"); }
+    else $("promoOut").textContent="❌ "+r.error; renderPromo(); });
+  renderPromo();
+  $("regSearch").addEventListener("click", function(){
+    var r = CC.registerSearchTier(REG, $("regQ").value, $("regKind").value, $("regStatus").value, promoRec);
+    renderReg(r.results, r.totalMatches+" matches, showing "+r.returned+(r.capped?" (free cap)":"")+". "+r.note);
+    log("register_search", $("regQ").value+" -> "+r.totalMatches);
+  });
+  $("regGuided").addEventListener("click", function(){
+    var goals=[]; document.querySelectorAll("#obGoals input:checked").forEach(function(c){goals.push(c.value);});
+    var r = CC.guidedMatches(REG, { goals: goals, entity: $("obEntity").value, stage: $("obStage").value });
+    renderReg(r.matches.map(function(m){return m.rec;}), "Guided matches from your onboarding profile. "+r.note);
+    log("register_guided", r.matches.length+" matches");
   });
 
   renderLedger(); renderTrace();
