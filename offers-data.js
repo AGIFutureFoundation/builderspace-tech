@@ -1,4 +1,4 @@
-window.FOOD_OFFERS_META={"generated_at": "2026-12-15", "buckets": {"VERIFIED_LIVE": 57, "REPORTED": 7, "EXPIRED_REMOVED": 30, "total": 94}};
+window.FOOD_OFFERS_META={"generated_at": "2026-12-16", "buckets": {"VERIFIED_LIVE": 59, "REPORTED": 7, "EXPIRED_REMOVED": 29, "total": 95}};
 window.FOOD_OFFERS=[
  {
   "bucket": "VERIFIED",
@@ -907,13 +907,13 @@ window.FOOD_OFFERS=[
   "category": "restaurant-apps",
   "bucket": "VERIFIED",
   "offer_text": "Habit's Here for the Holidays: six weeks of weekly deals for MyHabit members through Dec 29, 2026 - Nov 18-24: Free Chicken Club with any $10+ order; Nov 25-Dec 1: 30% off any $10+ order; Dec 2-8: Free Teriyaki Char with any $8+ order; Dec 9-15: Free Double Char with any $8+ order; Dec 16-22: 2-for-1 Charburgers; Dec 23-29: Free Grilled Chicken Sandwich with any $8+ order. MyHabit members who redeem each week's featured offer also enter the Free Habit for a Year sweepstakes (10 winners per week; $20 MyHabit offer every week for 52 weeks).",
-  "value": "Weekly rotating MyHabit deal; current week Dec 9-15: Free Double Char with any $8+ order",
+  "value": "Weekly rotating MyHabit deal; current week Dec 16-22: 2-for-1 Charburgers (buy one Charburger, with or without cheese, get a second free; limit 1 redemption per MyHabit member)",
   "promo_code": null,
   "eligibility": "MyHabit rewards members; sweepstakes open to legal residents of 50 US and DC, 18+ (19+ in AL/NE), who are MyHabit members",
   "expiry": "Weekly offers Nov 18 - Dec 29, 2026 (official press release)",
-  "last_verified": "2026-12-15",
+  "last_verified": "2026-12-16",
   "official_url": "https://www.globenewswire.com/news-release/2026/11/17/3404476/0/en/habit-s-here-for-the-holidays-six-weeks-of-deals-worth-unwrapping.html",
-  "source": "Habit Burger & Grill official press release via GlobeNewswire, published Nov 17, 2026, schedule re-confirmed 2026-12-09 - week 4 (Dec 9-15: Free Double Char with any $8+ order) is the current week per the published schedule"
+  "source": "Habit Burger & Grill official press release via GlobeNewswire, published Nov 17, 2026; week 5 terms re-confirmed 2026-12-16 on the official Habit terms page (habitburger.com/holiday-offer-terms): Week 5, 12/16/26-12/22/26, 2-For-1 Charburgers, both items must be added before checkout, offer deposited in My Offers / app wallet"
  },
  {
   "id": "burger-king-black-friday-2026",
@@ -1098,17 +1098,17 @@ window.FOOD_OFFERS=[
  {
   "id": "shake-shack-ourtreat-2026",
   "provider": "Shake Shack",
-  "programme": "December Holiday Deal Drops - free Chicken Shack with $10+ (code OURTREAT, Dec 8-14)",
+  "programme": "December Holiday Deal Drops - BOGO Single ShackBurger (code OURTREAT, Dec 15-21)",
   "category": "restaurant-apps",
-  "bucket": "EXPIRED-REMOVED",
-  "offer_text": "December Holiday Deal Drops: Free Chicken Shack with $10+ Purchase (12/8 - 12/14). Free Chicken Shack (max savings $8.99) with $10+ of other food/drink. Must use code 'OURTREAT' at checkout (case sensitive, all caps). Only for orders placed at a kiosk in-Shack, or for delivery or pick-up via the Shake Shack Mobile App or shakeshack.com at participating Shake Shack locations in the 48 contiguous United States. (Previous round: free Single ShackBurger with $10+, Dec 1-7, 2026.)",
-  "value": "Free Chicken Shack (up to $8.99 savings) with a $10+ order, with code OURTREAT",
+  "bucket": "VERIFIED",
+  "offer_text": "Compliments of the Shack: Buy One Single ShackBurger, Get One Free. Offer valid for qualifying orders of two (2) Single ShackBurgers placed at a kiosk in-Shack, or for delivery or pick-up via the Shake Shack Mobile App or shakeshack.com, fulfilled December 15-21, 2026 at participating Shake Shack locations in the 48 contiguous United States. Must add at least two Single ShackBurgers to cart prior to checkout and use code 'OURTREAT' (case sensitive, all caps). Limit one free Single ShackBurger per order; max savings $9.99. Not valid for drive-thru or third-party delivery apps; double and triple ShackBurgers excluded. (Previous rounds: free Single ShackBurger with $10+, Dec 1-7; free Chicken Shack with $10+, Dec 8-14 - both ended.)",
+  "value": "Buy one Single ShackBurger, get one free (max savings $9.99) with code OURTREAT, Dec 15-21, 2026",
   "promo_code": "OURTREAT",
-  "eligibility": "Participating Shake Shack locations in the 48 contiguous US; kiosk, app or shakeshack.com orders",
-  "expiry": "Removed 2026-12-15 - Chicken Shack round ran Dec 8-14, 2026; the official offers page re-read 2026-12-15 still lists only that ended round, no new round published",
-  "last_verified": "2026-12-10",
+  "eligibility": "Participating Shake Shack locations in the 48 contiguous US; kiosk, app or shakeshack.com orders; two Single ShackBurgers in cart",
+  "expiry": "Runs Dec 15-21, 2026 (official offers page) - reinstated 2026-12-16 after the Dec 8-14 Chicken Shack round was retired 2026-12-15",
+  "last_verified": "2026-12-16",
   "official_url": "https://shakeshack.com/national-regional-offers",
-  "source": "Shake Shack official offers page (shakeshack.com/national-regional-offers), checked 2026-12-10 - code published by the provider itself; the offer rolled from the Dec 1-7 ShackBurger round to a Dec 8-14 Chicken Shack round"
+  "source": "Shake Shack official offers page (shakeshack.com/national-regional-offers), read 2026-12-16 - the new BOGO Single ShackBurger round (Dec 15-21) and code OURTREAT are published by the provider itself"
  },
  {
   "id": "mcdonalds-home-alone-mcdelivery-2026",
@@ -1136,7 +1136,7 @@ window.FOOD_OFFERS=[
   "promo_code": "CHICKENSUNDAY",
   "eligibility": "Participating US Shake Shack locations; kiosk, app or shakeshack.com orders",
   "expiry": "Runs on Sundays through Dec 27, 2026 (official offers page)",
-  "last_verified": "2026-12-15",
+  "last_verified": "2026-12-16",
   "official_url": "https://shakeshack.com/national-regional-offers",
   "source": "Shake Shack official offers page (shakeshack.com/national-regional-offers), checked 2026-12-15 - code published by the provider itself"
  },
@@ -1181,7 +1181,7 @@ window.FOOD_OFFERS=[
   "promo_code": null,
   "eligibility": "Participating Shake Shack locations in the 48 contiguous US (exclusions as published); in-Shack physical gift card purchases only",
   "expiry": "Runs Nov 16 - Dec 25, 2026 (official offers page); promotional vouchers expire Dec 31, 2027",
-  "last_verified": "2026-12-15",
+  "last_verified": "2026-12-16",
   "official_url": "https://shakeshack.com/national-regional-offers",
   "source": "Shake Shack official offers page (shakeshack.com/national-regional-offers), checked 2026-12-15 - promotion published by the provider itself"
  },
@@ -1301,9 +1301,9 @@ window.FOOD_OFFERS=[
   "promo_code": null,
   "eligibility": "PB Rewards members (free to join in the Paris Baguette app); daily offers in the app",
   "expiry": "Daily deals run Dec 9-20, 2026 (official release); Holiday Cake Challenge runs Dec 3-27, 2026",
-  "last_verified": "2026-12-10",
+  "last_verified": "2026-12-16",
   "official_url": "https://www.prnewswire.com/news-releases/paris-baguette-brings-a-winter-wonderland-of-cakes-to-the-holiday-table-302952870.html",
-  "source": "Paris Baguette official press release via PR Newswire ('Paris Baguette Brings a Winter Wonderland of Cakes to the Holiday Table'), published Dec 1, 2026, checked 2026-12-10"
+  "source": "Paris Baguette official press release via PR Newswire ('Paris Baguette Brings a Winter Wonderland of Cakes to the Holiday Table'), published Dec 1, 2026, checked 2026-12-16"
  },
  {
   "id": "dennys-12-days-of-dennys-2026",
@@ -1316,9 +1316,9 @@ window.FOOD_OFFERS=[
   "promo_code": null,
   "eligibility": "Denny's Rewards members (free to join); in-restaurant and online at participating locations",
   "expiry": "Daily deals run Dec 12-23, 2026 (official release)",
-  "last_verified": "2026-12-10",
+  "last_verified": "2026-12-16",
   "official_url": "https://www.globenewswire.com/news-release/2026/12/09/3418389/23968/en/denny-s-gives-america-a-holiday-break-with-12-days-of-denny-s.html",
-  "source": "Denny's official press release via GlobeNewswire ('Denny's Gives America a Holiday Break with 12 Days of Denny's'), published Dec 9, 2026, checked 2026-12-10"
+  "source": "Denny's official press release via GlobeNewswire ('Denny's Gives America a Holiday Break with 12 Days of Denny's'), published Dec 9, 2026, checked 2026-12-16"
  },
  {
   "id": "kroger-meals-hub-2026",
@@ -1400,14 +1400,29 @@ window.FOOD_OFFERS=[
   "provider": "P.F. Chang's",
   "programme": "12 Days of Good Fortune - a new Rewards offer every day (Dec 14-25)",
   "category": "restaurant-apps",
-  "bucket": "REPORTED",
-  "offer_text": "12 Days of Good Fortune, Dec 14-25, 2026 for P.F. Chang's Rewards members: daily offers including Dec 14 free Chicken or Veggie Lettuce Wraps with an eligible entree, Dec 15 two $10 Bonus Rewards per $50 in-restaurant gift cards, Dec 20 free dessert with an entree, Dec 21 free delivery on website/app orders with code WINTER26, Dec 22 Free Edamame for Life (full daily lineup as reported). The code WINTER26 is recorded here as REPORTED only - it was not seen on pfchangs.com this run.",
-  "value": "A different Rewards offer each day Dec 14-25, 2026 (as reported)",
+  "bucket": "VERIFIED",
+  "offer_text": "12 Days of Good Fortune, Dec 14-25, 2026 for P.F. Chang's Rewards members, per the official terms page: Dec 14 free Chicken or Veggie Lettuce Wraps with an eligible entree; Dec 15 two $10 Bonus Rewards per $50 in-restaurant gift cards; Dec 16 10% off catering orders of $500+ placed via the website or app with code CATER; Dec 17 buy one entree, get 50% off a second entree (dine-in); Dec 20 free dessert with an entree; Dec 21 free delivery on website/app orders with code WINTER26 (official terms: WINTER26 $0 delivery valid Dec 21-26, 2026); Dec 22 Free Edamame for Life; Dec 23 new Rewards members get $10 off $50+; plus Instagram/Facebook gift-card giveaways Dec 18, 24 and 25. Codes CATER and WINTER26 are published on the official terms page.",
+  "value": "A different Rewards offer each day Dec 14-25, 2026 (official terms page)",
   "promo_code": null,
-  "eligibility": "P.F. Chang's Rewards members (as reported)",
-  "expiry": "Runs Dec 14-25, 2026 (as reported) - checked 2026-12-15",
+  "eligibility": "P.F. Chang's Rewards members; participating US locations; exclusions per the official terms page",
+  "expiry": "Runs Dec 14-25, 2026 (official terms page) - checked 2026-12-16",
+  "last_verified": "2026-12-16",
+  "official_url": "https://www.pfchangs.com/12-days-of-good-fortune-terms",
+  "source": "P.F. Chang's official 12 Days of Good Fortune terms page (pfchangs.com/12-days-of-good-fortune-terms), read 2026-12-16, plus the provider's official PR Newswire release (Dec 14, 2026) - promoted from REPORTED (FSR Magazine) now that the provider publishes the full terms and codes itself"
+ },
+ {
+  "id": "potbelly-holiday-bogo-2026",
+  "provider": "Potbelly",
+  "programme": "Holiday BOGO - free Original sandwich or wrap for Perks members (Dec 14-18)",
+  "category": "restaurant-apps",
+  "bucket": "REPORTED",
+  "offer_text": "From Monday, Dec. 14, through Friday, Dec. 18, 2026, Potbelly Perks members get a FREE Original-size sandwich or wrap when they purchase any BIG or Original-size sandwich or wrap. Redeemable once per member through the Potbelly App, on Potbelly.com, or in-shop by scanning their Perks account at checkout (as announced).",
+  "value": "Free Original-size sandwich or wrap with purchase of any BIG or Original-size sandwich or wrap, Dec 14-18, 2026 (as announced)",
+  "promo_code": null,
+  "eligibility": "Potbelly Perks members; once per member; participating locations (as announced)",
+  "expiry": "Runs Dec 14-18, 2026 (as announced) - checked 2026-12-16",
   "last_verified": null,
-  "official_url": "https://www.fsrmagazine.com/industry-news/p-f-changs-launches-12-days-of-good-fortune-holiday-campaign/",
-  "source": "FSR Magazine launch coverage of the P.F. Chang's campaign, Dec 2026 - the official Rewards page read 2026-12-15 carries no 12 Days mention, so it enters as REPORTED"
+  "official_url": "https://www.qsrmagazine.com/news/potbelly-rolls-out-holiday-bogo-offer-for-perks-members/",
+  "source": "Potbelly brand announcement (Dec 11, 2026) as published by QSR Magazine and syndicated on Franchising.com - not confirmed on potbelly.com this run, so it enters as REPORTED"
  }
 ];
