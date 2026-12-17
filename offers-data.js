@@ -1,4 +1,4 @@
-window.FOOD_OFFERS_META={"generated_at": "2026-12-16", "buckets": {"VERIFIED_LIVE": 59, "REPORTED": 7, "EXPIRED_REMOVED": 29, "total": 95}};
+window.FOOD_OFFERS_META={"generated_at": "2026-12-17", "buckets": {"VERIFIED_LIVE": 60, "REPORTED": 7, "EXPIRED_REMOVED": 29, "total": 96}};
 window.FOOD_OFFERS=[
  {
   "bucket": "VERIFIED",
@@ -911,7 +911,7 @@ window.FOOD_OFFERS=[
   "promo_code": null,
   "eligibility": "MyHabit rewards members; sweepstakes open to legal residents of 50 US and DC, 18+ (19+ in AL/NE), who are MyHabit members",
   "expiry": "Weekly offers Nov 18 - Dec 29, 2026 (official press release)",
-  "last_verified": "2026-12-16",
+  "last_verified": "2026-12-17",
   "official_url": "https://www.globenewswire.com/news-release/2026/11/17/3404476/0/en/habit-s-here-for-the-holidays-six-weeks-of-deals-worth-unwrapping.html",
   "source": "Habit Burger & Grill official press release via GlobeNewswire, published Nov 17, 2026; week 5 terms re-confirmed 2026-12-16 on the official Habit terms page (habitburger.com/holiday-offer-terms): Week 5, 12/16/26-12/22/26, 2-For-1 Charburgers, both items must be added before checkout, offer deposited in My Offers / app wallet"
  },
@@ -1106,9 +1106,9 @@ window.FOOD_OFFERS=[
   "promo_code": "OURTREAT",
   "eligibility": "Participating Shake Shack locations in the 48 contiguous US; kiosk, app or shakeshack.com orders; two Single ShackBurgers in cart",
   "expiry": "Runs Dec 15-21, 2026 (official offers page) - reinstated 2026-12-16 after the Dec 8-14 Chicken Shack round was retired 2026-12-15",
-  "last_verified": "2026-12-16",
+  "last_verified": "2026-12-17",
   "official_url": "https://shakeshack.com/national-regional-offers",
-  "source": "Shake Shack official offers page (shakeshack.com/national-regional-offers), read 2026-12-16 - the new BOGO Single ShackBurger round (Dec 15-21) and code OURTREAT are published by the provider itself"
+  "source": "Shake Shack official offers page (shakeshack.com/national-regional-offers), read 2026-12-17 - the new BOGO Single ShackBurger round (Dec 15-21) and code OURTREAT are published by the provider itself"
  },
  {
   "id": "mcdonalds-home-alone-mcdelivery-2026",
@@ -1136,7 +1136,7 @@ window.FOOD_OFFERS=[
   "promo_code": "CHICKENSUNDAY",
   "eligibility": "Participating US Shake Shack locations; kiosk, app or shakeshack.com orders",
   "expiry": "Runs on Sundays through Dec 27, 2026 (official offers page)",
-  "last_verified": "2026-12-16",
+  "last_verified": "2026-12-17",
   "official_url": "https://shakeshack.com/national-regional-offers",
   "source": "Shake Shack official offers page (shakeshack.com/national-regional-offers), checked 2026-12-15 - code published by the provider itself"
  },
@@ -1181,7 +1181,7 @@ window.FOOD_OFFERS=[
   "promo_code": null,
   "eligibility": "Participating Shake Shack locations in the 48 contiguous US (exclusions as published); in-Shack physical gift card purchases only",
   "expiry": "Runs Nov 16 - Dec 25, 2026 (official offers page); promotional vouchers expire Dec 31, 2027",
-  "last_verified": "2026-12-16",
+  "last_verified": "2026-12-17",
   "official_url": "https://shakeshack.com/national-regional-offers",
   "source": "Shake Shack official offers page (shakeshack.com/national-regional-offers), checked 2026-12-15 - promotion published by the provider itself"
  },
@@ -1301,9 +1301,9 @@ window.FOOD_OFFERS=[
   "promo_code": null,
   "eligibility": "PB Rewards members (free to join in the Paris Baguette app); daily offers in the app",
   "expiry": "Daily deals run Dec 9-20, 2026 (official release); Holiday Cake Challenge runs Dec 3-27, 2026",
-  "last_verified": "2026-12-16",
+  "last_verified": "2026-12-17",
   "official_url": "https://www.prnewswire.com/news-releases/paris-baguette-brings-a-winter-wonderland-of-cakes-to-the-holiday-table-302952870.html",
-  "source": "Paris Baguette official press release via PR Newswire ('Paris Baguette Brings a Winter Wonderland of Cakes to the Holiday Table'), published Dec 1, 2026, checked 2026-12-16"
+  "source": "Paris Baguette official press release via PR Newswire ('Paris Baguette Brings a Winter Wonderland of Cakes to the Holiday Table'), published Dec 1, 2026, checked 2026-12-17"
  },
  {
   "id": "dennys-12-days-of-dennys-2026",
@@ -1316,9 +1316,9 @@ window.FOOD_OFFERS=[
   "promo_code": null,
   "eligibility": "Denny's Rewards members (free to join); in-restaurant and online at participating locations",
   "expiry": "Daily deals run Dec 12-23, 2026 (official release)",
-  "last_verified": "2026-12-16",
+  "last_verified": "2026-12-17",
   "official_url": "https://www.globenewswire.com/news-release/2026/12/09/3418389/23968/en/denny-s-gives-america-a-holiday-break-with-12-days-of-denny-s.html",
-  "source": "Denny's official press release via GlobeNewswire ('Denny's Gives America a Holiday Break with 12 Days of Denny's'), published Dec 9, 2026, checked 2026-12-16"
+  "source": "Denny's official press release via GlobeNewswire ('Denny's Gives America a Holiday Break with 12 Days of Denny's'), published Dec 9, 2026, checked 2026-12-17"
  },
  {
   "id": "kroger-meals-hub-2026",
@@ -1405,10 +1405,10 @@ window.FOOD_OFFERS=[
   "value": "A different Rewards offer each day Dec 14-25, 2026 (official terms page)",
   "promo_code": null,
   "eligibility": "P.F. Chang's Rewards members; participating US locations; exclusions per the official terms page",
-  "expiry": "Runs Dec 14-25, 2026 (official terms page) - checked 2026-12-16",
-  "last_verified": "2026-12-16",
+  "expiry": "Runs Dec 14-25, 2026 (official terms page) - checked 2026-12-17",
+  "last_verified": "2026-12-17",
   "official_url": "https://www.pfchangs.com/12-days-of-good-fortune-terms",
-  "source": "P.F. Chang's official 12 Days of Good Fortune terms page (pfchangs.com/12-days-of-good-fortune-terms), read 2026-12-16, plus the provider's official PR Newswire release (Dec 14, 2026) - promoted from REPORTED (FSR Magazine) now that the provider publishes the full terms and codes itself"
+  "source": "P.F. Chang's official 12 Days of Good Fortune terms page (pfchangs.com/12-days-of-good-fortune-terms), read 2026-12-17, plus the provider's official PR Newswire release (Dec 14, 2026) - promoted from REPORTED (FSR Magazine) now that the provider publishes the full terms and codes itself"
  },
  {
   "id": "potbelly-holiday-bogo-2026",
@@ -1424,5 +1424,20 @@ window.FOOD_OFFERS=[
   "last_verified": null,
   "official_url": "https://www.qsrmagazine.com/news/potbelly-rolls-out-holiday-bogo-offer-for-perks-members/",
   "source": "Potbelly brand announcement (Dec 11, 2026) as published by QSR Magazine and syndicated on Franchising.com - not confirmed on potbelly.com this run, so it enters as REPORTED"
+ },
+ {
+  "id": "true-food-kitchen-12-days-of-true-2026",
+  "provider": "True Food Kitchen",
+  "programme": "12 Days of True - a new offer daily Dec 13-24 (code DECEMBER17 on Dec 17)",
+  "category": "restaurant-apps",
+  "bucket": "VERIFIED",
+  "offer_text": "12 Days of True, Dec 13-24, 2026: a new offer every day at True Food Kitchen. Dec 17 (Day 5): complimentary Puffed Sourdough & Whipped Ricotta with a purchase of $35+ with code DECEMBER17 - valid Dec 17, 2026 only, limit one per table or online order, dine-in or direct online orders only, not valid on third-party delivery, must mention or apply code DECEMBER17 at purchase. Daily offers and codes are published on the official programme page as each day arrives.",
+  "value": "A different offer each day Dec 13-24, 2026 (Dec 17: free Puffed Sourdough & Whipped Ricotta with $35+ with code DECEMBER17)",
+  "promo_code": "DECEMBER17",
+  "eligibility": "All True Food Kitchen locations for the Dec 17 offer; dine-in or online orders placed directly through True Food Kitchen; daily terms per the official page",
+  "expiry": "Programme runs Dec 13-24, 2026 (official page); each daily offer valid on its day only - checked 2026-12-17",
+  "last_verified": "2026-12-17",
+  "official_url": "https://www.truefoodkitchen.com/whats-new/12daysoftrue/",
+  "source": "True Food Kitchen official 12 Days of True page (truefoodkitchen.com/whats-new/12daysoftrue), read 2026-12-17 - programme dates, the Dec 17 offer and code DECEMBER17 are published by the provider itself"
  }
 ];
